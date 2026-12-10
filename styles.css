@@ -330,7 +330,7 @@ footer.foot .right { margin-left: auto; }
   .topbar-inner { height: auto; padding: 10px 0; flex-wrap: wrap; gap: 10px; }
   .brand { font-size: 16px; }
   .nav { order: 3; width: 100%; margin: 0; }
-  .tools { order: 2; }
+  .tools { order: 2; width: 100%; }
   .search { min-width: 0; width: 100%; }
   .tools .icon-btn { display: none; }
   .archive-grid { grid-template-columns: minmax(0, 1fr); }

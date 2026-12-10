@@ -170,6 +170,7 @@ def clean_md(text: str, drop_tables: bool = True) -> str:
     else:
         t = t.replace("|", " ")
     t = re.sub(r"[#*`>]", "", t)
+    t = re.sub(r"(?m)^\s*[-•]\s+", "", t)
     t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"\s+", " ", t)
     return t.strip()

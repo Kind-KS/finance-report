@@ -1,5 +1,8 @@
 # 금융피커 리포트 · JK 전용 금융 리포트
 
+**배포 주소: https://finance-report-kind-ks.vercel.app**
+
+
 매일 아침 K-EXAONE 2.5 브리핑 원문과 금융위원회·금융감독원 보도자료를 정리해 보여 주는 **정적 웹앱**입니다.
 서버·DB 없이 `data/` 아래 JSON만 읽고, 매일 브리핑이 끝나면 원문을 파싱해 JSON을 갱신하면 Vercel이 자동으로 다시 배포합니다. 비용 0원(Vercel Hobby).
 
@@ -31,7 +34,10 @@ vercel.json                  캐시·보안 헤더
 브리핑이 끝난 뒤 원문 파일을 받아 두고 빌더를 한 번 돌리면 됩니다.
 
 ```bash
-python3 scripts/build_report.py --md ../downloads/exaone_briefing_20261212.md --date 2026-12-12
+# 원문 1건 추가 + 커밋·푸시(→ Vercel 자동 재배포)까지 한 번에
+scripts/update_and_push.sh --md ../downloads/exaone_briefing_20261212.md --date 2026-12-12
+
+# 데이터만 다시 만들기
 python3 scripts/build_report.py            # 전체 재빌드 + 기간 리포트 + index.json
 python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만
 ```
