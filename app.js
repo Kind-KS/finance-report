@@ -227,8 +227,8 @@ function pressBlock(item, limit) {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.title = `${s.press} · ${s.headline}`;
-    a.append(el("span", "press", s.press));
-    a.append(el("span", "hl", s.headline));
+    a.append(el("span", "p-press", s.press));
+    a.append(el("span", "p-hl", s.headline));
     box.append(a);
   }
   if (limit && list.length > limit) {

@@ -47,7 +47,7 @@ def main() -> int:
         check("카드에 관련 언론사 원문", press_links.count() >= 4, f"{press_links.count()}건")
         check("‘관련 언론사 원문’ 라벨", page.locator("#tabBody .pressbox .lbl").count() >= 1,
               page.locator("#tabBody .pressbox .lbl").first.inner_text() if press_links.count() else "")
-        attrs = press_links.first.evaluate("a => ({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel'),press:a.querySelector('.press')?.textContent,hl:a.querySelector('.hl')?.textContent,text:a.textContent})")
+        attrs = press_links.first.evaluate("a => ({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel'),press:a.querySelector('.p-press')?.textContent,hl:a.querySelector('.p-hl')?.textContent,text:a.textContent})")
         check("원문 링크 http(s)", str(attrs["href"]).startswith("http"), str(attrs["href"])[:70])
         check("원문 링크 새 탭", attrs["target"] == "_blank", str(attrs["target"]))
         check("원문 링크 rel", "noopener" in (attrs["rel"] or "") and "noreferrer" in (attrs["rel"] or ""), str(attrs["rel"]))
