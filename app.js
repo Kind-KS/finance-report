@@ -184,7 +184,11 @@ function tabDefs() {
   const r = state.report;
   const counts = Object.fromEntries((r.categories || []).map((c) => [c.id, c.count]));
   const tabs = [{ id: "all", label: state.view === "daily" ? "전체·핵심" : "핵심 요약", n: r.items.length }];
-  for (const c of CATS) tabs.push({ id: c.id, label: c.label, n: counts[c.id] || 0 });
+  for (const c of CATS) {
+    const n = counts[c.id] || 0;
+    if (state.view !== "daily" && n === 0) continue;
+    tabs.push({ id: c.id, label: c.label, n });
+  }
   tabs.push({ id: "raw", label: "원문", n: null });
   return tabs;
 }
