@@ -1,0 +1,64 @@
+# 금융피커 리포트 · JK 전용 금융 리포트
+
+매일 아침 K-EXAONE 2.5 브리핑 원문과 금융위원회·금융감독원 보도자료를 정리해 보여 주는 **정적 웹앱**입니다.
+서버·DB 없이 `data/` 아래 JSON만 읽고, 매일 브리핑이 끝나면 원문을 파싱해 JSON을 갱신하면 Vercel이 자동으로 다시 배포합니다. 비용 0원(Vercel Hobby).
+
+## 화면
+
+- **일간**: 날짜 선택 · 빨간 테두리 `AI Generated` 총평 · 분야 탭(전체·핵심 / 시장·매크로 / 금융당국 / 시중은행 / 인터넷은행 / 원문) · 이슈 카드 → 상세 모달 · 목차 보기 · 과거 발행 리포트(요약 보기, 원문 .md 다운로드)
+- **주간 / 월간 / 분기**: 기간 선택 · AI 총평 · 핵심 흐름 · 지표 비교표 · 분야별 카드 · 기간에 포함된(또는 근거) 일간 리포트 · 요약 원문(.md)
+- 키워드 검색, 모바일/데스크톱 반응형, Pretendard 전수 적용.
+
+## 구조
+
+```
+index.html                   화면
+styles.css                   스타일
+app.js                       렌더러(마크다운 렌더 · 탭 · 모달 · 검색 · 기간 이동)
+data/index.json              리포트 목록(일간·주간·월간·분기)
+data/reports/YYYY-MM-DD.json  일간 리포트 1건
+data/periods/*.json          주간·월간·분기 리포트
+data/raw/*.md                브리핑 원문(다운로드 대상)
+data/raw/periods/*.md        기간 리포트 요약 원문
+scripts/build_report.py      원문 → JSON 빌더 (일간 + 기간 + index.json)
+scripts/periods.py           주간·월간·분기 정의(수치·문장)
+tests/verify.py              Playwright 화면·동작 검증
+vercel.json                  캐시·보안 헤더
+```
+
+## 매일 갱신 (자동화 연결점)
+
+브리핑이 끝난 뒤 원문 파일을 받아 두고 빌더를 한 번 돌리면 됩니다.
+
+```bash
+python3 scripts/build_report.py --md ../downloads/exaone_briefing_20261212.md --date 2026-12-12
+python3 scripts/build_report.py            # 전체 재빌드 + 기간 리포트 + index.json
+python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만
+```
+
+- 원문이 `downloads/`·`attachments/` 어디에 있든 `exaone_briefing_YYYYMMDD.md` 이름이면 자동으로 찾습니다.
+- 같은 날짜 원문이 `data/raw/`에만 있으면 `status: draft`(1차 요약)로 표시되고, 실제 원문이 들어오면 `complete`로 바뀝니다.
+- 기간 리포트는 `scripts/periods.py`의 `PERIOD_SPECS`(수치·비교표·문장)를 기간이 끝날 때마다 고쳐 주면 됩니다.
+- `git add -A && git commit && git push` 하면 Vercel이 자동 재배포합니다.
+
+## 로컬에서 보기
+
+```bash
+python3 -m http.server 8811      # 이 폴더에서
+# 브라우저에서 http://127.0.0.1:8811/index.html
+```
+
+`index.html`을 파일로 직접 열면 `fetch`가 막히므로 위처럼 간이 서버로 엽니다.
+
+## 검증
+
+```bash
+python3 -m http.server 8811 &
+python3 tests/verify.py http://127.0.0.1:8811
+```
+
+탭 전환 · 날짜/기간 변경 · 검색 · 모달 · 원문 탭 · 지표 표 · 모바일 렌더 · 콘솔 에러 0건을 확인하고 `tests/shots/`에 스크린샷을 남깁니다.
+
+## 데이터 출처
+
+K-EXAONE 2.5 아침 브리핑 원문(금융위원회·금융감독원·한국은행 보도자료와 주요 금융 보도 요약). 신문사 지면 PDF는 저작권 문제로 쓰지 않습니다.
