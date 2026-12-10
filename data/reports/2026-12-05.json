@@ -19,25 +19,25 @@
    "id": "market",
    "label": "시장·매크로",
    "short": "시장",
-   "count": 4
+   "count": 5
   },
   {
    "id": "regulator",
    "label": "금융당국",
    "short": "당국",
-   "count": 4
+   "count": 3
   },
   {
    "id": "bank",
    "label": "시중은행",
    "short": "시중은행",
-   "count": 5
+   "count": 4
   },
   {
    "id": "internet",
    "label": "인터넷은행",
    "short": "인뱅",
-   "count": 1
+   "count": 2
   }
  ],
  "indicators": [
@@ -141,8 +141,8 @@
    "id": "i5",
    "no": 5,
    "part": 1,
-   "category": "regulator",
-   "category_label": "금융당국",
+   "category": "market",
+   "category_label": "시장·매크로",
    "title": "체크포인트 - 12/9(수) FOMC 결정·점도표·기자회견(한국시간 12/10 04:00)에서 추가…",
    "summary": "체크포인트 - 12/9(수) FOMC 결정·점도표·기자회견(한국시간 12/10 04:00)에서 추가 인상 시사가 나오는지. - 12/4 외국인 순매도 확정치와 매체별 수치 차이(KRX 15:35 기준 -9,264.8억원)가 이후 투자자별 동향에서 어떻게 정리되는지.",
    "source": "금융위원회",
@@ -285,8 +285,8 @@
    "id": "i14",
    "no": 14,
    "part": 4,
-   "category": "bank",
-   "category_label": "시중은행",
+   "category": "internet",
+   "category_label": "인터넷은행",
    "title": "주말에 미리 챙길 것",
    "summary": "- 금융공동망·증권사 시스템 작업 시간을 확인해 둘 필요가 있다. 하나은행 공지 기준 12/5(토) 저축은행중앙회 00:00~07:30 등 작업이 있고, NH투자증권은 12/6(일) 03:00~11:00 중단 일정이 제시돼 있다. - 미국 주식 거래시간 변경 개시 시각을 캘린더에 표시하는 것이 좋다.",
    "source": "K-EXAONE 2.5 브리핑 원문",

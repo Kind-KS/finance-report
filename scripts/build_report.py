@@ -215,7 +215,7 @@ def classify(title: str, body: str, part: int | None) -> str:
             if n:
                 scores[cat] += min(n, 4) * w * 0.45
     if part in PART_PRIOR:
-        scores[PART_PRIOR[part]] += 4.0
+        scores[PART_PRIOR[part]] += 10.0
     best = max(scores, key=lambda k: (scores[k], -CAT_IDS.index(k)))
     if scores[best] <= 0:
         return PART_PRIOR.get(part or 1, "market")
@@ -248,7 +248,7 @@ PART_RE = re.compile(r"^##\s*(?:([1-4])\s*부|[ⅠⅡⅢⅣ]|[1-4]\.)\s*(.*)$")
 HEAD_RE = re.compile(r"^(?:■|###|####)\s*(.+?)\s*$")
 BOLD_ONLY_RE = re.compile(r"^\*\*(.+?)\*\*\s*$")
 BOLD_LEAD_RE = re.compile(r"^\*\*(.+?)\*\*\s*(\S.*)$")
-NUM_PREFIX_RE = re.compile(r"^\s*(?:\d+[\).]|[①-⑳]|[-•])\s*")
+NUM_PREFIX_RE = re.compile(r"^\s*(?:\d+\s*-\s*\d+[.\u3001]?|\d+[\).]|[①-⑳]|[■-□●○]|[-•])\s*")
 
 
 def normalize_title(raw: str) -> str:
