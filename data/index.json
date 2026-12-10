@@ -1,6 +1,6 @@
 {
  "service": "금융피커 리포트",
- "generated_at": "2026-12-11T08:05:31+09:00",
+ "generated_at": "2026-12-11T08:08:44+09:00",
  "latest": "2026-12-11",
  "reports": [
   {
@@ -17,7 +17,7 @@
     "chars": 11845,
     "read_min": 13,
     "sources": 7,
-    "press_links": 28
+    "press_links": 29
    },
    "file": "data/reports/2026-12-11.json"
   },
