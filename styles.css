@@ -327,7 +327,7 @@ footer.foot .right { margin-left: auto; }
 @media (max-width: 680px) {
   body { font-size: 14.5px; }
   .wrap { padding: 0 15px; }
-  .topbar-inner { height: auto; padding: 10px 0; flex-wrap: wrap; gap: 10px; }
+  .topbar-inner { height: auto; padding: 10px 15px; flex-wrap: wrap; gap: 10px; }
   .brand { font-size: 16px; }
   .nav { order: 3; width: 100%; margin: 0; }
   .tools { order: 2; width: 100%; }
