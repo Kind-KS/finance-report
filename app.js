@@ -153,7 +153,8 @@ function renderHero() {
   } else {
     const dayLabel = (r.days_label && r.days_label.includes("근거")) ? "근거 일간" : "일간";
     const base = `${r.range_short} · ${dayLabel} ${nf(r.stats.days)}일`;
-    const total = r.stats.total_items
+    const isBasis = String(r.days_label || "").includes("근거");
+    const total = (!isBasis && r.stats.total_items)
       ? ` · 수집 ${nf(r.stats.total_items)}건 중 핵심 ${nf(r.stats.items)}건`
       : ` · 항목 ${nf(r.stats.items)}건`;
     $("#heroMeta").textContent = base + total;
