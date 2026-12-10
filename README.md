@@ -47,6 +47,23 @@ python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만
 - 기간 리포트는 `scripts/periods.py`의 `PERIOD_SPECS`(수치·비교표·문장)를 기간이 끝날 때마다 고쳐 주면 됩니다.
 - `git add -A && git commit && git push` 하면 Vercel이 자동 재배포합니다.
 
+## 관련 언론사 원문 링크
+
+각 이슈 카드와 상세 모달에 **언론사명 + 기사 헤드라인 + 새 탭 링크**만 붙습니다(기사 본문·발췌는 넣지 않음 — 저작권).
+링크를 붙이려면 같은 날짜의 원문 목록 파일을 두면 됩니다.
+
+```
+downloads/exaone_sources_YYYYMMDD.json   또는   data/sources/YYYY-MM-DD.json
+[{"part": 1, "category": "market|regulator|bank|internet", "press": "연합뉴스",
+  "headline": "기사 헤드라인", "url": "https://...", "keywords": ["코스피", "5351"],
+  "item_hint": "뉴욕증시 12/9"}]   # item_hint는 선택: 제목에 이 문구가 든 항목에 바로 붙임
+```
+
+- `url`은 실제로 열리는 주소만 넣습니다. 확인하지 않은 추측 링크는 넣지 않습니다(빌더가 http(s)가 아니면 버립니다).
+- 빌더는 `part`·`category`가 같은 항목 중에서 `keywords`가 제목에 있거나 본문에 2가지 이상 있는 항목에만 붙입니다. 근거가 약하면 붙이지 않습니다.
+- 한 항목에 최대 5건. 카드에는 3건까지 보이고 나머지는 상세 모달에서 보입니다.
+- `downloads/`에서 읽은 목록은 `data/sources/`에도 저장되어 다음 빌드에서도 쓰입니다.
+
 ## 로컬에서 보기
 
 ```bash

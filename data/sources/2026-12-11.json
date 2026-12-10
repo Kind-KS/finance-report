@@ -1,0 +1,385 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "코스피, 美반도체 강세에 1.7% 상승 5,351 마감…코스닥 1%대↑(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261210149451008",
+  "keywords": [
+   "코스피",
+   "5351",
+   "5,351.09",
+   "코스닥",
+   "마감"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "코스피, '슈퍼 목요일' 뚫고 5350선 회복…자사주 폭풍매수에 1.7%↑",
+  "url": "https://www.newsis.com/view/NISX20261210_0003904051",
+  "keywords": [
+   "코스피",
+   "5350",
+   "자사주",
+   "외국인",
+   "순매도"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "원/달러 환율, 미국 금리 인상에도 소폭 상승…1,321.2원",
+  "url": "https://www.yna.co.kr/view/AKR20261210153500002",
+  "keywords": [
+   "원/달러",
+   "1,321.2원",
+   "환율",
+   "주간거래"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "[환율마감] 연준보단 증시…원·달러 소폭 상승, 사흘째 1320원 중심 횡보",
+  "url": "https://www.etoday.co.kr/news/view/2659502",
+  "keywords": [
+   "원·달러",
+   "환율",
+   "1321.2원",
+   "NDF"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "연준, 금리 올려 '물가전쟁' 고삐…내년 2차례 더 시사(종합2보)",
+  "url": "https://www.yna.co.kr/view/AKR20261210008751072",
+  "keywords": [
+   "FOMC",
+   "연준",
+   "기준금리",
+   "점도표",
+   "만장일치"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "[종합2보] 미 연준, 내년 두 차례 추가 금리 인상 시사",
+  "url": "https://www.newspim.com/news/view/20261210000021",
+  "keywords": [
+   "FOMC",
+   "연준",
+   "4.00~4.25%",
+   "점도표",
+   "4.6%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시, 매파 연준에 출렁…낙폭 만회하며 보합권 마감(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261210016651072",
+  "item_hint": "뉴욕증시 12/9",
+  "keywords": [
+   "뉴욕증시",
+   "50,735.17",
+   "보합",
+   "다우",
+   "나스닥"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시, AI 자금 불안에 긴축 우려까지…3% 안팎 급락(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261211009252072",
+  "keywords": [
+   "뉴욕증시",
+   "3.13%",
+   "엔스케일",
+   "나스닥",
+   "CPI"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "뉴욕증시, AI·인플레이션·긴축 삼중고에 급락⋯나스닥 3.03%↓ [종합]",
+  "url": "https://www.etoday.co.kr/news/view/2659629",
+  "keywords": [
+   "뉴욕증시",
+   "나스닥",
+   "급락",
+   "엔비디아",
+   "CPI"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도자료",
+  "headline": "전금업·온투업 등 중소 금융사가 최근 심화되는 침해위협에 효과적으로 대응토록 보안규율과 지원제도를 획기적으로 개선하겠습니다",
+  "url": "https://www.fsc.go.kr/no010101/88342",
+  "keywords": [
+   "전금업",
+   "온투업",
+   "보안규율",
+   "화이트리스트",
+   "이중인증"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "석 달도 안 돼 해킹 사고 47건…60억 털린 금융권 '약한 고리'",
+  "url": "https://www.mt.co.kr/finance/2026/12/10/2026121011450636433",
+  "keywords": [
+   "해킹",
+   "전금업",
+   "온투업",
+   "60억원",
+   "침해사고"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스핌",
+  "headline": "금융위 \"하루 해킹 시도 10만~15만건\"...중소 금융사에 무상 보안관제 확대",
+  "url": "https://www.newspim.com/news/view/20261210001184",
+  "keywords": [
+   "보안관제",
+   "금융보안원",
+   "전금업",
+   "해킹",
+   "약한 고리"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도자료",
+  "headline": "2026년 11월 가계대출 동향(잠정) 및 「가계부채 점검회의」 개최",
+  "url": "https://www.fsc.go.kr/no010101/88341",
+  "keywords": [
+   "가계대출",
+   "5.8조원",
+   "가계부채 점검회의",
+   "주택담보대출",
+   "위험가중치"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "11월 가계대출 5.8조원 늘어…주담대 증가 폭 확대",
+  "url": "https://www.yna.co.kr/view/AKR20261210091900002",
+  "keywords": [
+   "가계대출",
+   "5조8천억원",
+   "주담대",
+   "집단대출",
+   "한국은행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도설명자료",
+  "headline": "금융위원회는 조각투자 사업자에 대해 배타적 운영권 존속기한을 검토한 사실이 없습니다",
+  "url": "https://www.fsc.go.kr/no010102/88333",
+  "keywords": [
+   "조각투자",
+   "배타적 운영권",
+   "혁신금융사업자",
+   "보도설명"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "매일경제",
+  "headline": "[단독] 조각투자 발행사에 '6개월'만 배타적운영권 검토",
+  "url": "https://www.mk.co.kr/news/stock/12230174",
+  "keywords": [
+   "조각투자",
+   "배타적 운영권",
+   "6개월",
+   "장외거래소"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "신한은행, 정기예금 금리 최고 0.50%p 인상",
+  "url": "https://www.yna.co.kr/view/AKR20261210042000002",
+  "keywords": [
+   "신한은행",
+   "My플러스",
+   "정기예금",
+   "3.75%",
+   "쏠편한"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스핌",
+  "headline": "우리은행, 우대조건 없는 연 4.0% '우리VIP 정기예금' 특판…3조원 한도",
+  "url": "https://newspim.com/news/view/20261210000776",
+  "keywords": [
+   "우리은행",
+   "우리VIP",
+   "4.0%",
+   "3조원",
+   "특판"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "NH농협은행 'NH올원e예금' 금리 0.1%p 인상",
+  "url": "https://www.yna.co.kr/view/AKR20261209042400002",
+  "keywords": [
+   "NH농협은행",
+   "NH올원e예금",
+   "3.75%",
+   "하나의 정기예금"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "농협은행, NH올원e예금 0.1%P↑…예금금리 줄줄이 인상",
+  "url": "https://www.mt.co.kr/finance/2026/12/09/2026120909462356924",
+  "keywords": [
+   "NH올원e예금",
+   "농협은행",
+   "예금금리",
+   "하나은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "은행권 예금금리 줄줄이 올린다…'연 4% 예금' 시대 성큼",
+  "url": "https://www.newsis.com/view/NISX20261210_0003903456",
+  "keywords": [
+   "연 4%",
+   "정기예금",
+   "잔액",
+   "수신",
+   "은행연합회"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국금융신문",
+  "headline": "[DQN] 카뱅 수수료익 351억·케뱅·토뱅 적자…플랫폼서 갈린 성적 [2026 3분기 금융사 리그테이블]",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026120817472556395e6e69892f_18",
+  "keywords": [
+   "3분기",
+   "순이익",
+   "카카오뱅크",
+   "순수수료",
+   "6711억"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아시아에이",
+  "headline": "카카오뱅크 독주 속 케이뱅크·토스뱅크 순익 격차 29억원",
+  "url": "https://www.asiaa.co.kr/news/articleView.html?idxno=271915",
+  "keywords": [
+   "케이뱅크",
+   "토스뱅크",
+   "격차",
+   "29억원",
+   "순이익"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "연합뉴스",
+  "headline": "카카오뱅크·비자, 트래블 체크카드 출시…부족액 자동 환전",
+  "url": "https://www.yna.co.kr/view/AKR20261207049800002",
+  "keywords": [
+   "트래블 체크카드",
+   "카카오뱅크",
+   "체크카드",
+   "비자",
+   "외화통장"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "카카오뱅크, 트래블 체크카드 출시",
+  "url": "https://www.etnews.com/20261207000132",
+  "keywords": [
+   "트래블 체크카드",
+   "카카오뱅크",
+   "18개 통화",
+   "공항 라운지"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "머니투데이",
+  "headline": "카카오뱅크, 트래블 체크카드 출시…\"애플페이 연동 개발중\"",
+  "url": "https://www.mt.co.kr/finance/2026/12/07/2026120710094822560",
+  "keywords": [
+   "트래블 체크카드",
+   "카카오뱅크",
+   "애플페이",
+   "마티나 골드"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "데일리한국",
+  "headline": "토스뱅크도 퇴직연금 정기예금 출시…인뱅 3사 모두 시장 진출",
+  "url": "https://daily.hankooki.com/news/articleView.html?idxno=1430973",
+  "keywords": [
+   "퇴직연금",
+   "토스뱅크",
+   "3.75%",
+   "인터넷은행 3사"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "노컷뉴스",
+  "headline": "토스뱅크도 애플페이 도입…인터넷은행 잇단 합류",
+  "url": "https://www.nocutnews.co.kr/news/6616565",
+  "keywords": [
+   "애플페이",
+   "토스뱅크",
+   "스위치 캐시백",
+   "현대카드"
+  ]
+ }
+]

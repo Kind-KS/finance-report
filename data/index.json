@@ -1,6 +1,6 @@
 {
  "service": "금융피커 리포트",
- "generated_at": "2026-12-11T07:27:48+09:00",
+ "generated_at": "2026-12-11T08:05:31+09:00",
  "latest": "2026-12-11",
  "reports": [
   {
@@ -16,7 +16,8 @@
     "items": 22,
     "chars": 11845,
     "read_min": 13,
-    "sources": 7
+    "sources": 7,
+    "press_links": 28
    },
    "file": "data/reports/2026-12-11.json"
   },
@@ -33,7 +34,8 @@
     "items": 15,
     "chars": 6499,
     "read_min": 7,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-10.json"
   },
@@ -50,7 +52,8 @@
     "items": 14,
     "chars": 7579,
     "read_min": 8,
-    "sources": 2
+    "sources": 2,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-09.json"
   },
@@ -67,7 +70,8 @@
     "items": 15,
     "chars": 8025,
     "read_min": 9,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-08.json"
   },
@@ -84,7 +88,8 @@
     "items": 16,
     "chars": 7633,
     "read_min": 8,
-    "sources": 6
+    "sources": 6,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-07.json"
   },
@@ -101,7 +106,8 @@
     "items": 22,
     "chars": 8750,
     "read_min": 10,
-    "sources": 5
+    "sources": 5,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-06.json"
   },
@@ -118,7 +124,8 @@
     "items": 14,
     "chars": 11980,
     "read_min": 13,
-    "sources": 7
+    "sources": 7,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-05.json"
   },
@@ -135,7 +142,8 @@
     "items": 26,
     "chars": 10539,
     "read_min": 12,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-04.json"
   },
@@ -152,7 +160,8 @@
     "items": 24,
     "chars": 10987,
     "read_min": 12,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-03.json"
   },
@@ -169,7 +178,8 @@
     "items": 23,
     "chars": 10951,
     "read_min": 12,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-02.json"
   },
@@ -186,7 +196,8 @@
     "items": 23,
     "chars": 10682,
     "read_min": 12,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-12-01.json"
   },
@@ -203,7 +214,8 @@
     "items": 21,
     "chars": 10671,
     "read_min": 12,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-30.json"
   },
@@ -220,7 +232,8 @@
     "items": 20,
     "chars": 10825,
     "read_min": 12,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-29.json"
   },
@@ -237,7 +250,8 @@
     "items": 22,
     "chars": 10177,
     "read_min": 11,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-28.json"
   },
@@ -254,7 +268,8 @@
     "items": 21,
     "chars": 10328,
     "read_min": 11,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-27.json"
   },
@@ -271,7 +286,8 @@
     "items": 22,
     "chars": 9396,
     "read_min": 10,
-    "sources": 5
+    "sources": 5,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-26.json"
   },
@@ -288,7 +304,8 @@
     "items": 22,
     "chars": 8674,
     "read_min": 10,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-25.json"
   },
@@ -305,7 +322,8 @@
     "items": 22,
     "chars": 8006,
     "read_min": 9,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-24.json"
   },
@@ -322,7 +340,8 @@
     "items": 22,
     "chars": 9140,
     "read_min": 10,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-23.json"
   },
@@ -339,7 +358,8 @@
     "items": 22,
     "chars": 7892,
     "read_min": 9,
-    "sources": 5
+    "sources": 5,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-22.json"
   },
@@ -356,7 +376,8 @@
     "items": 20,
     "chars": 8247,
     "read_min": 9,
-    "sources": 3
+    "sources": 3,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-21.json"
   },
@@ -373,7 +394,8 @@
     "items": 20,
     "chars": 8620,
     "read_min": 10,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-20.json"
   },
@@ -390,7 +412,8 @@
     "items": 20,
     "chars": 9370,
     "read_min": 10,
-    "sources": 4
+    "sources": 4,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-19.json"
   },
@@ -407,7 +430,8 @@
     "items": 20,
     "chars": 5904,
     "read_min": 7,
-    "sources": 5
+    "sources": 5,
+    "press_links": 0
    },
    "file": "data/reports/2026-11-18.json"
   }

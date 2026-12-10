@@ -26,6 +26,7 @@ DATA = os.path.join(ROOT, "data")
 RAW = os.path.join(DATA, "raw")
 REPORTS = os.path.join(DATA, "reports")
 PERIODS = os.path.join(DATA, "periods")
+SRC_DIR = os.path.join(DATA, "sources")
 
 WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
 
@@ -376,6 +377,172 @@ def parse_markdown(text: str) -> list[dict]:
     return out
 
 
+# ── 언론사 원문 링크 ─────────────────────────────────────────────────────────
+# 원칙: 저장하는 것은 언론사명·헤드라인·URL 세 가지뿐이다.
+# 기사 본문이나 발췌문은 읽지도, 옮기지도 않는다(저작권).
+# 입력 형식: downloads/exaone_sources_YYYYMMDD.json 또는 data/sources/YYYY-MM-DD.json
+#   [{"part": 1..4, "category": "market|regulator|bank|internet", "press": "언론사명",
+#     "headline": "기사 헤드라인", "url": "https://...", "keywords": ["..."]}]
+SOURCE_FIELDS = ("press", "headline", "url")
+MAX_SOURCES_PER_ITEM = 5
+MIN_MATCH_SCORE = 8.0
+
+
+def discover_source_files(date: str) -> list[str]:
+    """한 날짜의 언론사 원문 목록 파일 후보(존재하는 것만)."""
+    ws = os.path.dirname(ROOT)
+    compact = date.replace("-", "")
+    cands = [
+        os.path.join(ws, "downloads", f"exaone_sources_{compact}.json"),
+        os.path.join(ws, "downloads", "sources", f"exaone_sources_{compact}.json"),
+        os.path.join(SRC_DIR, f"{date}.json"),
+    ]
+    return [p for p in cands if os.path.isfile(p)]
+
+
+def read_source_file(path: str) -> list[dict]:
+    """파일 1건을 읽어 press·headline·url만 남긴다. 형식이 틀린 항목은 버린다."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"  ! 언론사 원문 파일 무시({path}): {e}")
+        return []
+    if isinstance(data, dict):
+        data = data.get("sources") or data.get("items") or []
+    if not isinstance(data, list):
+        print(f"  ! 언론사 원문 파일 형식 오류({path}): 목록이 아님")
+        return []
+    out = []
+    for raw in data:
+        if not isinstance(raw, dict):
+            continue
+        press = str(raw.get("press") or "").strip()
+        headline = str(raw.get("headline") or "").strip()
+        url = str(raw.get("url") or "").strip()
+        # 확인되지 않은·추측 링크는 넣지 않는다: http(s) 절대주소만 통과
+        if not press or not headline or not re.match(r"^https?://[^\s]+", url):
+            continue
+        cat = raw.get("category") if raw.get("category") in CAT_IDS else None
+        part = raw.get("part") if raw.get("part") in (1, 2, 3, 4) else None
+        if cat is None and part is not None:
+            cat = PART_PRIOR.get(part)
+        kws = [k.strip() for k in (raw.get("keywords") or []) if isinstance(k, str) and k.strip()]
+        hint = str(raw.get("item_hint") or "").strip()
+        out.append({"press": press, "headline": headline, "url": url,
+                    "category": cat, "part": part, "keywords": kws, "item_hint": hint})
+    return out
+
+
+def load_sources(date: str) -> list[dict]:
+    """후보 파일을 모두 합치고 URL 기준으로 중복을 제거한다."""
+    seen: set[str] = set()
+    out: list[dict] = []
+    for path in discover_source_files(date):
+        for s in read_source_file(path):
+            key = s["url"].split("#")[0].rstrip("/")
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(s)
+    return out
+
+
+def persist_sources(date: str, sources: list[dict]) -> None:
+    """downloads/에서 읽은 목록을 저장소(data/sources/)에도 남겨 다음 빌드에서도 쓰게 한다."""
+    if not sources:
+        return
+    payload = [
+        {k: s[k] for k in ("part", "category", "press", "headline", "url", "keywords")}
+        | ({"item_hint": s["item_hint"]} if s.get("item_hint") else {})
+        for s in sources
+    ]
+    dst = os.path.join(SRC_DIR, f"{date}.json")
+    if os.path.isfile(dst):
+        try:
+            with open(dst, encoding="utf-8") as f:
+                if json.load(f) == payload:
+                    return
+        except (OSError, json.JSONDecodeError):
+            pass
+    os.makedirs(SRC_DIR, exist_ok=True)
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
+def match_sources(items: list[dict], sources: list[dict]) -> tuple[int, list[str]]:
+    """언론사 원문을 같은 분야·부의 항목에 키워드 점수로 붙인다.
+
+    - `item_hint`가 있으면 제목에 그 문구가 듣는 항목 하나에 바로 붙인다(같은 날 비슷한
+      기사가 여러 개일 때 날짜·대상이 다른 기사가 엉뚱한 카드에 달리는 것을 막는 용도).
+    - 나머지는 제목 키워드 일치 또는 본문 키워드 2가지 이상 일치가 있을 때만 붙인다.
+      근거가 약한 기사는 버린다(관련 없는 기사를 카드에 달지 않기 위해).
+    항목 dict에 sources=[{press, headline, url}, ...] 를 점수 높은 순으로 넣는다.
+    """
+    if not sources:
+        return 0, []
+    used: set[int] = set()
+    per_item: dict[int, int] = {}
+    attached = 0
+
+    def attach(si: int, ii: int) -> bool:
+        nonlocal attached
+        if si in used or per_item.get(ii, 0) >= MAX_SOURCES_PER_ITEM:
+            return False
+        s = sources[si]
+        items[ii].setdefault("sources", []).append({k: s[k] for k in SOURCE_FIELDS})
+        used.add(si)
+        per_item[ii] = per_item.get(ii, 0) + 1
+        attached += 1
+        return True
+
+    # 1) item_hint 가 있는 기사는 제목이 맞는 항목 하나에 직행
+    for si, s in enumerate(sources):
+        hint = s.get("item_hint")
+        if not hint:
+            continue
+        hits = [ii for ii, it in enumerate(items) if hint in (it.get("title") or "")]
+        if len(hits) == 1:
+            attach(si, hits[0])
+        elif hits:
+            print(f"  · 원문 힌트 '{hint}'가 여러 항목에 걸려 점수로 판단합니다")
+
+    # 2) 나머지는 키워드 점수
+    scored: list[tuple[float, int, int]] = []
+    for si, s in enumerate(sources):
+        if si in used or s.get("item_hint"):
+            continue
+        for ii, it in enumerate(items):
+            same_cat = bool(s["category"]) and s["category"] == it["category"]
+            same_part = bool(s["part"]) and s["part"] == it["part"]
+            if not same_cat and not same_part:
+                continue
+            score = 3.0 if same_cat else 0.0
+            if same_part:
+                score += 1.0
+            body = it.get("body") or ""
+            title = it.get("title") or ""
+            title_hits = body_hits = 0
+            for kw in s["keywords"]:
+                if kw in title:
+                    score += 6.0
+                    title_hits += 1
+                n = body.count(kw)
+                if n:
+                    score += min(n, 3) * 2.0
+                    body_hits += 1
+            if title_hits == 0 and body_hits < 2:
+                continue
+            if score >= MIN_MATCH_SCORE:
+                scored.append((score, -ii, si))
+    scored.sort(reverse=True)
+    for _score, neg_ii, si in scored:
+        attach(si, -neg_ii)
+
+    dropped = [sources[i]["headline"] for i in range(len(sources)) if i not in used]
+    return attached, dropped
+
+
 def extract_anchors(body: str) -> list[str]:
     found = []
     for m in re.finditer(r"\d{2}:\d{2}", body):
@@ -413,6 +580,14 @@ def build_report(date: str, md_path: str, status: str = "complete") -> dict:
                 "body": it["body"],
             }
         )
+    # 언론사 원문(헤드라인+링크만) 을 항목에 붙인다
+    sources = load_sources(date)
+    attached, dropped = match_sources(items, sources)
+    persist_sources(date, sources)
+    if dropped:
+        print(f"  · {date} 언론사 원문 {len(dropped)}건은 붙일 항목을 찾지 못했습니다: "
+              + " / ".join(h[:40] for h in dropped[:3]))
+
     # 핵심 항목: 카테고리별 중요도 점수 1위
     SIGNAL = (
         "금리", "대출", "예금", "실적", "특판", "FOMC", "보안", "규정", "가이드라인",
@@ -463,6 +638,7 @@ def build_report(date: str, md_path: str, status: str = "complete") -> dict:
             "chars": chars,
             "read_min": max(1, round(chars / 900)),
             "sources": len({i["source"] for i in items}),
+            "press_links": attached,
         },
         "categories": [dict(c, count=cat_count[c["id"]]) for c in CATEGORIES],
         "indicators": INDICATORS.get(date, []),

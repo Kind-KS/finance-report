@@ -42,7 +42,7 @@ function inline(s) {
   return esc(s)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 function renderMd(md) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
@@ -214,6 +214,33 @@ function renderTabs() {
   }
 }
 
+/* 관련 언론사 원문 — 언론사명 + 헤드라인 + 새 탭 링크만. 기사 본문·발췌는 넣지 않는다. */
+function pressBlock(item, limit) {
+  const list = Array.isArray(item.sources) ? item.sources.filter((s) => s && s.url && s.headline) : [];
+  if (!list.length) return null;
+  const box = el("div", "pressbox");
+  box.append(el("div", "lbl", "관련 언론사 원문"));
+  const show = limit ? list.slice(0, limit) : list;
+  for (const s of show) {
+    const a = el("a", "press-link");
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.title = `${s.press} · ${s.headline}`;
+    a.append(el("span", "press", s.press));
+    a.append(el("span", "hl", s.headline));
+    box.append(a);
+  }
+  if (limit && list.length > limit) {
+    const more = el("button", "press-more", `외 ${list.length - limit}건 · 상세에서 보기`);
+    more.type = "button";
+    more.addEventListener("click", () => openModal(item));
+    box.append(more);
+  }
+  box.append(el("div", "cnote", "헤드라인만 표시합니다. 기사 본문은 링크에서 확인하세요."));
+  return box;
+}
+
 function itemCard(item) {
   const card = el("article", "card");
   const top = el("div", "card-top");
@@ -252,6 +279,8 @@ function itemCard(item) {
     box.append(a);
   }
   card.append(box);
+  const press = pressBlock(item, 3);
+  if (press) card.append(press);
   return card;
 }
 
@@ -490,6 +519,15 @@ function openModal(item) {
   }
 
   $("#modalBody").innerHTML = renderMd(item.body || item.summary || "");
+  const modalPress = $("#modalPress");
+  modalPress.textContent = "";
+  const pressEl = pressBlock(item, 0);
+  if (pressEl) {
+    modalPress.append(pressEl);
+    modalPress.hidden = false;
+  } else {
+    modalPress.hidden = true;
+  }
   const rawHref = $("#modalRaw");
   rawHref.href = r.raw ? r.raw.path : "#";
   rawHref.download = r.raw ? r.raw.path.split("/").pop() : "";

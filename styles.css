@@ -203,6 +203,33 @@ section.block { padding: 26px 0 8px; }
 .src-btn .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .src-btn .d { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 600; flex: none; }
 
+/* 관련 언론사 원문 (헤드라인 + 새 탭 링크) */
+.card .pressbox { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 9px; }
+.pressbox .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.press-link {
+  display: flex; align-items: baseline; gap: 8px; padding: 4px 0;
+  font-size: 13px; color: var(--ink-2); text-decoration: none;
+}
+.press-link:hover .hl { color: var(--red); text-decoration: underline; }
+.press-link .press {
+  flex: none; font-size: 10.5px; font-weight: 800; color: var(--red);
+  border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px;
+  letter-spacing: 0.01em; white-space: nowrap;
+}
+.press-link .hl {
+  min-width: 0; font-weight: 600; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.press-more {
+  border: 0; background: transparent; padding: 4px 0 0; cursor: pointer;
+  font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: underline;
+}
+.press-more:hover { color: var(--red); }
+.pressbox .cnote { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.modal-press { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.modal-press .press-link { font-size: 13.5px; }
+.modal-press .press-link .hl { -webkit-line-clamp: 4; }
+
 /* 핵심 흐름 (기간 리포트) */
 .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 .hl {

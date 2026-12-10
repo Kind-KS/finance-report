@@ -41,6 +41,22 @@ def main() -> int:
         check("핵심 카드 렌더", cards.count() >= 4, f"{cards.count()}장")
         check("목차 렌더", page.locator("#tocList .toc-item").count() >= 6)
         check("아카이브 렌더", page.locator("#archiveGrid .arch").count() >= 10)
+
+        # 1-1) 관련 언론사 원문 (헤드라인 + 새 탭 링크, 본문 없음)
+        press_links = page.locator("#tabBody .press-link")
+        check("카드에 관련 언론사 원문", press_links.count() >= 4, f"{press_links.count()}건")
+        check("‘관련 언론사 원문’ 라벨", page.locator("#tabBody .pressbox .lbl").count() >= 1,
+              page.locator("#tabBody .pressbox .lbl").first.inner_text() if press_links.count() else "")
+        attrs = press_links.first.evaluate("a => ({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel'),press:a.querySelector('.press')?.textContent,hl:a.querySelector('.hl')?.textContent,text:a.textContent})")
+        check("원문 링크 http(s)", str(attrs["href"]).startswith("http"), str(attrs["href"])[:70])
+        check("원문 링크 새 탭", attrs["target"] == "_blank", str(attrs["target"]))
+        check("원문 링크 rel", "noopener" in (attrs["rel"] or "") and "noreferrer" in (attrs["rel"] or ""), str(attrs["rel"]))
+        check("언론사명 + 헤드라인만", bool(attrs["press"].strip()) and 0 < len(attrs["hl"].strip()) <= 120
+              and len(attrs["text"].strip()) <= 140, f"{attrs['press']} / {attrs['hl'][:40]}")
+        bad_links = press_links.evaluate_all("as => as.filter(a => !/^https?:/.test(a.getAttribute('href')||'') || !a.getAttribute('rel')?.includes('noopener')).length")
+        check("모든 원문 링크 형식", bad_links == 0, f"잘못된 링크 {bad_links}건")
+        long_text = page.locator("#tabBody .pressbox").evaluate_all("bs => bs.map(b => b.innerText.length).sort((x,y)=>y-x)[0] || 0")
+        check("원문 영역에 본문·발췌 없음", long_text <= 600, f"가장 긴 영역 {long_text}자")
         tabs = page.locator("#tabs button")
         labels = [tabs.nth(i).inner_text().replace("\n", " ") for i in range(tabs.count())]
         check("탭 6종", len(labels) == 6, " | ".join(labels))
@@ -66,10 +82,28 @@ def main() -> int:
         # 4) 카드 상세 모달
         page.locator("#tabs button", has_text="전체·핵심").first.click()
         page.wait_for_timeout(250)
-        page.locator("#tabBody .card h3 button").first.click()
+        page.locator("#tabBody .card:has(.pressbox) h3 button").first.click()
         page.wait_for_timeout(350)
         check("모달 열림", page.locator("#modal.open").count() == 1)
         check("모달 본문", len(page.inner_text("#modalBody")) > 80, page.inner_text("#modalBody")[:60])
+        modal_press = page.locator("#modalPress .press-link")
+        check("모달에 관련 언론사 원문", modal_press.count() >= 1, f"{modal_press.count()}건")
+        if modal_press.count():
+            m = modal_press.first.evaluate("a => ({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')})")
+            check("모달 원문 링크 형식", m["href"].startswith("http") and m["target"] == "_blank" and "noreferrer" in (m["rel"] or ""),
+                  f"{m['href'][:60]}")
+            # 클릭하면 새 탭으로 언론사 원문이 열린다
+            href = m["href"]
+            with page.context.expect_page() as popup_info:
+                modal_press.first.click()
+            popup = popup_info.value
+            try:
+                popup.wait_for_load_state("domcontentloaded", timeout=15000)
+            except Exception:
+                pass
+            check("원문 링크 클릭 → 새 탭", popup.url.startswith("http"), popup.url[:80])
+            popup.close()
+            page.bring_to_front()
         page.screenshot(path=os.path.join(OUT, "04-modal.png"))
         page.keyboard.press("Escape")
         page.wait_for_timeout(200)
@@ -126,14 +160,15 @@ def main() -> int:
 
         # 10) 모바일
         mob = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
-        mob.goto(BASE + "/index.html#daily/2026-12-10", wait_until="networkidle")
+        mob.goto(BASE + "/index.html#daily/2026-12-11", wait_until="networkidle")
         mob.wait_for_timeout(800)
         check("모바일 렌더", mob.locator("#tabBody .card").count() >= 3)
         mob.screenshot(path=os.path.join(OUT, "09-mobile.png"), full_page=False)
         mob.locator("#modalClose").is_visible()
-        mob.locator("#tabBody .card h3 button").first.click()
+        mob.locator("#tabBody .card:has(.pressbox) h3 button").first.click()
         mob.wait_for_timeout(300)
         check("모바일 모달", mob.locator("#modal.open").count() == 1)
+        check("모바일 모달 원문 링크", mob.locator("#modalPress .press-link").count() >= 1)
         mob.screenshot(path=os.path.join(OUT, "10-mobile-modal.png"))
 
         # 11) 404/리소스 오류 확인
