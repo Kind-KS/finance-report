@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""금융피커 리포트 — Playwright 렌더링/동작 검증.
+"""금융AllOne — Playwright 렌더링/동작 검증.
 
 사용법
   python3 -m http.server 8811 &         (저장소 루트에서)
@@ -14,6 +14,10 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8811"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
 os.makedirs(OUT, exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, "data", "index.json"), encoding="utf-8") as f:
+    INDEX = json.load(f)
+LATEST_LABEL = INDEX["reports"][0]["label"]
 
 errors: list[str] = []
 checks: list[tuple[str, bool, str]] = []
@@ -33,9 +37,13 @@ def main() -> int:
         page.goto(BASE + "/index.html", wait_until="networkidle")
         page.wait_for_timeout(700)
 
+        # 0) 브랜드·제목
+        check("사이트 제목 금융AllOne", "금융AllOne" in page.title(), page.title())
+        check("상단 로고 금융AllOne", "금융AllOne" in page.inner_text(".brand"), page.inner_text(".brand"))
+
         # 1) 최신 일간 리포트
         hl = page.inner_text("#headline")
-        check("일간 리포트 로드", "뉴욕증시 급락" in hl, hl[:60])
+        check("일간 리포트 로드", hl.startswith(INDEX["reports"][0]["headline"][:24]), hl[:60])
         check("히어로 메타", "항목" in page.inner_text("#heroMeta"), page.inner_text("#heroMeta"))
         cards = page.locator("#tabBody .card")
         check("핵심 카드 렌더", cards.count() >= 4, f"{cards.count()}장")
@@ -116,13 +124,49 @@ def main() -> int:
         page.keyboard.press("Escape")
         page.wait_for_timeout(150)
 
-        # 6) 날짜 변경 (일간)
-        picker = page.locator("#periodPicker")
-        opts = picker.locator("option")
-        check("날짜 셀렉트 옵션", opts.count() >= 20, f"{opts.count()}개")
-        picker.select_option(index=6)
+        # 6) 발행일 달력 (일간)
+        trigger = page.locator("#calTrigger")
+        check("달력 트리거 라벨", "2026년" in trigger.inner_text(), trigger.inner_text())
+        page.locator("#calTrigger").click()
+        page.wait_for_timeout(250)
+        check("달력 열림", page.locator("#calPanel").is_visible() and trigger.get_attribute("aria-expanded") == "true")
+        check("달력 타이틀", "년" in page.inner_text(".cal-title") and "월" in page.inner_text(".cal-title"),
+              page.inner_text(".cal-title"))
+        dows = page.locator(".cal-dow span").all_inner_texts()
+        check("요일 7열(일~토)", dows == ["일", "월", "화", "수", "목", "금", "토"], " ".join(dows))
+        cells = page.locator(".cal-grid > *")
+        check("그리드 7의 배수", cells.count() % 7 == 0, f"{cells.count()}칸")
+        avail = page.locator(".cal-grid button.cal-cell.has")
+        check("발행일 표시", avail.count() >= 10, f"{avail.count()}일")
+        check("비발행일 비활성", page.locator(".cal-grid button.cal-cell.off:disabled").count() >= 1)
+        check("현재 날짜 강조", page.locator(".cal-grid .cal-cell.current").count() == 1)
+        page.screenshot(path=os.path.join(OUT, "05-calendar.png"))
+
+        # 6-1) 발행일 클릭 → 리포트 전환
+        target_key = avail.nth(5).get_attribute("data-date")
+        avail.nth(5).click()
         page.wait_for_timeout(800)
-        check("날짜 변경 반영", page.inner_text("#heroMeta").startswith("2026"), page.inner_text("#heroMeta"))
+        meta = page.inner_text("#heroMeta")
+        check("발행일 클릭 → 리포트 전환", target_key.replace("-", ".") in meta, f"{target_key} → {meta[:26]}")
+        check("클릭 후 달력 닫힘", not page.locator("#calPanel").is_visible(), str(page.locator("#calPanel").is_visible()))
+        check("해시 반영", target_key in page.url, page.url)
+
+        # 6-2) 월 이동
+        page.locator("#calTrigger").click()
+        page.wait_for_timeout(200)
+        title_before = page.inner_text(".cal-title")
+        page.locator(".cal-nav").first.click()
+        page.wait_for_timeout(200)
+        title_after = page.inner_text(".cal-title")
+        check("이전 달 이동", title_before != title_after, f"{title_before} → {title_after}")
+        page.locator(".cal-nav").nth(1).click()
+        page.wait_for_timeout(200)
+        check("다음 달 복귀", page.inner_text(".cal-title") == title_before, page.inner_text(".cal-title"))
+
+        # 6-3) 최신 발행일 빠른 이동
+        page.locator(".cal-quick", has_text="최신 발행일").click()
+        page.wait_for_timeout(800)
+        check("최신 발행일 이동", trigger.inner_text() == LATEST_LABEL, f"{trigger.inner_text()} / {LATEST_LABEL}")
         page.screenshot(path=os.path.join(OUT, "05-other-date.png"))
 
         # 7) 검색
@@ -143,15 +187,23 @@ def main() -> int:
             page.locator(f"#mainNav button[data-view='{view}']").click()
             page.wait_for_timeout(900)
             hl = page.inner_text("#headline")
-            check(f"{label} 리포트 로드", expect in page.inner_text("#periodPicker"), hl[:50])
+            check(f"{label} 리포트 로드", expect in page.inner_text("#calTriggerLabel"), hl[:50])
             check(f"{label} 지표 표", page.locator("#indicatorsBody table.data").count() >= 1)
             check(f"{label} 카드", page.locator("#tabBody .card").count() >= 4,
                   f"{page.locator('#tabBody .card').count()}장")
             page.screenshot(path=os.path.join(OUT, f"07-{view}.png"))
             if view != "quarter":
-                page.locator("#periodPicker").select_option(index=1)
+                before = page.inner_text("#calTriggerLabel")
+                page.locator("#calTrigger").click()
+                page.wait_for_timeout(250)
+                rows = page.locator("#calPanel .cal-period")
+                check(f"{label} 기간 목록", rows.count() >= 2, f"{rows.count()}개")
+                page.screenshot(path=os.path.join(OUT, f"07-{view}-picker.png"))
+                rows.nth(1).click()
                 page.wait_for_timeout(700)
-                check(f"{label} 기간 변경", page.inner_text("#periodPicker") != "", page.inner_text("#periodPicker"))
+                after = page.inner_text("#calTriggerLabel")
+                check(f"{label} 기간 변경", after != before and not page.locator("#calPanel").is_visible(),
+                      f"{before} → {after}")
 
         # 9) 분기 원문(요약 md) + 지표 비교표
         page.locator("body").press("End")
@@ -170,6 +222,27 @@ def main() -> int:
         check("모바일 모달", mob.locator("#modal.open").count() == 1)
         check("모바일 모달 원문 링크", mob.locator("#modalPress .press-link").count() >= 1)
         mob.screenshot(path=os.path.join(OUT, "10-mobile-modal.png"))
+        mob.locator("#modalClose").click()
+        mob.wait_for_timeout(200)
+
+        # 10-1) 모바일 달력
+        mob.locator("#calTrigger").click()
+        mob.wait_for_timeout(300)
+        box = mob.locator("#calPanel").bounding_box()
+        check("모바일 달력 열림", mob.locator("#calPanel").is_visible())
+        check("모바일 달력 화면 안", bool(box) and box["x"] >= 0 and box["x"] + box["width"] <= 390
+              and box["width"] >= 280, str(box))
+        mavail = mob.locator(".cal-grid button.cal-cell.has")
+        check("모바일 발행일 버튼", mavail.count() >= 10, f"{mavail.count()}일")
+        cell_box = mavail.first.bounding_box()
+        check("모바일 달력 터치 크기", bool(cell_box) and cell_box["height"] >= 34 and cell_box["width"] >= 30, str(cell_box))
+        mob.screenshot(path=os.path.join(OUT, "11-mobile-calendar.png"))
+        mkey = mavail.nth(4).get_attribute("data-date")
+        mavail.nth(4).click()
+        mob.wait_for_timeout(700)
+        check("모바일 날짜 선택", mkey.replace("-", ".") in mob.inner_text("#heroMeta"),
+              f"{mkey} → {mob.inner_text('#heroMeta')[:26]}")
+        mob.screenshot(path=os.path.join(OUT, "12-mobile-selected.png"))
 
         # 11) 404/리소스 오류 확인
         page.goto(BASE + "/index.html", wait_until="networkidle")

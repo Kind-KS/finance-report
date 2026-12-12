@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""금융피커 리포트 — 브리핑 원문(.md) → 정적 웹앱 데이터(JSON) 빌더.
+"""금융AllOne — 브리핑 원문(.md) → 정적 웹앱 데이터(JSON) 빌더.
 
 사용법
   python3 scripts/build_report.py                 # 등록된 전체 원문 다시 빌드 + index.json
@@ -761,7 +761,7 @@ def build_period(spec: dict, status: str = "complete") -> dict:
 
 
 def render_period_md(p: dict) -> str:
-    lines = [f"# {p['label']} — 금융피커 리포트", "", f"기간: {p['range']}", ""]
+    lines = [f"# {p['label']} — 금융AllOne", "", f"기간: {p['range']}", ""]
     if p.get("status_note"):
         lines += [f"> {p['status_note']}", ""]
     lines += ["## AI 총평", "", p["headline"], ""]
@@ -878,7 +878,7 @@ def build_index() -> dict:
         periods[key].sort(key=lambda p: p["range"], reverse=True)
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
     return {
-        "service": "금융피커 리포트",
+        "service": "금융AllOne",
         "generated_at": now,
         "latest": reports[0]["date"] if reports else None,
         "reports": reports,

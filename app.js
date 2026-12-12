@@ -1,4 +1,4 @@
-/* 금융피커 리포트 — 정적 웹앱 (데이터: data/index.json, data/reports/*.json, data/periods/*.json) */
+/* 금융AllOne — 정적 웹앱 (데이터: data/index.json, data/reports/*.json, data/periods/*.json) */
 "use strict";
 
 const CATS = [
@@ -119,7 +119,7 @@ async function load(id, pushHash = true) {
   const entry = itemFor(id);
   if (!entry) return;
   state.id = id;
-  $("#periodPicker").value = id;
+  updateCalTrigger();
   try {
     state.report = await fetchJson(entry.file);
   } catch (e) {
@@ -143,7 +143,7 @@ function renderAll() {
   renderToc();
   renderArchive();
   $("#footStamp").textContent = "업데이트 " + (state.index.generated_at || "").replace("T", " ").slice(0, 16).replace(/-/g, ".");
-  document.title = `${state.report.label} · 금융피커 리포트`;
+  document.title = `${state.report.label} · 금융AllOne`;
 }
 
 function renderHero() {
@@ -543,21 +543,198 @@ function closeModal() {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-/* ── 기간 선택·이동 ───────────────────────────────────────── */
-function fillPicker() {
-  const sel = $("#periodPicker");
-  sel.textContent = "";
-  for (const entry of listFor(state.view)) {
-    const opt = document.createElement("option");
-    opt.value = entry.id;
-    opt.textContent =
-      state.view === "daily"
-        ? entry.label
-        : `${entry.label} (${entry.range_short})`;
-    sel.append(opt);
-  }
-  sel.value = state.id;
+/* ── 발행일 달력 ─────────────────────────────────────────── */
+const CAL_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const cal = { month: null, open: false, note: "" };
+const pad2 = (n) => String(n).padStart(2, "0");
+const ymOf = (dateKey) => String(dateKey || "").slice(0, 7);
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
+function dailyMap() {
+  const m = new Map();
+  for (const r of state.index.reports || []) m.set(r.date || r.id, r);
+  return m;
+}
+function dailyMonths() {
+  return Array.from(new Set((state.index.reports || []).map((r) => ymOf(r.date || r.id)))).sort();
+}
+function shiftMonth(month, delta) {
+  const [y, m] = month.split("-").map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+}
+function monthLabel(month) {
+  const [y, m] = month.split("-").map(Number);
+  return `${y}년 ${m}월`;
+}
+
+function selectDay(key) {
+  closeCal();
+  if (key !== state.id) load(key);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderCal() {
+  const panel = $("#calPanel");
+  if (!panel) return;
+  panel.textContent = "";
+  if (state.view === "daily") renderCalDaily(panel);
+  else renderCalPeriods(panel);
+}
+
+/* 일간 — 월 단위 달력 그리드 */
+function renderCalDaily(panel) {
+  const list = state.index.reports || [];
+  const map = dailyMap();
+  const months = dailyMonths();
+  const month = cal.month || ymOf((map.get(state.id) || {}).date || todayKey());
+  cal.month = month;
+  const [y, m] = month.split("-").map(Number);
+  const minMonth = months[0] || month;
+  const maxMonth = months[months.length - 1] || month;
+
+  const head = el("div", "cal-head");
+  const prev = el("button", "cal-nav", "‹");
+  prev.type = "button";
+  prev.setAttribute("aria-label", "이전 달");
+  prev.disabled = month <= minMonth;
+  prev.addEventListener("click", () => { cal.month = shiftMonth(month, -1); cal.note = ""; renderCal(); });
+  const next = el("button", "cal-nav", "›");
+  next.type = "button";
+  next.setAttribute("aria-label", "다음 달");
+  next.disabled = month >= maxMonth;
+  next.addEventListener("click", () => { cal.month = shiftMonth(month, 1); cal.note = ""; renderCal(); });
+  head.append(prev, el("strong", "cal-title", monthLabel(month)), next);
+  panel.append(head);
+
+  const dow = el("div", "cal-dow");
+  CAL_DOW.forEach((d, i) => dow.append(el("span", i === 0 ? "sun" : i === 6 ? "sat" : null, d)));
+  panel.append(dow);
+
+  const grid = el("div", "cal-grid");
+  const startDow = new Date(y, m - 1, 1).getDay();
+  const daysInMonth = new Date(y, m, 0).getDate();
+  for (let i = 0; i < startDow; i++) grid.append(el("span", "cal-cell blank"));
+
+  const tKey = todayKey();
+  let count = 0;
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = `${y}-${pad2(m)}-${pad2(day)}`;
+    const entry = map.get(key);
+    let cell;
+    if (entry) {
+      count++;
+      cell = el("button", "cal-cell has");
+      cell.type = "button";
+      cell.dataset.date = key;
+      cell.title = `${entry.label} · 항목 ${nf(entry.stats.items)}건` +
+        (entry.status === "draft" ? " · 1차 요약" : "");
+      cell.setAttribute("aria-label", `${entry.label} 리포트 열기`);
+      cell.append(el("span", "num", String(day)), el("i", "dot"));
+      if (key === state.id) {
+        cell.classList.add("current");
+        cell.setAttribute("aria-current", "date");
+      }
+      cell.addEventListener("click", () => selectDay(key));
+    } else {
+      cell = el("button", "cal-cell off");
+      cell.type = "button";
+      cell.disabled = true;
+      cell.append(el("span", "num", String(day)));
+      cell.setAttribute("aria-label", `${monthLabel(month)} ${day}일 · 발행된 리포트 없음`);
+    }
+    if (key === tKey) cell.classList.add("today");
+    grid.append(cell);
+  }
+  const tail = (7 - ((startDow + daysInMonth) % 7)) % 7;
+  for (let i = 0; i < tail; i++) grid.append(el("span", "cal-cell blank"));
+  panel.append(grid);
+
+  const foot = el("div", "cal-foot");
+  const today = el("button", "cal-quick", "오늘");
+  today.type = "button";
+  today.addEventListener("click", () => {
+    const t = todayKey();
+    if (map.has(t)) { selectDay(t); return; }
+    cal.month = ymOf(t);
+    cal.note = "오늘 발행된 리포트는 아직 없습니다.";
+    renderCal();
+  });
+  const latest = el("button", "cal-quick primary", "최신 발행일");
+  latest.type = "button";
+  latest.disabled = !list.length || (list[0] && list[0].id === state.id);
+  latest.addEventListener("click", () => { if (list.length) selectDay(list[0].id); });
+  foot.append(today, latest);
+  const legend = el("span", "cal-legend");
+  legend.append(el("i", "dot"), document.createTextNode("발행된 날"));
+  foot.append(legend);
+  panel.append(foot);
+
+  if (cal.note) panel.append(el("div", "cal-note", cal.note));
+  panel.append(el("div", "cal-hint", count
+    ? `이 달 발행 ${count}일 · 회색 날짜는 리포트가 없습니다.`
+    : "이 달에는 발행된 리포트가 없습니다. 회색 날짜는 선택할 수 없습니다."));
+}
+
+/* 주간·월간·분기 — 같은 패널 안의 기간 목록 */
+function renderCalPeriods(panel) {
+  const list = listFor(state.view);
+  panel.append(el("div", "cal-sub", VIEW_TITLE[state.view].archive));
+  const wrap = el("div", "cal-periods");
+  for (const entry of list) {
+    const b = el("button", "cal-period");
+    b.type = "button";
+    if (entry.id === state.id) b.classList.add("current");
+    b.append(el("span", "t", entry.label));
+    b.append(el("span", "r", entry.range_short || ""));
+    if (entry.id === state.id) b.append(el("span", "now", "열람 중"));
+    b.addEventListener("click", () => {
+      closeCal();
+      if (entry.id !== state.id) load(entry.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    wrap.append(b);
+  }
+  panel.append(wrap);
+}
+
+function updateCalTrigger() {
+  const lbl = $("#calTriggerLabel");
+  if (!lbl) return;
+  const entry = state.id ? itemFor(state.id) : null;
+  if (!entry) { lbl.textContent = "발행일 선택"; return; }
+  lbl.textContent = state.view === "daily"
+    ? entry.label
+    : `${entry.label} (${entry.range_short || ""})`;
+  if (state.view === "daily") cal.month = ymOf(entry.date || entry.id);
+}
+
+function openCal() {
+  const panel = $("#calPanel");
+  if (!panel) return;
+  const entry = state.id ? itemFor(state.id) : null;
+  if (state.view === "daily") cal.month = ymOf((entry && (entry.date || entry.id)) || todayKey());
+  cal.note = "";
+  renderCal();
+  panel.hidden = false;
+  $("#calWrap").classList.add("open");
+  $("#calTrigger").setAttribute("aria-expanded", "true");
+  cal.open = true;
+}
+
+function closeCal() {
+  const panel = $("#calPanel");
+  if (!panel || panel.hidden) { cal.open = false; return; }
+  panel.hidden = true;
+  $("#calWrap").classList.remove("open");
+  $("#calTrigger").setAttribute("aria-expanded", "false");
+  cal.open = false;
+}
+
+function toggleCal() { if (cal.open) closeCal(); else openCal(); }
 
 function switchView(view) {
   state.view = view;
@@ -568,7 +745,8 @@ function switchView(view) {
   if (!list.length) return;
   state.query = "";
   $("#searchInput").value = "";
-  fillPicker();
+  closeCal();
+  updateCalTrigger();
   load(list[0].id);
 }
 
@@ -606,14 +784,21 @@ async function boot() {
   for (const b of document.querySelectorAll("#mainNav button")) {
     b.setAttribute("aria-selected", String(b.dataset.view === state.view));
   }
-  fillPicker();
+  updateCalTrigger();
   if (state.id) await load(state.id, false);
 
   $("#mainNav").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-view]");
     if (b) switchView(b.dataset.view);
   });
-  $("#periodPicker").addEventListener("change", (e) => load(e.target.value));
+  $("#calTrigger").addEventListener("click", (e) => { e.stopPropagation(); toggleCal(); });
+  document.addEventListener("click", (e) => {
+    if (!cal.open) return;
+    const t = e.target;
+    // 패널을 다시 그리면 클릭한 버튼이 DOM에서 떨어져 closest()가 null이 된다 → 내부 클릭으로 본다
+    if (t && t.closest && (t.closest("#calWrap") || !document.contains(t))) return;
+    closeCal();
+  });
   $("#prevBtn").addEventListener("click", () => step(1));
   $("#nextBtn").addEventListener("click", () => step(-1));
   $("#rawBtn").addEventListener("click", downloadCurrentRaw);
@@ -632,7 +817,9 @@ async function boot() {
   $("#modalClose").addEventListener("click", closeModal);
   $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && $("#modal").classList.contains("open")) closeModal();
+    if (e.key !== "Escape") return;
+    if ($("#modal").classList.contains("open")) { closeModal(); return; }
+    if (cal.open) { closeCal(); $("#calTrigger").focus(); }
   });
   $("#brandLink").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
@@ -650,7 +837,7 @@ async function boot() {
     }
     state.query = "";
     $("#searchInput").value = "";
-    fillPicker();
+    closeCal();
     load(target, false);
   });
 }
