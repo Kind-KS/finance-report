@@ -1,0 +1,522 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "'검은 금요일'…코스피, AI 자금 조달 우려에 5.36% 급락 5,064(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261211125051008",
+  "keywords": [
+   "코스피",
+   "5,064.32",
+   "5.36%",
+   "코스닥",
+   "707.88",
+   "매도 사이드카"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "'검은 금요일' 코스피, 5%대 급락 마감…5100선 '붕괴'",
+  "url": "https://www.newsis.com/view/NISX20261211_0003905671",
+  "keywords": [
+   "코스피",
+   "5100선",
+   "종가",
+   "2주 만"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "또 검은 금요일…코스피, 매도 사이드카 이어 5%대 급락 마감",
+  "url": "https://www.mt.co.kr/stock/2026/12/11/2026121115435141074",
+  "keywords": [
+   "매도 사이드카",
+   "코스피",
+   "급락"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "원/달러 환율, 강달러·위험회피에 6.5원↑…한때 1,335원 돌파",
+  "url": "https://www.yna.co.kr/view/AKR20261211132100002",
+  "keywords": [
+   "원/달러",
+   "1,327.7원",
+   "1,335.3원",
+   "주간거래"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "원/달러 환율, 6.5원 오른 1327.7원",
+  "url": "https://www.mt.co.kr/economy/2026/12/11/2026121108441678922",
+  "keywords": [
+   "원/달러",
+   "1,327.7원",
+   "주간거래 종가"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑",
+  "url": "https://www.yna.co.kr/view/AKR20261212009900072",
+  "keywords": [
+   "다우",
+   "48,993.88",
+   "S&P500",
+   "7,066.17",
+   "나스닥",
+   "23,587.96"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "뉴욕증시, 유가 급락에 숨 돌려 혼조…나스닥 1.09%↑",
+  "url": "https://www.newspim.com/news/view/20261212000011",
+  "keywords": [
+   "주간 하락",
+   "3.17%",
+   "3.48%",
+   "2.48%",
+   "WTI",
+   "77.20달러"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "[뉴욕증시] 다우지수 약세에도 기술주 반등…'속슬' 10.4% 급등",
+  "url": "https://www.fnnews.com/news/202612120623461719",
+  "keywords": [
+   "필라델피아 반도체",
+   "4.24%",
+   "엔비디아",
+   "1.56%",
+   "셰브론"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "신현송 한은총재 \"주요국과 같은 속도로 금리 올릴 필요 없어\"",
+  "url": "https://newspim.com/news/view/20261211000994",
+  "keywords": [
+   "한국은행",
+   "기준금리",
+   "3.25%",
+   "정책 재량",
+   "성장률 3.9%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "노컷뉴스",
+  "headline": "공포에 휩싸인 금융시장…통화긴축, 얼마나 지속될까",
+  "url": "https://www.nocutnews.co.kr/news/6620711",
+  "keywords": [
+   "연준",
+   "4.00~4.25%",
+   "최종금리",
+   "3.75%",
+   "한미 금리차",
+   "1%p"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스웨이",
+  "headline": "한·미 '이중 긴축' 돌입···주담대 7%, 신용대출 8% 시대 온다",
+  "url": "https://www.newsway.co.kr/news/view?ud=2026121113123713898",
+  "keywords": [
+   "주담대",
+   "6.65%",
+   "코픽스",
+   "3.62%",
+   "신용대출",
+   "9.64%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "금리 오르고 엔비디아 몸 사리고…AI 생태계 곳곳서 '경고음'",
+  "url": "https://www.fnnews.com/news/202612111218182705",
+  "keywords": [
+   "엔스케일",
+   "앤트로픽",
+   "코어위브",
+   "CDS",
+   "64%",
+   "오라클",
+   "29%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "고물가에 또 불거진 AI 자금경색 우려 … 연말 반등 열쇠는 23일 PCE",
+  "url": "https://www.mk.co.kr/news/stock/12231756",
+  "keywords": [
+   "CPI",
+   "PCE",
+   "AI 자금경색",
+   "코스피"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "신현송, 최태원 긴축 속도 질문에 \"반드시 글로벌 금리 따르지 않아…집무실에 호미 있다\"(종합)",
+  "url": "https://www.newsis.com/view/NISX20261211_0003905934",
+  "keywords": [
+   "한국은행-대한상의 세미나",
+   "AI 수요",
+   "호미",
+   "최태원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도자료",
+  "headline": "금융위원회, ｢정부혁신 국민제안창구｣로 국민의 목소리를 듣습니다",
+  "url": "https://www.fsc.go.kr/no010101/88352",
+  "keywords": [
+   "정부혁신",
+   "국민제안",
+   "2027년 1월 15일",
+   "익명제안"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도설명자료",
+  "headline": "\"금융위원회는 심도있는 논의와 검토를 거쳐 이용자 보호 및 디지털자산업 신뢰 제고를 위한 「디지털자산법」 입법 추진 방안을 마련하였습니다\"",
+  "url": "https://www.fsc.go.kr/no010102/88351",
+  "keywords": [
+   "디지털자산법",
+   "가상자산거래소",
+   "지분 제한",
+   "조선일보"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 입법예고",
+  "headline": "｢자본시장 대전환위원회의 설치 및 운영에 관한 규정｣ 제정안 행정예고",
+  "url": "https://www.fsc.go.kr/po040301/view?curPage=1&noticeId=4196",
+  "keywords": [
+   "자본시장 대전환위원회",
+   "행정예고",
+   "2026-12-21",
+   "위원장"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "FSC Press Release",
+  "headline": "[Capital Market Transformation Committee] Committee Appoints Members of International Advisory Council, Accelerating Capital Market Reform from the Perspective of Global Investors",
+  "url": "https://www.fsc.go.kr/eng/pr010101/88357",
+  "keywords": [
+   "국제자문단",
+   "IAC",
+   "자본시장 개혁",
+   "December 11"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회 보도자료",
+  "headline": "자본시장 대전환위원회 국회와의 소통 본격화 - 자본시장 대전환 방향에 대한 공감대 형성 및 국회와의 소통협업 의지 공유",
+  "url": "https://www.fsc.go.kr/no010101/88348",
+  "keywords": [
+   "자본시장 대전환위원회",
+   "국회",
+   "소통"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원 보도자료",
+  "headline": "금융감독원, 금융권 합동 '사랑의 온기 나눔' 활동 실시",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250464&menuNo=200218&pageIndex=1",
+  "keywords": [
+   "연탄 9만장",
+   "난방유 5,800L",
+   "개미마을",
+   "황선오 부원장"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "[경제스냅] 금감원, 금융권 합동 '사랑의 온기' 나눔 활동",
+  "url": "https://www.yna.co.kr/view/AKR20261211052900002",
+  "keywords": [
+   "금감원",
+   "연탄 4,000장",
+   "독거노인",
+   "금융권"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "\"금융정책에 당신의 아이디어를\"…금융위, 혁신제안창구 개설",
+  "url": "https://www.fnnews.com/news/202612111032168772",
+  "keywords": [
+   "서민금융",
+   "채무조정",
+   "AI 기반 행정",
+   "1월 15일"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "우리은행, 17일부터 주담대·전세대출 금리 최대 0.36%p 인하",
+  "url": "https://www.yna.co.kr/view/AKR20261211129900002",
+  "keywords": [
+   "우리은행",
+   "주담대",
+   "0.36%p",
+   "전세대출",
+   "0.31%p",
+   "12월 17일"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "조선일보",
+  "headline": "우리은행, 이달 중도상환수수료 면제… 주담대·전세대출 금리 인하",
+  "url": "https://www.chosun.com/economy/stock-finance/2026/12/11/GUZGKOBRGZQWCZDBGM3DKZDCGU/",
+  "keywords": [
+   "중도상환수수료",
+   "12월 14일",
+   "12월 31일",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "중소기업신문",
+  "headline": "만기 짧은 고금리 예금에 돈 몰린다",
+  "url": "https://www.smedaily.co.kr/news/articleView.html?idxno=367376",
+  "keywords": [
+   "우리VIP 정기예금",
+   "연 4.0%",
+   "1,037조7,630억원",
+   "신한은행",
+   "0.50%p"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이코노미스트",
+  "headline": "“주식보다 마음 편하네”…돌아온 연 4% 예금, 7개월 새 100조원 몰렸다",
+  "url": "https://economist.co.kr/article/view/ecn202612110045",
+  "keywords": [
+   "정기예금",
+   "1037조7630억원",
+   "100조5796억원",
+   "요구불예금",
+   "전북은행",
+   "4.20%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스투데이",
+  "headline": "[N2 포커스] 단기예금에 몰리는 뭉칫돈…은행권 조달비용 관리 변수로",
+  "url": "https://news2day.co.kr/article/20261210500280",
+  "keywords": [
+   "단기예금",
+   "39.3%",
+   "신규취급액",
+   "3.56%",
+   "잔액 기준",
+   "3.21%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스핌",
+  "headline": "싼 이자 찾아 변동형 택했는데…주담대 변동금리, 고정형 추월했다",
+  "url": "https://newspim.com/news/view/20261211000777",
+  "keywords": [
+   "주담대",
+   "변동금리",
+   "4.50~6.34%",
+   "고정금리",
+   "4.34~6.33%",
+   "금리 역전"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "IT조선",
+  "headline": "“알뜰 재테크족 잡아라”… 年 4% 예금·절약하면 8% 적금 눈길",
+  "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003155",
+  "keywords": [
+   "케이뱅크",
+   "내맘대로 이자받는 정기예금",
+   "3.91%",
+   "iM뱅크",
+   "e에너지 적금"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "kpinews",
+  "headline": "연말 목돈 잡기 나선 우리은행·카뱅…1억원 맡기면 이자는",
+  "url": "https://www.kpinews.kr/newsView/1065593065566339",
+  "keywords": [
+   "우리VIP 정기예금",
+   "세이프박스",
+   "2.7%",
+   "1억원",
+   "이자"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "AI비서가 물었다 \"대출 되나요?\"…대리 상담 급증에 빗장 거는 은행들",
+  "url": "https://www.newsis.com/view/NISX20261210_0003904422",
+  "keywords": [
+   "AI 비서",
+   "대리 상담",
+   "우리은행 335건",
+   "KB국민",
+   "상담 종료",
+   "본인 확인"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "아시아투데이",
+  "headline": "양자컴퓨터發 보안 위협에…은행권, 암호체계 전환 속도",
+  "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261211010004783",
+  "keywords": [
+   "양자내성암호",
+   "PQC",
+   "KB국민은행",
+   "신한은행",
+   "하나은행",
+   "NH농협은행",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아주경제",
+  "headline": "카뱅·토뱅 뛰어든 애플페이…케이뱅크는 관망",
+  "url": "https://www.ajunews.com/view/20261211150656070",
+  "keywords": [
+   "애플페이",
+   "카카오뱅크",
+   "토스뱅크",
+   "케이뱅크",
+   "20대 53%",
+   "0.15%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "파이낸셜뉴스",
+  "headline": "\"환전 수수료 '0원', 지갑 열렸다\"…인뱅 외화예금의 경쟁력",
+  "url": "https://www.fnnews.com/news/202612101533502078",
+  "keywords": [
+   "외화예수금",
+   "13억2000만달러",
+   "163%",
+   "토스뱅크",
+   "11억7400만달러",
+   "카카오뱅크",
+   "1억4600만달러"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아시아투데이",
+  "headline": "수신 확대 고삐 죈 카카오뱅크…조달 비용 관리 '숙제'",
+  "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261211010004815",
+  "keywords": [
+   "자금조달 비용률",
+   "1.98%",
+   "저원가성 예금",
+   "54.1%",
+   "이자비용",
+   "11.8%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "위키리크스한국",
+  "headline": "[뱅크 NOW] 카카오뱅크·케이뱅크·토스뱅크",
+  "url": "https://wikileaks-kr.org/news/articleView.html?idxno=196206",
+  "keywords": [
+   "핀넥트",
+   "15억원",
+   "케이뱅크",
+   "금융생활 감정보고서",
+   "토스뱅크",
+   "유학생 송금",
+   "환율 우대 70%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "뉴시스",
+  "headline": "카카오뱅크, 주담대 중도상환해약금 면제 6개월 연장",
+  "url": "https://www.newsis.com/view/NISX20261210_0003903465",
+  "keywords": [
+   "중도상환해약금",
+   "2,400억원",
+   "세이프박스",
+   "1억원",
+   "2.70%"
+  ]
+ }
+]
