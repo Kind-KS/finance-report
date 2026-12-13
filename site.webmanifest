@@ -1,0 +1,16 @@
+{
+  "name": "금융AllOne",
+  "short_name": "금융AllOne",
+  "description": "금융위·금감원 보도자료와 시장·은행권 동향을 발행일별로 정리한 JK 전용 금융 리포트.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
