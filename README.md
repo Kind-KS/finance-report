@@ -8,7 +8,7 @@
 
 ## 화면
 
-- **일간**: 발행일 달력(월 이동·오늘/최신 이동·발행일 표시) · 빨간 테두리 `AI Generated` 총평 · 분야 탭(전체·핵심 / 시장·매크로 / 금융당국 / 시중은행 / 인터넷은행 / 원문) · 이슈 카드 → 상세 모달 · 목차 보기 · 과거 발행 리포트(요약 보기, 원문 .md 다운로드)
+- **일간**: 발행일 달력(월 이동·오늘/최신 이동·발행일 표시) · `AI Generated` 총평 카드 · 분야 탭(전체·핵심 / 시장·매크로 / 금융당국 / 시중은행 / 인터넷은행 / 원문) · 이슈 카드 → 상세 모달 · 목차 보기 · 과거 발행 리포트(요약 보기, 원문 .md 다운로드)
 - **주간 / 월간 / 분기**: 기간 선택(달력 패널의 기간 목록) · AI 총평 · 핵심 흐름 · 지표 비교표 · 분야별 카드 · 기간에 포함된(또는 근거) 일간 리포트 · 요약 원문(.md)
 - 키워드 검색, 모바일/데스크톱 반응형, Pretendard 전수 적용.
 
@@ -16,8 +16,12 @@
 
 ```
 index.html                   화면
-styles.css                   스타일
+styles.css                   스타일(디자인 토큰은 파일 맨 위 :root)
 app.js                       렌더러(마크다운 렌더 · 탭 · 모달 · 검색 · 발행일 달력)
+favicon.svg                  사이트 아이콘(벡터)
+favicon.ico · favicon-16x16.png · favicon-32x32.png · apple-touch-icon.png · icon-192.png · icon-512.png
+site.webmanifest             홈 화면 추가용 매니페스트
+scripts/make_favicons.py     파비콘 PNG/ICO 생성기(빨간 둥근 사각형 + 흰 막대 3개)
 data/index.json              리포트 목록(일간·주간·월간·분기)
 data/reports/YYYY-MM-DD.json  일간 리포트 1건
 data/periods/*.json          주간·월간·분기 리포트
@@ -63,6 +67,15 @@ downloads/exaone_sources_YYYYMMDD.json   또는   data/sources/YYYY-MM-DD.json
 - 빌더는 `part`·`category`가 같은 항목 중에서 `keywords`가 제목에 있거나 본문에 2가지 이상 있는 항목에만 붙입니다. 근거가 약하면 붙이지 않습니다.
 - 한 항목에 최대 5건. 카드에는 3건까지 보이고 나머지는 상세 모달에서 보입니다.
 - `downloads/`에서 읽은 목록은 `data/sources/`에도 저장되어 다음 빌드에서도 쓰입니다.
+
+## 디자인
+
+- 색은 역할 단위 토큰(`:root`의 `--accent`·`--ink`·`--muted`·`--line`·`--bg`)으로만 쓰고, 레드 강조색은 브랜드 마크·선택일·핵심 표시·주요 버튼에만 씁니다.
+- 바탕은 `#f9fafb`, 카드는 흰 면 + `--shadow-1`, 모서리는 16px 하나를 기준으로 파생(작은 컨트롤 12px, 팝오버 20px, 모달 24px)합니다.
+- 타이포는 Pretendard Variable, 숫자는 `font-variant-numeric: tabular-nums`로 고정폭.
+- 발행일 달력은 원형 셀 · 발행일 점 · 선택일 채움 · 오늘 테두리를 유지합니다(달력 기능은 `app.js`, 모양은 `styles.css`).
+- 파비콘을 바꿀 때는 `favicon.svg`와 `scripts/make_favicons.py`의 도형을 함께 고치고 `python3 scripts/make_favicons.py`로 PNG/ICO를 다시 만듭니다.
+- 참고: [Ilbie/Toss-Design-Skill](https://github.com/Ilbie/Toss-Design-Skill) `references/visual-style.md`(색·타이포·여백·라운드·컴포넌트·모션 기준). 상표·로고 등 토스 전용 자산은 쓰지 않습니다.
 
 ## 로컬에서 보기
 
