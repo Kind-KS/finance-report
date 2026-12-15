@@ -1,6 +1,6 @@
 {
  "service": "금융AllOne",
- "generated_at": "2026-12-16T07:04:27+09:00",
+ "generated_at": "2026-12-16T07:05:12+09:00",
  "latest": "2026-12-16",
  "reports": [
   {
@@ -17,7 +17,7 @@
     "chars": 13827,
     "read_min": 15,
     "sources": 5,
-    "press_links": 11
+    "press_links": 18
    },
    "file": "data/reports/2026-12-16.json"
   },
