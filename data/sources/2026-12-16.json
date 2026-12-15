@@ -1,0 +1,494 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "코스피, 2.4% 내린 5,010 마감…간신히 '5천피' 사수",
+  "url": "https://www.yna.co.kr/view/AKR20261215140300008",
+  "keywords": [
+   "코스피 5,010.04",
+   "-121.20p",
+   "-2.36%",
+   "장중 4,899.99",
+   "코스닥 740.52",
+   "+0.86%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "아시아경제",
+  "headline": "코스피, 외인 2.8조 매도세에 5010선 마감…코스닥은 반등",
+  "url": "https://core.asiae.co.kr/article/2026121515433880620",
+  "keywords": [
+   "외국인 2조8,029억 순매도",
+   "개인 1조6,905억",
+   "기관 3,015억",
+   "제약 -5.09%",
+   "보험 -4.27%",
+   "금융 -4.14%",
+   "전기전자 -2.17%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "'오늘 증시 마감 시황은?'…코스피 2.36%↓ 5010.04, 달러/원 1344.4원",
+  "url": "https://www.newspim.com/news/view/20261215001067",
+  "keywords": [
+   "원/달러 1,344.4원",
+   "+22.1원",
+   "코스닥 740.52"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "개미집",
+  "headline": "12월 15일 코스피 마감 시황 · 2.36% 하락, 보안주 테마 약세",
+  "url": "https://gaemizip.com/briefing/2026-12-15",
+  "keywords": [
+   "코스피200 765.87",
+   "-2.49%",
+   "외국인 2조9,483억 순매도(양시장)",
+   "공포탐욕지수 36.1",
+   "은행 업종 -6.37%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "여의도뉴스서비스(신한투자증권 시황)",
+  "headline": "국내 주식 마감 시황 - 12월 15일 '수급 이슈에 출렁, 5천피는 사수'",
+  "url": "https://www.yeouidonews.com/go/1069731",
+  "keywords": [
+   "KB금융 -7.1%",
+   "신한지주 -7.4%",
+   "JPM -2.9%",
+   "오라클 RPO 6,640→6,380억$",
+   "FCF 54→244억$",
+   "모두의 AI 정식 출시"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "뉴욕증시, 오라클 급등에도 연준 긴축 우려에 하락…다우 1.62%↓",
+  "url": "https://np.newspim.com/news/view/20261216000049",
+  "keywords": [
+   "다우 47,713.51",
+   "S&P500 6,893.46",
+   "나스닥 23,106.43",
+   "근원 PPI +0.4%",
+   "PPI 전년 5.7%",
+   "1월 인상확률 82.7%",
+   "S&P 이달 9%대 하락"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Reuters",
+  "headline": "Oracle jumps but US stocks close down as energy shares weigh",
+  "url": "https://financialnewsletter.com/oracle-jumps-but-us/",
+  "keywords": [
+   "오라클 +9.9%",
+   "420억달러 신규 계약(구글·메타)",
+   "엔비디아 사상최고 대비 -50.2%",
+   "중국 AI칩 출하 중단",
+   "에너지 -2.4%",
+   "금융 -1.6%",
+   "S&P 이달 -6.1%",
+   "JPMorgan 목표 7,700",
+   "Jefferies 8,200"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "AP News",
+  "headline": "How major US stock indexes fared Tuesday 12/15/2026",
+  "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-37b550b57015b933455a6c8c7a94d4cc",
+  "keywords": [
+   "S&P 500 -1.3%",
+   "다우 -786p(-1.6%)",
+   "나스닥"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "StockHub",
+  "headline": "AI 시장 브리핑(미국 마감 2026.12.16 06:10 KST)",
+  "url": "https://stockhub.kr/briefing",
+  "keywords": [
+   "Nasdaq 23,106.43 -0.87%",
+   "Dow 47,713.51 -1.62%",
+   "S&P 500 6,893.46 -1.30%",
+   "Russell 2000 2,593.09 -1.05%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "YTN",
+  "headline": "■12월 16일 수 경제 캘린더",
+  "url": "https://www.ytn.co.kr/_ln/0102_202612160532488794",
+  "keywords": [
+   "11월 고용동향",
+   "네이버 '버드' 출시",
+   "모두의 AI",
+   "코픽스 반영",
+   "주거복지 페스타"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "[오늘의 주요일정]경제(12월16일 수요일)",
+  "url": "https://www.newsis.com/view/NISX20261215_0003909263",
+  "keywords": [
+   "권대영 1차관 일자리 전담반",
+   "거시경제 전문가 간담회",
+   "외환건전성협의회·MSCI TF"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "저축은행 레버리지 투자 규제 강화…서민·지역금융 확대",
+  "url": "https://www.yna.co.kr/view/AKR20261215178800002",
+  "keywords": [
+   "상호저축은행법 시행령 입법예고",
+   "예고 12.16~27.1.25",
+   "주식 보유한도 50%→100%",
+   "레버리지 배율 반영",
+   "대형 5·중형 27·소형 47개사",
+   "비수도권 법인 120→150억"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "조세일보",
+  "headline": "금주 한국은행 및 금융당국(금융위·금감원) 주요일정",
+  "url": "https://news.nate.com/view/20261214n02827",
+  "keywords": [
+   "12/16 12:00 3분기 기업경영분석",
+   "14:00 금융위 정례회의",
+   "신용위험평가 결과",
+   "매출 부풀리기",
+   "불법 유사수신"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "PG업 정산자금 보호 및 경영건전성 확보를 위한 ｢전자금융거래법 시행령｣ 개정안 국무회의 의결",
+  "url": "https://www.fsc.go.kr/no010101/88368",
+  "keywords": [
+   "12/15 국무회의 의결",
+   "12/17 시행",
+   "외부관리 60→80→100%",
+   "자본금 10→20억",
+   "전자고지결제 5→10억",
+   "대주주 변경 15일 내"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회(FIU)",
+  "headline": "'27년에는 \"자금세탁방지 위험기반감독(RBS) 체계\"를 더욱 강화합니다.",
+  "url": "https://www.fsc.go.kr/no010101/88370",
+  "keywords": [
+   "12/15 15:00 협의회",
+   "11개 검사수탁기관",
+   "FATF 5차 상호평가",
+   "제재사례집 발간",
+   "AML 제도이행평가"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "자본시장 대전환위원회, 재정경제부와 자본시장 발전을 위한 정책 협의 개최(보도참고)",
+  "url": "https://www.fsc.go.kr/no010101/88369",
+  "keywords": [
+   "12/15 09:00",
+   "김용범 위원장",
+   "권대영 1차관",
+   "주가 누르기 방지",
+   "고배당 배당소득 분리과세"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "'26년 금융소비자보호 실태평가 결과",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250507&menuNo=200218",
+  "keywords": [
+   "32개사 평가",
+   "양호 4·보통 19·미흡 9",
+   "카카오페이증권·토스증권·NH저축은행 미흡",
+   "농협은행 등 6개사 등급 1단계 하향",
+   "DB생명·DB손보·삼성카드·현대캐피탈 양호"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "이용자 눈높이에 맞게 확 바뀐 통합연금포털을 통해 내 연금을 CARE하세요",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250505&menuNo=200218",
+  "keywords": [
+   "11개 기능 개선",
+   "연 이용자 175만('23)→261만('25)",
+   "TDF 빈티지 수익률",
+   "55~90세 수령액",
+   "연금 정보마당"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "상호저축은행법 시행령, 감독규정 개정안 입법규정변경예고 실시(26.12.16.~27.1.25.)",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250518&menuNo=200218",
+  "keywords": [
+   "12/16 예고",
+   "포용금융·중금리대출·저축은행 건전발전 후속",
+   "27년 상반기 시행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "2026년 3분기 파생결합증권·사채 발행운용 현황",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250517&menuNo=200218",
+  "keywords": [
+   "9월말 잔액 99.5조원",
+   "전년 대비 +9.9조(+11.0%)",
+   "발행 22.9조(+15.7%)",
+   "ELS·DLS 8.6조(+22.9%)",
+   "ELB·DLB 14.3조(+11.7%)",
+   "상환 20.0조"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "세계일보",
+  "headline": "SC은행·카카오페이證 등… 9곳 소비자보호 미흡 평가",
+  "url": "https://www.segye.com/newsView/20261215516082",
+  "keywords": [
+   "미흡 9곳",
+   "카카오페이증권 CCO 겸임",
+   "토스증권 사전협의 모니터링 미비",
+   "NH저축은행 거부권 미부여",
+   "ELS 불완전판매 기관제재"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "주담대 금리 또 오른다…11월 코픽스 2년 11개월 만에 최고",
+  "url": "https://www.yna.co.kr/view/AKR20261215144300002",
+  "keywords": [
+   "코픽스 3.74%",
+   "+0.12%p",
+   "잔액 3.38%",
+   "신잔액 3.02%",
+   "KB 4.97~6.37%",
+   "우리 5.25~6.45%",
+   "전세대출 4.89~6.29%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "\"주담대 변동금리 오르겠네\"…코픽스 3년만에 최고 수준",
+  "url": "https://www.mk.co.kr/news/economy/12234905",
+  "keywords": [
+   "변동형 4.47~6.62%",
+   "고정형 4.27~6.24%",
+   "금리 역전",
+   "변동형 비중 10월 61.9%",
+   "석 달 0.56%p 상승"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "1년 새 0.8%P 뛴 주담대 금리…해 바뀌어도 상승세 이어진다",
+  "url": "https://www.mt.co.kr/finance/2026/12/15/2026121516163284076",
+  "keywords": [
+   "1년 전 3.63~5.73%",
+   "전세대출 3.86~6.56%",
+   "신용대출 5.25~6.65%",
+   "NH 12/3 0.35%p 인하",
+   "우리 12/17 0.36%p 인하"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "주담대 고정형 내리고, 변동형 오르고",
+  "url": "https://www.fnnews.com/news/202612151826341859",
+  "keywords": [
+   "은행채 5년 3.930%",
+   "1주 전 4.098%",
+   "9/15 4.655%",
+   "11월 일반 주담대 9,000억",
+   "10월 1조4,000억"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "쿠키뉴스",
+  "headline": "우리銀, 신용대출 한도 1000만원 제한…연말 대출 조이기",
+  "url": "https://www.kukinews.com/article/view/kuk202612150112",
+  "keywords": [
+   "12/15~31 한도 1,000만원",
+   "기존 1억원",
+   "마이너스통장 5,000만→1,000만",
+   "12/14부터 중도상환수수료 면제",
+   "5대 은행 증가액 5조7,025억",
+   "목표 7조1,100억"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "주담대 변동금리 또 오른다…어느새 연 6%대 중반까지 '껑충'(종합)",
+  "url": "https://www.newsis.com/view/NISX20261215_0003909963",
+  "keywords": [
+   "5년 고정형 4.41~6.39%",
+   "6개월 변동형 4.42~6.48%",
+   "코픽스 8개월 0.93%p"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "글로벌이코노믹",
+  "headline": "금리 인상 멈춰도 차주 부담 커진다…변동형 주담대 1년 상승 1%P 육박",
+  "url": "https://www.g-enews.com/article/Economy/2026/12/202612151517016428cd0bfacc1c_1",
+  "keywords": [
+   "내년 금리 재산정 주담대 562조9,000억",
+   "금융채 만기 349조1,100억",
+   "기업대출 4.55%",
+   "중소기업 4.65%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "머니투데이",
+  "headline": "유동수 정무위원장 \"인뱅 대면 규제 없애야…명칭, 디지털뱅크로\"",
+  "url": "https://www.mt.co.kr/finance/2026/12/15/2026121511143555815",
+  "keywords": [
+   "12/15 국회의원회관 토론회",
+   "행위규제→목적규제",
+   "인터넷전문은행법 개정 검토",
+   "최우형 케이뱅크",
+   "윤호영 카카오뱅크",
+   "이은미 토스뱅크",
+   "대기업 대출 0"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "데일리안",
+  "headline": "인터넷은행 10년…'디지털뱅크' 전환에 특례법 손질 검토",
+  "url": "https://www.dailian.co.kr/news/view/1727682",
+  "keywords": [
+   "이찬진 금감원장 참석",
+   "김진홍 금융위 금융산업국장",
+   "곽범준 부원장보",
+   "AI 가이드라인 상충"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "머니투데이",
+  "headline": "AI가 알아서 예금 갈아탄다…금융당국도 \"현재 규제 맞나 고민\"",
+  "url": "https://www.mt.co.kr/finance/2026/12/15/2026121515282911403",
+  "keywords": [
+   "LCR 개인예금 유출률 5%",
+   "AI 에이전트 뱅크런",
+   "11/25 합동 모의훈련",
+   "일중 유동성 관리제도 검토",
+   "SVB 사례"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "카뱅·케뱅 충당금 전입액 늘고, 토스는 감소...엇갈린 인터넷은행",
+  "url": "https://web.insight.co.kr/news/586031",
+  "keywords": [
+   "3Q 누적 순이익 카뱅 4,698억(+25.2%)",
+   "케뱅 1,021억(-1.3%)",
+   "토뱅 992억(+21.8%)",
+   "연체율 0.49·0.62·1.05%",
+   "충당금적립률 213.85·263.21·346.96%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "[이슈플러스]인터넷은행 10년, 금융 메기 넘어 AX 퍼스트 펭귄 진화",
+  "url": "https://www.etnews.com/20261215000223",
+  "keywords": [
+   "고객 6,000만명",
+   "카카오뱅크 스코어",
+   "텔코스코어",
+   "안심보상제",
+   "스테이블코인 SBI·카시콘·솔라나"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "이투데이",
+  "headline": "인터넷은행 3사 \"AI 금융시대 혁신의 테스트베드 될 것\"",
+  "url": "https://www.etoday.co.kr/news/view/2661127",
+  "keywords": [
+   "토스뱅크 기업금융",
+   "AI 채팅 에이전트 상담원 연결",
+   "카카오뱅크 AI 에이전트",
+   "케이뱅크 고객 편익"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "IT조선",
+  "headline": "인터넷은행 3사 \"금융 AI시대… 인뱅, 역할 확대 필요\"",
+  "url": "https://it.chosun.com/news/articleView.html?idxno=3000000003384",
+  "keywords": [
+   "토스뱅크 고객 1,600만명",
+   "중소기업 금융",
+   "책임 소재"
+  ]
+ }
+]
