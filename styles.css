@@ -23,6 +23,12 @@
   --bg-2: #f2f4f6;
   --bg-3: #f7f8fa;
 
+  /* 등락 — 상승 레드 / 하락 블루 (국내 증시 관례) */
+  --up: #d0342c;
+  --down: #2f6fd0;
+  --up-soft: #fdf0ee;
+  --down-soft: #eef4fd;
+
   /* 모서리 — 16px 하나를 기준으로 파생 */
   --r: 16px;
   --r-sm: 12px;
@@ -131,8 +137,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   box-shadow: 0 1px 3px rgba(17, 24, 39, 0.12);
 }
 
-.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.search {
+.tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }.search {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -601,6 +606,222 @@ footer.foot .right { margin-left: auto; font-variant-numeric: tabular-nums; }
   .card:hover, .toc-item:hover, .arch:hover { transform: none; }
 }
 
+/* ── 화면 전환 탭 (브리핑 · 지수/금리) ───────────────────── */
+.appnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-3);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  flex: none;
+}
+.appnav button {
+  border: 0;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+}
+.appnav button:hover { color: var(--ink-2); }
+.appnav button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ── 지수·금리 : 종목 카드 ──────────────────────────────── */
+.idx-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.idx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  border: 0;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-1);
+  padding: 14px 15px 11px;
+  min-width: 0;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.idx-card:hover { box-shadow: var(--shadow-2); transform: translateY(-1px); }
+.idx-card[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent), var(--shadow-1);
+}
+.idx-card .head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.idx-card .nm {
+  font-size: 13.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.idx-card .nm em {
+  font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted-2);
+  margin-left: 3px; letter-spacing: 0;
+}
+.idx-card .live {
+  margin-left: auto; flex: none;
+  font-size: 10px; font-weight: 800; color: var(--accent);
+  background: var(--accent-soft); border-radius: var(--pill); padding: 2px 7px;
+}
+.idx-card .live.off { color: var(--muted); background: var(--bg-2); }
+.idx-card .val {
+  font-size: 23px; font-weight: 800; letter-spacing: -0.04em;
+  line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.idx-card .val .u { font-size: 12px; font-weight: 700; color: var(--muted-2); margin-left: 2px; }
+.idx-card .chg {
+  font-size: 12.5px; font-weight: 750; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 4px;
+}
+.idx-card .chg.up { color: var(--up); }
+.idx-card .chg.down { color: var(--down); }
+.idx-card .chg.flat { color: var(--muted); }
+.idx-card .spark { display: block; width: 100%; height: 30px; margin: 2px 0 0; }
+.idx-card .foot {
+  font-size: 11px; color: var(--muted-2); font-variant-numeric: tabular-nums;
+  display: flex; justify-content: space-between; gap: 6px;
+}
+
+/* ── 지수·금리 : 메인 차트 ─────────────────────────────── */
+.chart-card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 18px 20px 14px;
+  margin-top: 14px;
+}
+.chart-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.quote .price {
+  font-size: 31px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.quote .price .u { font-size: 14px; font-weight: 700; color: var(--muted-2); margin-left: 3px; }
+.quote .delta {
+  margin-top: 5px; font-size: 13.5px; font-weight: 750;
+  font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.quote .delta.up { color: var(--up); }
+.quote .delta.down { color: var(--down); }
+.quote .delta.flat { color: var(--muted); }
+.quote .delta .txt { color: var(--muted); font-weight: 650; }
+
+.seg {
+  display: flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--bg-2); border-radius: 12px; overflow-x: auto; scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg button {
+  border: 0; background: transparent; padding: 7px 12px; border-radius: 9px;
+  font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap;
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.seg button:hover { color: var(--ink-2); }
+.seg button[aria-selected="true"] {
+  background: var(--surface); color: var(--ink); font-weight: 800;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.12);
+}
+
+.chart-stats {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px; margin: 16px 0 6px;
+}
+.chart-stats .st {
+  background: var(--bg-3); border-radius: var(--r-sm); padding: 9px 11px; min-width: 0;
+}
+.chart-stats .k { font-size: 11px; font-weight: 700; color: var(--muted); }
+.chart-stats .v {
+  font-size: 14.5px; font-weight: 800; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums; margin-top: 1px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chart-stats .v.up { color: var(--up); }
+.chart-stats .v.down { color: var(--down); }
+.chart-stats .d { font-size: 10.5px; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+
+.chart-host { position: relative; width: 100%; height: 330px; margin-top: 8px; touch-action: pan-y; }
+.chart-host svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.chart-tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  background: var(--surface); border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.16), 0 0 0 1px var(--line-2);
+  padding: 8px 11px; font-size: 12px; color: var(--ink-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  transform: translate(-50%, -100%); opacity: 0; transition: opacity 0.1s;
+}
+.chart-tip.on { opacity: 1; }
+.chart-tip .d { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.chart-tip .row { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.chart-tip .row i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.chart-note { font-size: 11.5px; color: var(--muted-2); line-height: 1.55; margin-top: 6px; }
+.chart-note a { color: var(--accent-strong); font-weight: 700; }
+.chart-empty {
+  display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 13.5px;
+}
+
+/* ── 지수·금리 : 기초 금리 ─────────────────────────────── */
+.rate-group { margin-top: 18px; }
+.rate-group:first-child { margin-top: 6px; }
+.rate-group h3 {
+  font-size: 14px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 9px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.rate-group h3 span.meta { font-size: 11.5px; font-weight: 650; color: var(--muted-2); }
+.rate-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 10px;
+}
+.rate-card {
+  background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow-1);
+  padding: 14px 15px 13px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.rate-card .k { font-size: 12.5px; font-weight: 750; color: var(--ink-2); }
+.rate-card .k em {
+  font-style: normal; font-size: 10.5px; color: var(--muted-2); font-weight: 700;
+  margin-left: 4px; letter-spacing: 0;
+}
+.rate-card .v {
+  font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.rate-card .v .u { font-size: 13px; color: var(--muted-2); font-weight: 700; margin-left: 2px; }
+.rate-card .c { font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.rate-card .c.up { color: var(--up); }
+.rate-card .c.down { color: var(--down); }
+.rate-card .c.flat { color: var(--muted); }
+.rate-card .s { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.rate-card .s a { color: var(--accent-strong); font-weight: 700; }
+.rate-card.soft { background: var(--bg-3); box-shadow: none; }
+
+.legend { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.legend button {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: var(--bg-2); border-radius: var(--pill);
+  padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.legend button i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.legend button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
+.legend button[aria-pressed="false"] { opacity: 0.55; }
+
+.rate-table { margin-top: 16px; }
+.rate-table .cap {
+  font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+  margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+}
+.rate-table .cap span { font-size: 11.5px; font-weight: 650; color: var(--muted-2); }
+
 /* 반응형 */
 @media (max-width: 900px) {
   .cards, .highlights { grid-template-columns: minmax(0, 1fr); }
@@ -660,4 +881,37 @@ footer.foot .right { margin-left: auto; font-variant-numeric: tabular-nums; }
   table.data th, table.data td { padding: 11px 14px; }
   footer.foot { margin-top: 36px; padding: 20px 0 40px; }
   footer.foot .right { margin-left: 0; }
+}
+
+/* ── 지수·금리 화면 반응형 ───────────────────────────────── */
+@media (max-width: 900px) {
+  .appnav { order: 3; margin-left: 0; }
+  .nav { order: 4; width: auto; flex: 1 1 auto; min-width: 0; }
+  .idx-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .chart-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chart-host { height: 290px; }
+}
+
+@media (max-width: 680px) {
+  .appnav { order: 3; width: 100%; }
+  .appnav button { flex: 1; text-align: center; padding: 9px 8px; }
+  .nav { order: 4; width: 100%; }
+  .idx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .idx-card { padding: 12px 12px 10px; }
+  .idx-card .val { font-size: 20px; }
+  .idx-card .nm em { display: none; }
+  .idx-card .nm { font-size: 12.8px; }
+  .chart-card { padding: 15px 14px 12px; border-radius: var(--r); }
+  .quote .price { font-size: 26px; }
+  .chart-top { gap: 10px; }
+  .seg { width: 100%; justify-content: space-between; }
+  .seg button { padding: 7px 8px; font-size: 12.5px; flex: 1 1 auto; }
+  .chart-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; }
+  .chart-stats .st { padding: 8px 9px; }
+  .chart-stats .v { font-size: 13px; }
+  .chart-host { height: 250px; }
+  .rate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rate-card { padding: 12px 12px 11px; }
+  .rate-card .v { font-size: 21px; }
+  .legend button { font-size: 12px; padding: 6px 10px; }
 }

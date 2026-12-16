@@ -17,6 +17,7 @@ const VIEW_TITLE = {
 
 const state = {
   index: null,
+  app: "brief",
   view: "daily",
   id: null,
   report: null,
@@ -736,8 +737,7 @@ function closeCal() {
 
 function toggleCal() { if (cal.open) closeCal(); else openCal(); }
 
-function switchView(view) {
-  state.view = view;
+function switchView(view) {  state.view = view;
   for (const b of document.querySelectorAll("#mainNav button")) {
     b.setAttribute("aria-selected", String(b.dataset.view === view));
   }
@@ -748,6 +748,30 @@ function switchView(view) {
   closeCal();
   updateCalTrigger();
   load(list[0].id);
+}
+
+/* ── 화면 전환 (브리핑 ↔ 지수·금리) ─────────────────────── */
+function setApp(app, push = true) {
+  state.app = app;
+  const isIdx = app === "indices";
+  const tabs = document.querySelectorAll("#appNav button");
+  for (const b of tabs) b.setAttribute("aria-selected", String(b.dataset.app === app));
+  $("#briefView").hidden = isIdx;
+  $("#indicesView").hidden = !isIdx;
+  $("#mainNav").hidden = isIdx;
+  const tools = document.querySelector(".tools");
+  if (tools) tools.hidden = isIdx;
+  closeCal();
+  if (isIdx) {
+    document.title = "지수·금리 · 금융AllOne";
+    ensureMarket();
+  } else if (state.report) {
+    document.title = `${state.report.label} · 금융AllOne`;
+  }
+  if (push) {
+    history.replaceState(null, "", isIdx ? `#indices/${MKT.sel}` : `#${state.view}/${state.id}`);
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function step(delta) {
@@ -778,6 +802,7 @@ async function boot() {
   }
   const hash = (location.hash || "").replace(/^#/, "");
   let [hv, hid] = hash.split("/");
+  const startIdx = hv === "indices";
   if (["daily", "week", "month", "quarter"].includes(hv)) state.view = hv;
   const list = listFor(state.view);
   state.id = (hid && list.some((x) => x.id === hid)) ? hid : (list[0] && list[0].id);
@@ -823,10 +848,32 @@ async function boot() {
   });
   $("#brandLink").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
+  // 화면 전환 탭 · 지수·금리 새로고침
+  $("#appNav").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-app]");
+    if (b && b.dataset.app !== state.app) setApp(b.dataset.app);
+  });
+  $("#idxReload").addEventListener("click", () => ensureMarket(true));
+
+  if (startIdx) {
+    if (hid) MKT.sel = hid;
+    setApp("indices", false);
+  }
+
   window.addEventListener("hashchange", () => {
     const h = (location.hash || "").replace(/^#/, "");
     const [v, id] = h.split("/");
+    if (v === "indices") {
+      if (state.app !== "indices") setApp("indices", false);
+      if (id && MKT.data && MKT.data.indices.some((x) => x.id === id) && id !== MKT.sel) {
+        MKT.sel = id;
+        renderIdxCards();
+        renderIdxChart();
+      }
+      return;
+    }
     if (!["daily", "week", "month", "quarter"].includes(v)) return;
+    if (state.app !== "brief") setApp("brief", false);
     const list = listFor(v);
     if (!list.length) return;
     const target = (id && list.some((x) => x.id === id)) ? id : list[0].id;
@@ -840,6 +887,604 @@ async function boot() {
     closeCal();
     load(target, false);
   });
+}
+
+/* ══ 지수·금리 화면 ═══════════════════════════════════════════ */
+const IDX_PERIODS = [
+  { id: "daily", label: "일간", win: 66, kind: "daily" },
+  { id: "weekly", label: "주간", win: 104, kind: "weekly" },
+  { id: "monthly", label: "월간", win: 60, kind: "monthly" },
+  { id: "quarterly", label: "분기간", win: 24, kind: "quarterly" },
+  { id: "annual", label: "연간", win: 0, kind: "annual" },
+];
+const MKT = {
+  data: null,
+  sel: "kospi",
+  period: "daily",
+  rateMonths: 36,
+  off: new Set(),
+  charts: [],
+};
+
+function fmtNum(v, dp = 2) {
+  if (v == null || !isFinite(v)) return "-";
+  return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+}
+function fmtSigned(v, dp = 2) {
+  if (v == null || !isFinite(v)) return "-";
+  const s = Math.abs(v).toLocaleString("ko-KR", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  return (v > 0 ? "▲ " : v < 0 ? "▼ " : "– ") + s;
+}
+const dirOf = (v) => (v > 0 ? "up" : v < 0 ? "down" : "flat");
+const idxById = (id) => (MKT.data ? MKT.data.indices.find((x) => x.id === id) : null);
+
+function ptLabel(d, kind) {
+  const [y, m] = String(d).split("-");
+  if (kind === "daily") return `${+m}.${+String(d).split("-")[2]}`;
+  if (kind === "weekly" || kind === "monthly") return `${y.slice(2)}.${m}`;
+  if (kind === "quarterly") return `${y.slice(2)} ${Math.floor((+m - 1) / 3) + 1}Q`;
+  return y;
+}
+function ptFull(d, kind) {
+  const [y, m, dd] = String(d).split("-");
+  if (kind === "daily") return `${y}년 ${+m}월 ${+dd}일`;
+  if (kind === "weekly") return `${y}년 ${+m}월 ${+dd}일 주간 종가`;
+  if (kind === "monthly") return `${y}년 ${+m}월`;
+  if (kind === "quarterly") return `${y}년 ${Math.floor((+m - 1) / 3) + 1}분기`;
+  return `${y}년`;
+}
+function ptShort(d, kind) {
+  const [y, m, dd] = String(d).split("-");
+  if (kind === "monthly") return `${y.slice(2)}.${m}`;
+  if (kind === "quarterly") return `${y.slice(2)} ${Math.floor((+m - 1) / 3) + 1}Q`;
+  if (kind === "annual") return y;
+  return `${+m}.${+dd}`;
+}
+
+/* ── 공용 라인 차트 (SVG · 크로스헤어 · 툴팁) ────────────── */
+const CHART_OBS = new WeakMap();
+function lineChart(host, series, opt = {}) {
+  host.textContent = "";
+  const wrap = host;
+  const tip = el("div", "chart-tip");
+  wrap.append(tip);
+  const o = { dp: 2, kind: "daily", area: series.length === 1, unit: "", ...opt };
+  let lastIdx = -1;
+
+  const draw = () => {
+    const W = Math.max(260, wrap.clientWidth || 680);
+    const H = Math.max(160, wrap.clientHeight || 300);
+    const pad = { l: 56, r: 14, t: 14, b: 26 };
+    const pw = Math.max(10, W - pad.l - pad.r);
+    const ph = Math.max(10, H - pad.t - pad.b);
+    const live = series.filter((s) => s.data && s.data.length);
+    wrap.querySelectorAll("svg").forEach((n) => n.remove());
+    wrap.querySelectorAll(".chart-empty").forEach((n) => n.remove());
+    if (!live.length) {
+      wrap.insertBefore(el("div", "chart-empty", "표시할 데이터가 없습니다."), tip);
+      return;
+    }
+
+    // x축은 모든 계열이 공유하는 라벨 목록(월 등)으로 맞춘다
+    const xList = o.xList && o.xList.length ? o.xList : live[0].data.map((p) => p[0]);
+    const xPos = new Map(xList.map((d, i) => [d, i]));
+    const nx = xList.length;
+    const maps = live.map((s) => new Map(s.data.map((p) => [p[0], p[1]])));
+
+    const all = [];
+    live.forEach((s, si) => {
+      for (const p of s.data) if (maps[si].has(p[0])) all.push(p[1]);
+    });
+    let lo = Math.min(...all), hi = Math.max(...all);
+    if (hi === lo) { hi += Math.abs(hi || 1) * 0.01; lo -= Math.abs(lo || 1) * 0.01; }
+    const m = (hi - lo) * 0.08;
+    lo -= m; hi += m;
+    const X = (i) => pad.l + (nx <= 1 ? pw / 2 : (i / (nx - 1)) * pw);
+    const Y = (v) => pad.t + ph - ((v - lo) / (hi - lo)) * ph;
+
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", o.ariaLabel || "추이 그래프");
+    const add = (tag, attrs, parent) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const k in attrs) node.setAttribute(k, attrs[k]);
+      (parent || svg).append(node);
+      return node;
+    };
+
+    // 가로 눈금
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const v = lo + ((hi - lo) * i) / ticks;
+      const y = Y(v);
+      add("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: i === 0 ? "#e5e8eb" : "#eef1f4", "stroke-width": 1 });
+      const t = add("text", {
+        x: pad.l - 9, y: y + 3.5, "text-anchor": "end",
+        "font-size": "10.5", fill: "#8b95a1", "font-weight": "600",
+      });
+      t.textContent = fmtNum(v, o.dp);
+    }
+
+    // 시간축 눈금 (최대 5개)
+    const xCount = Math.min(5, nx);
+    const seen = new Set();
+    for (let i = 0; i < xCount; i++) {
+      const idx = xCount === 1 ? 0 : Math.round((i / (xCount - 1)) * (nx - 1));
+      if (seen.has(idx)) continue;
+      seen.add(idx);
+      const t = add("text", {
+        x: X(idx), y: H - 8, "text-anchor": i === 0 ? "start" : i === xCount - 1 ? "end" : "middle",
+        "font-size": "10.5", fill: "#8b95a1", "font-weight": "600",
+      });
+      t.textContent = ptLabel(xList[idx], o.kind);
+    }
+
+    // 선
+    live.forEach((s, si) => {
+      const pts = s.data.map((p, i) => [X(xPos.has(p[0]) ? xPos.get(p[0]) : i), Y(p[1])]);
+      if (!pts.length) return;
+      if (o.area && pts.length > 1) {
+        const gid = `g-${s.id}-${Math.random().toString(36).slice(2, 8)}`;
+        const grad = add("linearGradient", { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 });
+        add("stop", { offset: "0%", "stop-color": s.color, "stop-opacity": 0.16 }, grad);
+        add("stop", { offset: "100%", "stop-color": s.color, "stop-opacity": 0 }, grad);
+        const dArea = `M${pts[0][0]},${pad.t + ph} ` + pts.map((p) => `L${p[0]},${p[1]}`).join(" ") +
+          ` L${pts[pts.length - 1][0]},${pad.t + ph} Z`;
+        add("path", { d: dArea, fill: `url(#${gid})`, stroke: "none" });
+      }
+      const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" ");
+      add("path", {
+        d, fill: "none", stroke: s.color, "stroke-width": o.area ? 2.2 : 2,
+        "stroke-linejoin": "round", "stroke-linecap": "round",
+      });
+      const last = pts[pts.length - 1];
+      add("circle", { cx: last[0], cy: last[1], r: 3.4, fill: "#fff", stroke: s.color, "stroke-width": 2.2 });
+    });
+
+    // 크로스헤어 + 툴팁
+    const cross = add("g", { opacity: 0 });
+    const vline = add("line", { y1: pad.t, y2: pad.t + ph, stroke: "#b0b8c1", "stroke-width": 1, "stroke-dasharray": "3 3" }, cross);
+    const dots = live.map((s) => add("circle", { r: 4, fill: "#fff", stroke: s.color, "stroke-width": 2, opacity: 0 }, cross));
+    const hit = add("rect", {
+      x: pad.l, y: pad.t, width: pw, height: ph, fill: "transparent", style: "cursor:crosshair",
+    });
+
+    const move = (ev) => {
+      const rect = svg.getBoundingClientRect();
+      const px = ((ev.clientX - rect.left) / rect.width) * W;
+      let idx = Math.round(((px - pad.l) / pw) * (nx - 1));
+      idx = Math.max(0, Math.min(nx - 1, idx));
+      lastIdx = idx;
+      const label = xList[idx];
+      const x = X(idx);
+      vline.setAttribute("x1", x);
+      vline.setAttribute("x2", x);
+      let anchorY = null;
+      live.forEach((s, si) => {
+        const v = maps[si].get(label);
+        if (v == null) { dots[si].setAttribute("opacity", 0); return; }
+        dots[si].setAttribute("cx", x);
+        dots[si].setAttribute("cy", Y(v));
+        dots[si].setAttribute("opacity", 1);
+        if (anchorY == null) anchorY = Y(v);
+      });
+      cross.setAttribute("opacity", 1);
+      let html = `<div class="d">${ptFull(label, o.kind)}</div>`;
+      live.forEach((s, si) => {
+        const v = maps[si].get(label);
+        if (v == null) return;
+        html += `<div class="row"><i style="background:${s.color}"></i>${fmtNum(v, o.dp)}${o.unit}` +
+          (live.length > 1 ? `<span style="font-weight:600;color:#8b95a1;font-size:11px">${s.name}</span>` : "") + `</div>`;
+      });
+      tip.innerHTML = html;
+      tip.classList.add("on");
+      const left = Math.min(Math.max(x, 76), Math.max(76, W - 76));
+      tip.style.left = `${left}px`;
+      tip.style.top = `${Math.max(52, (anchorY == null ? pad.t : anchorY) - 10)}px`;
+    };
+    const leave = () => {
+      cross.setAttribute("opacity", 0);
+      tip.classList.remove("on");
+    };
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", leave);
+    wrap.append(svg);
+    wrap.appendChild(tip);
+  };
+
+  draw();
+  let raf = 0;
+  const prev = CHART_OBS.get(wrap);
+  if (prev) prev.disconnect();
+  const mo = new ResizeObserver(() => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(draw);
+  });
+  mo.observe(wrap);
+  CHART_OBS.set(wrap, mo);
+}
+
+/* ── 데이터 로드 ─────────────────────────────────────────── */
+async function ensureMarket(force = false) {
+  if (MKT.data && !force) { renderIndices(); return; }
+  const meta = $("#idxMeta");
+  if (meta) meta.textContent = "시장 데이터를 불러오는 중…";
+  try {
+    MKT.data = await fetchJson(`data/market_indices.json${force ? `?v=${Date.now()}` : ""}`);
+  } catch (e) {
+    console.error(e);
+    if (meta) meta.textContent = "시장 데이터를 불러오지 못했습니다.";
+    const body = $("#idxCards");
+    if (body) { body.textContent = ""; body.append(el("div", "empty", "data/market_indices.json 을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.")); }
+    return;
+  }
+  if (MKT.data.indices && !MKT.data.indices.some((i) => i.id === MKT.sel)) MKT.sel = MKT.data.indices[0].id;
+  renderIndices();
+}
+
+function renderIndices() {
+  if (!MKT.data) return;
+  const d = MKT.data;
+  const doc = $("#idxMeta");
+  if (doc) {
+    const latest = d.indices.reduce((a, b) => (a.date > b.date ? a : b));
+    doc.textContent = `기준 ${latest.date.replace(/-/g, ".")} · 지수 ${d.indices.length}종 · ` +
+      `수집 ${String(d.generated_at || "").slice(0, 16).replace("T", " ").replace(/-/g, ".")}`;
+  }
+  renderIdxCards();
+  renderIdxChart();
+  renderRates();
+}
+
+function sparkSvg(vals, dir) {
+  const w = 100, h = 30;
+  if (!vals || vals.length < 2) return "";
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const rng = max - min || 1;
+  const xy = vals.map((v, i) => [
+    (i / (vals.length - 1)) * w,
+    h - 3 - ((v - min) / rng) * (h - 6),
+  ]);
+  const line = xy.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" ");
+  const area = `0,${h} ` + line + ` ${w},${h}`;
+  const color = dir === "down" ? "#2f6fd0" : dir === "up" ? "#d0342c" : "#8b95a1";
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">` +
+    `<polygon points="${area}" fill="${color}" opacity="0.08"></polygon>` +
+    `<polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.6" ` +
+    `vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>`;
+}
+
+function renderIdxCards() {
+  const box = $("#idxCards");
+  if (!box) return;
+  box.textContent = "";
+  for (const it of MKT.data.indices) {
+    const dir = dirOf(it.change);
+    const card = el("button", "idx-card");
+    card.type = "button";
+    card.dataset.id = it.id;
+    card.setAttribute("aria-pressed", String(it.id === MKT.sel));
+    card.setAttribute("aria-label", `${it.name} ${it.value} ${fmtSigned(it.change, it.dp)} ${fmtNum(it.pct, 2)}%`);
+
+    const head = el("div", "head");
+    const nm = el("span", "nm", it.name);
+    nm.append(el("em", null, it.short));
+    head.append(nm);
+    if (it.intraday) head.append(el("span", "live", "장중"));
+    card.append(head);
+
+    const val = el("div", "val", fmtNum(it.value, it.dp));
+    val.append(el("span", "u", it.unit));
+    card.append(val);
+
+    card.append(el("div", `chg ${dir}`, `${fmtSigned(it.change, it.dp)} (${fmtNum(it.pct, 2)}%)`));
+    card.insertAdjacentHTML("beforeend", sparkSvg(it.spark, dir));
+    const foot = el("div", "foot");
+    foot.append(el("span", null, it.market));
+    foot.append(el("span", null, it.intraday ? "장중" : `${it.date.slice(5).replace("-", ".")} 종가`));
+    card.append(foot);
+
+    card.addEventListener("click", () => {
+      if (MKT.sel === it.id) return;
+      MKT.sel = it.id;
+      renderIdxCards();
+      renderIdxChart();
+      history.replaceState(null, "", `#indices/${it.id}`);
+    });
+    box.append(card);
+  }
+}
+
+function renderIdxChart() {
+  const it = idxById(MKT.sel);
+  if (!it) return;
+  const seg = $("#idxSeg");
+  if (seg && !seg.childElementCount) {
+    for (const p of IDX_PERIODS) {
+      const b = el("button", null, p.label);
+      b.type = "button";
+      b.dataset.period = p.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(p.id === MKT.period));
+      b.addEventListener("click", () => {
+        MKT.period = p.id;
+        seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.period === p.id)));
+        renderIdxChart();
+      });
+      seg.append(b);
+    }
+  }
+  if (seg) seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.period === MKT.period)));
+
+  const pdef = IDX_PERIODS.find((p) => p.id === MKT.period) || IDX_PERIODS[0];
+  const raw = (it.series && it.series[pdef.kind]) || [];
+  const data = pdef.win > 0 ? raw.slice(-pdef.win) : raw;
+
+  $("#idxChartTitle").textContent = it.name;
+  $("#idxChartMeta").textContent = `${it.symbol} · ${it.market}`;
+  const price = $("#idxPrice");
+  price.textContent = fmtNum(it.value, it.dp);
+  price.append(el("span", "u", it.unit));
+  const delta = $("#idxDelta");
+  const dir = dirOf(it.change);
+  delta.className = `delta ${dir}`;
+  delta.textContent = "";
+  delta.append(el("span", null, `${fmtSigned(it.change, it.dp)} (${fmtNum(it.pct, 2)}%)`));
+  delta.append(el("span", "txt", `${it.intraday ? "장중 기준" : `${it.date.replace(/-/g, ".")} 종가`} · 전일 ${fmtNum(it.prev, it.dp)}`));
+
+  // 기간 통계
+  const stats = $("#idxStats");
+  stats.textContent = "";
+  let pdir = dirOf(it.change);
+  if (data.length) {
+    const vals = data.map((p) => p[1]);
+    const first = data[0][1], last = data[data.length - 1][1];
+    const diff = last - first;
+    const pct = first ? (diff / first) * 100 : 0;
+    pdir = dirOf(diff);
+    let hi = data[0], lowI = data[0];
+    for (const p of data) { if (p[1] > hi[1]) hi = p; if (p[1] < lowI[1]) lowI = p; }
+    const cell = (k, v, sub, cls) => {
+      const s = el("div", "st");
+      s.append(el("div", "k", k));
+      s.append(el("div", `v ${cls || ""}`, v));
+      if (sub) s.append(el("div", "d", sub));
+      return s;
+    };
+    stats.append(cell("기간 변동", `${fmtSigned(diff, it.dp)}`, `${fmtNum(pct, 2)}%`, dirOf(diff)));
+    stats.append(cell("기간 최고", fmtNum(hi[1], it.dp), ptShort(hi[0], pdef.kind)));
+    stats.append(cell("기간 최저", fmtNum(lowI[1], it.dp), ptShort(lowI[0], pdef.kind)));
+    stats.append(cell("기간 시작", fmtNum(first, it.dp), ptShort(data[0][0], pdef.kind)));
+    stats.append(cell("52주 최고/최저", `${fmtNum(it.high52, it.dp)} / ${fmtNum(it.low52, it.dp)}`, "최근 1년"));
+  }
+
+  const color = pdir === "down" ? "#2f6fd0" : pdir === "up" ? "#d0342c" : "#8b95a1";
+  lineChart($("#idxHost"), [{
+    id: it.id, name: it.name, color,
+    data: data.map((p) => [p[0], p[1]]),
+  }], { kind: pdef.kind, dp: it.dp, unit: it.unit === "pt" ? "" : it.unit, area: true, ariaLabel: `${it.name} ${pdef.label} 추이` });
+
+  $("#idxNote").textContent = "";
+  const note = el("span");
+  note.textContent = `${pdef.label} ${data.length}개 지점 · 기준 ${it.date}${it.intraday ? " (장중)" : " 종가"} · 출처 `;
+  $("#idxNote").append(note);
+  const a = el("a", null, `${it.source} ↗`);
+  a.href = it.source_url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  $("#idxNote").append(a);
+}
+
+function rateCard({ k, sub, value, unit = "%", change, changeText, note, source, url, soft }) {
+  const card = el("div", `rate-card${soft ? " soft" : ""}`);
+  const head = el("div", "k", k);
+  if (sub) head.append(el("em", null, sub));
+  card.append(head);
+  const v = el("div", "v", value);
+  if (unit) v.append(el("span", "u", unit));
+  card.append(v);
+  if (changeText) card.append(el("div", `c ${dirOf(change || 0)}`, changeText));
+  if (note) card.append(el("div", "s", note));
+  if (source) {
+    const s = el("div", "s");
+    const a = el("a", null, `${source} ↗`);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    s.append(a);
+    card.append(s);
+  }
+  return card;
+}
+
+function renderRates() {
+  const r = MKT.data.rates;
+  const body = $("#ratesBody");
+  if (!body) return;
+  body.textContent = "";
+  if (!r) {
+    body.append(el("div", "empty", "금리 데이터가 없습니다."));
+    return;
+  }
+  $("#ratesMeta").textContent = `한국은행·미국 연준·은행연합회·금융투자협회 공시 기준`;
+
+  // 1) 정책금리
+  const g1 = el("div", "rate-group");
+  g1.append(el("h3", null, "정책금리"));
+  const g1grid = el("div", "rate-grid");
+  for (const p of r.policy || []) {
+    if (p.id === "bok") {
+      const up = p.change > 0;
+      g1grid.append(rateCard({
+        k: p.name, sub: "한국은행",
+        value: fmtNum(p.value, p.dp),
+        change: p.change,
+        changeText: `${fmtSigned(p.change, 2)}%p · ${p.date.replace(/-/g, ".")} ${up ? "인상" : p.change < 0 ? "인하" : "동결"}`,
+        note: p.decision_note || "",
+        source: p.source, url: p.source_url,
+      }));
+    } else if (p.id === "fed") {
+      g1grid.append(rateCard({
+        k: p.name, sub: "FOMC",
+        value: (p.range_label || fmtNum(p.value, 2)).replace("~", "~"),
+        change: p.change,
+        changeText: `${fmtSigned(p.change, 2)}%p · ${p.date.replace(/-/g, ".")} ${p.change > 0 ? "인상" : p.change < 0 ? "인하" : "동결"}`,
+        note: `중간값 ${fmtNum(p.value, 3)}% · 목표범위 ${p.range_label}%`,
+        source: p.source, url: p.source_url,
+      }));
+    }
+  }
+  g1.append(g1grid);
+  body.append(g1);
+
+  // 2) COFIX
+  const c = r.cofix;
+  if (c) {
+    const g2 = el("div", "rate-group");
+    const h = el("h3", null, "COFIX · 자금조달비용지수");
+    h.append(el("span", "meta", `${c.month.replace("-", "년 ")}월 기준 · ${c.announced.replace(/-/g, ".")} 공시`));
+    g2.append(h);
+    const grid = el("div", "rate-grid");
+    for (const v of c.values) {
+      grid.append(rateCard({
+        k: v.name, sub: "COFIX",
+        value: fmtNum(v.value, 2),
+        change: v.change,
+        changeText: `${fmtSigned(v.change, 2)}%p 전월 대비`,
+        note: `직전 ${fmtNum(v.prev, 2)}% · 공시 ${c.announced.replace(/-/g, ".")}`,
+      }));
+    }
+    if (c.short_term) {
+      grid.append(rateCard({
+        k: "단기 COFIX", sub: "주간",
+        value: fmtNum(c.short_term.value, 2),
+        change: 0,
+        changeText: `공시 ${c.short_term.date.replace(/-/g, ".")}`,
+        note: `대상 ${String(c.short_term.period).replace(/\//g, ".")}`,
+        soft: true,
+      }));
+    }
+    g2.append(grid);
+    g2.append(el("div", "chart-note",
+      "COFIX는 매월 15일 15시 은행연합회가 공시하며, 공시값은 다음 영업일부터 다음 공시 전일까지 적용됩니다."));
+    body.append(g2);
+  }
+
+  // 3) 시장금리 (국고채 + 미국채 10년)
+  const g3 = el("div", "rate-group");
+  g3.append(el("h3", null, "시장금리"));
+  const grid3 = el("div", "rate-grid");
+  for (const b of r.bonds || []) {
+    grid3.append(rateCard({
+      k: b.name, sub: "KTB",
+      value: fmtNum(b.value, 3),
+      change: b.change,
+      changeText: `${fmtSigned(b.change * 100, 1)}bp · ${b.date.replace(/-/g, ".")} 종가`,
+      source: b.source, url: "https://www.kofiabond.or.kr/",
+    }));
+  }
+  const ust = idxById("ust10y");
+  if (ust) {
+    grid3.append(rateCard({
+      k: "미국채 10년물", sub: "US 10Y",
+      value: fmtNum(ust.value, 3),
+      change: ust.change,
+      changeText: `${fmtSigned(ust.change * 100, 1)}bp · ${ust.date.replace(/-/g, ".")}`,
+      note: "국채 금리 추이 그래프에 함께 표시됩니다.",
+      source: "Yahoo Finance", url: ust.source_url,
+    }));
+  }
+  g3.append(grid3);
+  if (r.bonds_note) g3.append(el("div", "chart-note", r.bonds_note));
+  body.append(g3);
+
+  // 4) 추이 비교 그래프
+  if (r.comparison && r.comparison.series && r.comparison.series.length) {
+    const g4 = el("div", "rate-group");
+    const h = el("h3", null, "금리 추이 비교");
+    const seg = el("div", "seg");
+    seg.setAttribute("role", "tablist");
+    seg.setAttribute("aria-label", "금리 추이 기간");
+    for (const [m, label] of [[12, "1년"], [36, "3년"], [60, "5년"]]) {
+      const b = el("button", null, label);
+      b.type = "button";
+      b.dataset.months = m;
+      b.setAttribute("aria-selected", String(MKT.rateMonths === m));
+      b.addEventListener("click", () => {
+        MKT.rateMonths = m;
+        renderRates();
+      });
+      seg.append(b);
+    }
+    h.append(seg);
+    g4.append(h);
+
+    const card = el("div", "chart-card");
+    const legend = el("div", "legend");
+    const visible = r.comparison.series.filter((s) => s.data.length && !MKT.off.has(s.id));
+    for (const s of r.comparison.series) {
+      if (!s.data.length) continue;
+      const b = el("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(!MKT.off.has(s.id)));
+      const dot = el("i");
+      dot.style.background = s.color;
+      b.append(dot, document.createTextNode(s.name));
+      b.addEventListener("click", () => {
+        if (MKT.off.has(s.id)) MKT.off.delete(s.id);
+        else if (r.comparison.series.filter((x) => x.data.length && !MKT.off.has(x.id)).length > 1) MKT.off.add(s.id);
+        renderRates();
+      });
+      legend.append(b);
+    }
+    card.append(legend);
+    const host = el("div", "chart-host");
+    host.style.height = "300px";
+    card.append(host);
+    card.append(el("div", "chart-note",
+      "월 기준 · 한국은행 기준금리와 연준 목표범위(중간값)는 월말 적용값, COFIX는 공시된 대상월 값, 미국채 10년물은 월말 종가입니다."));
+    g4.append(card);
+    body.append(g4);
+
+    const months = r.comparison.months.slice(-MKT.rateMonths);
+    const series = visible.map((s) => ({
+      id: s.id, name: s.name, color: s.color,
+      data: s.data.filter((p) => p[0] >= months[0]),
+    })).filter((s) => s.data.length);
+    lineChart(host, series, { kind: "monthly", dp: 2, unit: "%", xList: months, ariaLabel: "금리 추이 비교 그래프" });
+  }
+
+  // 5) 최근 변동 이력 표
+  const bok = (r.policy || []).find((p) => p.id === "bok");
+  const fed = (r.policy || []).find((p) => p.id === "fed");
+  if (bok || fed) {
+    const rows = [];
+    const bokCh = (bok && bok.changes ? bok.changes.slice(-5).reverse() : []);
+    const fedCh = (fed && fed.changes ? fed.changes.slice(-5).reverse() : []);
+    for (let i = 0; i < Math.max(bokCh.length, fedCh.length); i++) {
+      const b = bokCh[i], f = fedCh[i];
+      rows.push([
+        b ? `한국은행 · ${b[0].replace(/-/g, ".")}` : "",
+        b ? `${fmtNum(b[1], 2)}%` : "",
+        f ? `연준 · ${f[0].replace(/-/g, ".")}` : "",
+        f ? `${fmtNum(f[1], 2)}~${fmtNum(f[2], 2)}%` : "",
+      ]);
+    }
+    const box = el("div", "rate-table");
+    const cap = el("div", "cap", "최근 기준금리 변동");
+    cap.append(el("span", null, "한국은행 기준금리 추이 · 연준 FOMC 목표범위"));
+    box.append(cap);
+    box.append(tableBlock({
+      title: null,
+      columns: ["한국은행", "기준금리", "미국 연준", "목표범위"],
+      rows,
+    }));
+    body.append(box);
+  }
 }
 
 boot();

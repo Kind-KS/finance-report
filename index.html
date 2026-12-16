@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>금융AllOne — JK 전용 일일 금융 리포트</title>
-<meta name="description" content="금융AllOne. 매일 아침 수집한 금융위·금감원 보도자료와 시장·은행권 동향을 분야별로 정리하는 JK 전용 금융 리포트입니다." />
+<meta name="description" content="금융AllOne. 매일 아침 수집한 금융위·금감원 보도자료와 시장·은행권 동향을 분야별로 정리하고, 시장 지수(코스피·VIX)와 기초 금리(한국은행 기준금리·COFIX)를 일간·주간·월간·분기간·연간으로 볼 수 있는 JK 전용 금융 리포트입니다." />
 <meta name="application-name" content="금융AllOne" />
 <meta property="og:title" content="금융AllOne — JK 전용 일일 금융 리포트" />
 <meta property="og:description" content="금융위·금감원 보도자료와 시장·은행권 동향을 발행일별로 정리한 JK 전용 금융 리포트." />
@@ -31,6 +31,10 @@
       </svg>
       금융AllOne <small>JK</small>
     </a>
+    <nav class="appnav" id="appNav" role="tablist" aria-label="화면 선택">
+      <button role="tab" data-app="brief" aria-selected="true">브리핑</button>
+      <button role="tab" data-app="indices" aria-selected="false">지수·금리</button>
+    </nav>
     <nav class="nav" id="mainNav" role="tablist" aria-label="리포트 주기">
       <button role="tab" data-view="daily" aria-selected="true">일간</button>
       <button role="tab" data-view="week" aria-selected="false">주간</button>
@@ -48,6 +52,7 @@
 </header>
 
 <main class="wrap">
+  <div id="briefView">
   <div class="subbar">
     <div class="cal-wrap" id="calWrap">
       <button class="cal-trigger" id="calTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPanel" aria-label="발행일 달력 열기">
@@ -106,6 +111,47 @@
     </div>
     <div class="archive-grid" id="archiveGrid"></div>
   </section>
+  </div><!-- /briefView -->
+
+  <div id="indicesView" hidden>
+    <section class="block idx-hero">
+      <div class="hero-head">
+        <h1>시장 지수·기초 금리</h1>
+        <span class="meta" id="idxMeta">불러오는 중…</span>
+        <div class="right">
+          <button class="btn" id="idxReload" type="button">새로고침</button>
+        </div>
+      </div>
+      <div class="idx-cards" id="idxCards"></div>
+    </section>
+
+    <section class="block" id="idxChartBlock">
+      <div class="sec-head">
+        <h2 id="idxChartTitle">코스피</h2>
+        <span class="meta" id="idxChartMeta"></span>
+      </div>
+      <div class="chart-card">
+        <div class="chart-top">
+          <div class="quote">
+            <div class="price" id="idxPrice">–</div>
+            <div class="delta" id="idxDelta"></div>
+          </div>
+          <div class="seg" id="idxSeg" role="tablist" aria-label="기간 단위"></div>
+        </div>
+        <div class="chart-stats" id="idxStats"></div>
+        <div class="chart-host" id="idxHost"></div>
+        <div class="chart-note" id="idxNote"></div>
+      </div>
+    </section>
+
+    <section class="block" id="ratesBlock">
+      <div class="sec-head">
+        <h2>기초 금리</h2>
+        <span class="meta" id="ratesMeta"></span>
+      </div>
+      <div id="ratesBody"></div>
+    </section>
+  </div><!-- /indicesView -->
 
   <footer class="foot">
     <span>금융AllOne · JK 전용</span>

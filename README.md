@@ -8,6 +8,7 @@
 
 ## 화면
 
+- **지수·금리**: 상단 `브리핑 / 지수·금리` 탭으로 오갑니다(`#indices` 딥링크, 종목별 `#indices/kospi`).
 - **일간**: 발행일 달력(월 이동·오늘/최신 이동·발행일 표시) · `AI Generated` 총평 카드 · 분야 탭(전체·핵심 / 시장·매크로 / 금융당국 / 시중은행 / 인터넷은행 / 원문) · 이슈 카드 → 상세 모달 · 목차 보기 · 과거 발행 리포트(요약 보기, 원문 .md 다운로드)
 - **주간 / 월간 / 분기**: 기간 선택(달력 패널의 기간 목록) · AI 총평 · 핵심 흐름 · 지표 비교표 · 분야별 카드 · 기간에 포함된(또는 근거) 일간 리포트 · 요약 원문(.md)
 - 키워드 검색, 모바일/데스크톱 반응형, Pretendard 전수 적용.
@@ -23,13 +24,16 @@ favicon.ico · favicon-16x16.png · favicon-32x32.png · apple-touch-icon.png ·
 site.webmanifest             홈 화면 추가용 매니페스트
 scripts/make_favicons.py     파비콘 PNG/ICO 생성기(빨간 둥근 사각형 + 흰 막대 3개)
 data/index.json              리포트 목록(일간·주간·월간·분기)
+data/market_indices.json     지수·금리 탭 데이터(지수 8종 시계열 + 기초 금리)
 data/reports/YYYY-MM-DD.json  일간 리포트 1건
 data/periods/*.json          주간·월간·분기 리포트
 data/raw/*.md                브리핑 원문(다운로드 대상)
 data/raw/periods/*.md        기간 리포트 요약 원문
 scripts/build_report.py      원문 → JSON 빌더 (일간 + 기간 + index.json)
+scripts/fetch_market_data.py 지수·금리 수집기 (Yahoo · 한국은행 · 연준 · 은행연합회)
 scripts/periods.py           주간·월간·분기 정의(수치·문장)
 tests/verify.py              Playwright 화면·동작 검증
+tests/verify_indices.py      Playwright 지수·금리 탭 검증
 vercel.json                  캐시·보안 헤더
 ```
 
@@ -90,11 +94,26 @@ python3 -m http.server 8811      # 이 폴더에서
 
 ```bash
 python3 -m http.server 8811 &
-python3 tests/verify.py http://127.0.0.1:8811
+python3 tests/verify.py http://127.0.0.1:8811          # 브리핑 화면 66개
+python3 tests/verify_indices.py http://127.0.0.1:8811  # 지수·금리 탭 75개
 ```
 
 탭 전환 · 발행일 달력(월 이동·발행일 클릭·비발행일 비활성) · 검색 · 모달 · 원문 탭 · 지표 표 · 모바일 렌더 · 콘솔 에러 0건을 확인하고 `tests/shots/`에 스크린샷을 남깁니다.
 
+## 지수·금리 탭
+
+```bash
+python3 scripts/fetch_market_data.py          # 수집 → data/market_indices.json
+python3 scripts/fetch_market_data.py --check  # 저장 없이 수치만 확인
+```
+
+- **지수 8종**: 코스피(`^KS11`) · 코스닥(`^KQ11`) · S&P 500(`^GSPC`) · 나스닥(`^IXIC`) · 다우존스(`^DJI`) · VIX(`^VIX`) · 원/달러(`KRW=X`) · 미국채 10년물(`^TNX`). Yahoo Finance chart API(키 없음)에서 10년 일별 데이터를 받아 일간·주간·월간·분기간·연간으로 다시 묶습니다.
+- **기초 금리**: 한국은행 기준금리 변동 이력(1999~, 기준금리 추이 페이지) · 미국 연준 목표범위(Fed OMO 표) · COFIX 신규취급액/잔액/신잔액 + 단기 COFIX(은행연합회 공시) · 국고채 3년·10년 종가(금융투자협회 채권정보센터).
+- 국고채는 일별 OpenAPI 가 없어 최신 종가만 넣습니다(`scripts/fetch_market_data.py`의 `KOREA_BOND_LAST`, 값과 날짜를 함께 갱신).
+- 지수 카드의 값·전일 대비는 Yahoo quote 와 같은 기준(현재가·등락률)이고, 장중이면 `장중` 표시가 붙습니다.
+- `scripts/update_and_push.sh` 가 하루 한 번 자동으로 수집합니다(실패해도 리포트 갱신은 계속).
+
 ## 데이터 출처
 
 K-EXAONE 2.5 아침 브리핑 원문(금융위원회·금융감독원·한국은행 보도자료와 주요 금융 보도 요약). 신문사 지면 PDF는 저작권 문제로 쓰지 않습니다.
+지수·금리는 Yahoo Finance · 한국은행 · 미국 연방준비제도 · 전국은행연합회 · 금융투자협회 공개 자료를 그대로 옮긴 참고용 수치입니다.

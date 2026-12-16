@@ -9,6 +9,13 @@ cd "$(dirname "$0")/.."
 
 python3 scripts/build_report.py "$@"
 
+# 지수·금리 탭 데이터(하루 1회). 실패해도 리포트 갱신은 계속 진행한다.
+if python3 scripts/fetch_market_data.py; then
+  echo "시장 지수·금리 데이터 갱신 완료"
+else
+  echo "경고: 시장 지수·금리 수집 실패 — 이전 값을 그대로 둡니다." >&2
+fi
+
 if [[ -z "$(git status --porcelain)" ]]; then
   echo "변경 없음 — 커밋하지 않습니다."
   exit 0
