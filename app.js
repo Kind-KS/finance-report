@@ -891,17 +891,17 @@ async function boot() {
 
 /* ══ 지수·금리 화면 ═══════════════════════════════════════════ */
 const IDX_PERIODS = [
-  { id: "daily", label: "일간", win: 66, kind: "daily" },
-  { id: "weekly", label: "주간", win: 104, kind: "weekly" },
-  { id: "monthly", label: "월간", win: 60, kind: "monthly" },
-  { id: "quarterly", label: "분기간", win: 24, kind: "quarterly" },
-  { id: "annual", label: "연간", win: 0, kind: "annual" },
+  { id: "daily", label: "일간", win: 66, kind: "daily", span: "최근 3개월" },
+  { id: "weekly", label: "주간", win: 104, kind: "weekly", span: "최근 2년" },
+  { id: "monthly", label: "월간", win: 60, kind: "monthly", span: "최근 5년" },
+  { id: "quarterly", label: "분기간", win: 29, kind: "quarterly", span: "최근 7년" },
+  { id: "annual", label: "연간", win: 0, kind: "annual", span: "최근 7년" },
 ];
 const MKT = {
   data: null,
   sel: "kospi",
   period: "daily",
-  rateMonths: 36,
+  rateMonths: 84,
   off: new Set(),
   charts: [],
 };
@@ -1132,8 +1132,10 @@ function renderIndices() {
   const doc = $("#idxMeta");
   if (doc) {
     const latest = d.indices.reduce((a, b) => (a.date > b.date ? a : b));
-    doc.textContent = `기준 ${latest.date.replace(/-/g, ".")} · 지수 ${d.indices.length}종 · ` +
-      `수집 ${String(d.generated_at || "").slice(0, 16).replace("T", " ").replace(/-/g, ".")}`;
+    const h = d.history || {};
+    doc.textContent = `기준 ${latest.date.replace(/-/g, ".")} · 지수 ${d.indices.length}종` +
+      (h.start ? ` · ${h.start.slice(0, 7).replace("-", ".")}~ (${h.years}년치)` : "") +
+      ` · 수집 ${String(d.generated_at || "").slice(0, 16).replace("T", " ").replace(/-/g, ".")}`;
   }
   renderIdxCards();
   renderIdxChart();
@@ -1185,7 +1187,7 @@ function renderIdxCards() {
     card.insertAdjacentHTML("beforeend", sparkSvg(it.spark, dir));
     const foot = el("div", "foot");
     foot.append(el("span", null, it.market));
-    foot.append(el("span", null, it.intraday ? "장중" : `${it.date.slice(5).replace("-", ".")} 종가`));
+    foot.append(el("span", null, it.date.slice(5).replace("-", ".")));
     card.append(foot);
 
     card.addEventListener("click", () => {
@@ -1269,8 +1271,10 @@ function renderIdxChart() {
   }], { kind: pdef.kind, dp: it.dp, unit: it.unit === "pt" ? "" : it.unit, area: true, ariaLabel: `${it.name} ${pdef.label} 추이` });
 
   $("#idxNote").textContent = "";
+  const noteTxt = `${pdef.label} ${data.length}개 지점 · ${pdef.span} (${data.length ? data[0][0].slice(0, 7).replace("-", ".") : "-"}~` +
+    `${data.length ? data[data.length - 1][0].slice(0, 7).replace("-", ".") : "-"}) · 기준 ${it.date}${it.intraday ? " (장중)" : " 종가"} · 출처 `;
   const note = el("span");
-  note.textContent = `${pdef.label} ${data.length}개 지점 · 기준 ${it.date}${it.intraday ? " (장중)" : " 종가"} · 출처 `;
+  note.textContent = noteTxt;
   $("#idxNote").append(note);
   const a = el("a", null, `${it.source} ↗`);
   a.href = it.source_url;
@@ -1370,7 +1374,9 @@ function renderRates() {
     }
     g2.append(grid);
     g2.append(el("div", "chart-note",
-      "COFIX는 매월 15일 15시 은행연합회가 공시하며, 공시값은 다음 영업일부터 다음 공시 전일까지 적용됩니다."));
+      "COFIX는 매월 15일 15시 은행연합회가 공시하며, 공시값은 다음 영업일부터 다음 공시 전일까지 적용됩니다. " +
+      `추이 그래프에는 공시된 ${c.monthly.length}개월(${c.monthly[0][0].replace("-", ".")}~` +
+      `${c.monthly[c.monthly.length - 1][0].replace("-", ".")})이 들어 있습니다.`));
     body.append(g2);
   }
 
@@ -1409,7 +1415,7 @@ function renderRates() {
     const seg = el("div", "seg");
     seg.setAttribute("role", "tablist");
     seg.setAttribute("aria-label", "금리 추이 기간");
-    for (const [m, label] of [[12, "1년"], [36, "3년"], [60, "5년"]]) {
+    for (const [m, label] of [[12, "1년"], [36, "3년"], [60, "5년"], [84, "7년"]]) {
       const b = el("button", null, label);
       b.type = "button";
       b.dataset.months = m;
@@ -1445,12 +1451,13 @@ function renderRates() {
     const host = el("div", "chart-host");
     host.style.height = "300px";
     card.append(host);
+    const months = r.comparison.months.slice(-MKT.rateMonths);
     card.append(el("div", "chart-note",
-      "월 기준 · 한국은행 기준금리와 연준 목표범위(중간값)는 월말 적용값, COFIX는 공시된 대상월 값, 미국채 10년물은 월말 종가입니다."));
+      `월 기준 ${months[0].replace("-", ".")}~${months[months.length - 1].replace("-", ".")} (${months.length}개월) · ` +
+      "한국은행 기준금리와 연준 목표범위(중간값)는 월말 적용값, COFIX는 공시된 대상월 값, 미국채 10년물은 월말 종가입니다."));
     g4.append(card);
     body.append(g4);
 
-    const months = r.comparison.months.slice(-MKT.rateMonths);
     const series = visible.map((s) => ({
       id: s.id, name: s.name, color: s.color,
       data: s.data.filter((p) => p[0] >= months[0]),

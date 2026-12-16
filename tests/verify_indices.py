@@ -61,6 +61,12 @@ def main() -> int:
 
         # 2) 메인 차트 + 5개 기간 전환
         check("메인 차트 SVG", page.locator("#idxHost svg path").count() >= 1)
+        check("7년치 보관(분기 28개 이상)", len(idx["kospi"]["series"]["quarterly"]) >= 28,
+              f"{len(idx['kospi']['series']['quarterly'])}분기")
+        check("7년치 보관(연간 7개 이상)", len(idx["kospi"]["series"]["annual"]) >= 7,
+              f"{len(idx['kospi']['series']['annual'])}년")
+        check("지수 데이터 시작 2020년 이전", idx["kospi"]["history_start"] <= "2020-06-30",
+              idx["kospi"]["history_start"])
         segs = page.locator("#idxSeg button")
         labels = segs.all_inner_texts()
         check("기간 세그먼트 5개", labels == ["일간", "주간", "월간", "분기간", "연간"], " | ".join(labels))
@@ -76,10 +82,12 @@ def main() -> int:
                 "ts => ts.map(t => t.textContent)")
             seen_points[label] = note
             check(f"{label} 전환", done == label, done)
-            check(f"{label} 지점 수 표기", "개 지점" in note, note[:42])
+            check(f"{label} 지점 수 표기", "개 지점" in note, note[:52])
+            check(f"{label} 기간 범위 표기", "~" in note.split("·")[1] if len(note.split("·")) > 1 else False, note[:60])
             check(f"{label} 기간 통계", "기간 최고" in stats and "기간 최저" in stats, stats.replace("\n", " ")[:50])
             check(f"{label} 축 눈금 렌더", len(xlabels) >= 8, f"{len(xlabels)}개 텍스트")
         check("기간마다 지점 수 다름", len(set(seen_points.values())) >= 3, str(seen_points))
+        check("연간 그래프 7년 이상", "7년" in seen_points["연간"] or "8년" in seen_points["연간"], seen_points["연간"][:60])
 
         # 3) 크로스헤어 · 툴팁
         segs.filter(has_text="일간").first.click()
@@ -114,6 +122,7 @@ def main() -> int:
         for v in cofix["values"]:
             check(f"COFIX {v['name']}", num(v["value"], 2) in body, f"{v['value']}")
         check("COFIX 공시일", cofix["announced"].replace("-", ".") in body, cofix["announced"])
+        check("COFIX 5년 이상 추이", len(cofix["monthly"]) >= 60, f"{len(cofix['monthly'])}개월")
         for b in rates["bonds"]:
             check(f"{b['name']}", num(b["value"], 3) in body, f"{b['value']}")
         check("금리 카드 8개 이상", page.locator("#ratesBody .rate-card").count() >= 8,
@@ -129,12 +138,14 @@ def main() -> int:
         legend.filter(has_text="미국채").first.click()
         page.wait_for_timeout(320)
         check("범례 토글 동작", legend.filter(has_text="미국채").first.get_attribute("aria-pressed") in ("true", "false"))
-        for lab in ["1년", "5년"]:
+        for lab in ["1년", "7년"]:
             page.locator(".rate-group .seg button", has_text=lab).first.click()
             page.wait_for_timeout(350)
             check(f"금리 기간 {lab}", page.locator(".rate-group .seg button[aria-selected='true']").inner_text() == lab)
-        page.locator(".rate-group .seg button", has_text="3년").first.click()
+        page.locator(".rate-group .seg button", has_text="5년").first.click()
         page.wait_for_timeout(300)
+        check("금리 7년 기본 범위", len(rates.get("comparison", {}).get("months", [])) >= 60,
+              f"{len(rates.get('comparison', {}).get('months', []))}개월")
         check("최근 변동 표", page.locator(".rate-table table.data").count() == 1)
         page.screenshot(path=os.path.join(OUT, "22-indices-rates.png"), full_page=False)
 

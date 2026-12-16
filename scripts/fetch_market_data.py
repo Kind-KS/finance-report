@@ -59,10 +59,11 @@ SYMBOLS = [
 ]
 
 DAILY_KEEP = 520      # 일간 보관 거래일 수(약 2년)
-WEEKLY_KEEP = 520     # 주간 보관 주 수(약 10년)
-MONTHLY_KEEP = 132    # 월간 보관 개월 수(11년)
-QUARTER_KEEP = 44     # 분기 보관 수(11년)
-ANNUAL_KEEP = 11      # 연간 보관 연도 수
+HISTORY_YEARS = 7     # 주간·월간·분기간·연간은 최근 7년치를 그대로 보관 (2019.12~)
+WEEKLY_KEEP = 420     # 7년 주간(약 365주) + 여유
+MONTHLY_KEEP = 96     # 8년
+QUARTER_KEEP = 32     # 8년(분기)
+ANNUAL_KEEP = 9       # 8년
 
 # 국고채 금리 — 공식 일별 OpenAPI 가 없어 채권시장 종가를 직접 확인해 넣는다.
 #   출처: 금융투자협회 채권정보센터(한국은행 ECOS 시장금리와 동일 수치), 연합뉴스 2026-12-15 종가 기사
@@ -184,20 +185,31 @@ def _quarter_key(d: str) -> str:
 
 
 def resample(series: list[tuple[str, float]]) -> dict:
-    def last_of(keyfn, keep):
+    """일간은 최근 2년, 주간·월간·분기·연간은 최근 7년치(HISTORY_YEARS)를 남긴다."""
+    # 7년 기준일 (마지막 거래일에서 역산)
+    ly, lm, ld = map(int, series[-1][0].split("-"))
+    cutoff = f"{ly - HISTORY_YEARS:04d}-{lm:02d}-{ld:02d}"
+    win = [(d, v) for d, v in series if d >= cutoff] or series
+
+    def agg(keyfn: "callable") -> list:
         bucket: dict[str, tuple[str, float]] = {}
-        for d, v in series:
-            bucket[keyfn(d)] = (d, v)  # 입력이 날짜 오름차순이라 마지막 값이 남는다
-        rows = [[d, round(v, 6)] for _, (d, v) in sorted(bucket.items())]
-        return rows[-keep:]
+        for d, v in win:
+            bucket[keyfn(d)] = (d, v)  # 날짜 오름차순 입력이라 마지막 값이 남는다
+        return [[d, round(v, 6)] for _, (d, v) in sorted(bucket.items())]
 
     daily = [[d, round(v, 6)] for d, v in series][-DAILY_KEEP:]
+    weekly = agg(_week_key)[-WEEKLY_KEEP:]
+    monthly = agg(lambda d: d[:7])[-MONTHLY_KEEP:]
+    quarterly = agg(_quarter_key)[-QUARTER_KEEP:]
+    annual = agg(lambda d: d[:4])[-ANNUAL_KEEP:]
     return {
         "daily": daily,
-        "weekly": last_of(_week_key, WEEKLY_KEEP),
-        "monthly": last_of(lambda d: d[:7], MONTHLY_KEEP),
-        "quarterly": last_of(_quarter_key, QUARTER_KEEP),
-        "annual": last_of(lambda d: d[:4], ANNUAL_KEEP),
+        "weekly": weekly,
+        "monthly": monthly,
+        "quarterly": quarterly,
+        "annual": annual,
+        "start": win[0][0],
+        "end": series[-1][0],
     }
 
 
@@ -240,8 +252,10 @@ def build_index(defn: dict) -> dict:
         "high52": round(max(year), 6) if year else None,
         "low52": round(min(year), 6) if year else None,
         "spark": spark,
-        "series": rs,
-        "counts": {k: len(v) for k, v in rs.items()},
+        "series": {k: v for k, v in rs.items() if isinstance(v, list)},
+        "counts": {k: len(v) for k, v in rs.items() if isinstance(v, list)},
+        "history_start": rs["start"],
+        "history_end": rs["end"],
         "source": "Yahoo Finance",
         "source_url": f"https://finance.yahoo.com/quote/{quote(defn['symbol'], safe='')}",
     }
@@ -430,8 +444,8 @@ def build_rates(indices: list[dict], years: list[int]) -> dict:
     cofix = fetch_cofix(years)
 
     tnx = next((i for i in indices if i["id"] == "ust10y"), None)
-    # 지수·연준은 이번 달까지, COFIX 는 공시된 달까지만 값이 있다
-    months = month_range(datetime.now(KST).strftime("%Y-%m"), 132)
+    # 정책금리·COFIX·국채 모두 최근 7년(84개월)을 같은 x축에 올린다
+    months = month_range(datetime.now(KST).strftime("%Y-%m"), HISTORY_YEARS * 12)
 
     bok_series = monthly_step(bok["changes"], months, lambda ch: ch[1])
     fed_series = monthly_step(fed["changes"], months, lambda ch: ch[3])
@@ -497,7 +511,7 @@ def main() -> int:
             errors.append(f"{defn['short']}: {e}")
             print(f"ERR {defn['short']}: {e}")
 
-    years = list(range(datetime.now(KST).year - 6, datetime.now(KST).year + 1))
+    years = list(range(datetime.now(KST).year - HISTORY_YEARS, datetime.now(KST).year + 1))
     try:
         rates = build_rates(indices, years)
         bok = rates["policy"][0]
@@ -523,6 +537,12 @@ def main() -> int:
     payload = {
         "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
         "as_of": max(i["date"] for i in indices),
+        "history": {
+            "years": HISTORY_YEARS,
+            "start": min(i["history_start"] for i in indices),
+            "end": max(i["history_end"] for i in indices),
+            "daily_from": min(i["series"]["daily"][0][0] for i in indices),
+        },
         "indices": indices,
         "rates": rates,
         "disclaimer": "Yahoo Finance·한국은행·미국 연준·전국은행연합회 공개 자료를 그대로 옮긴 참고용 수치입니다.",
