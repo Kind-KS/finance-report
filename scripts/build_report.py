@@ -91,15 +91,40 @@ SOURCES: dict[str, str] = {}
 for base in ("downloads", "attachments"):
     pass  # 실제 경로는 discover_sources() 참고
 
+# ── AI Generated 헤드라인 ────────────────────────────────────────────────────
+# 우선순위: downloads/exaone_headline_YYYYMMDD.txt → data/headlines/YYYY-MM-DD.txt
+#          → HEADLINE_OVERRIDE → 당일 최다·핵심 이슈 자동 요약.
+# 헤드라인의 본문은 항목 `summary`의 첫 문장을 그대로 쓰고(수치·표현 보존),
+# 제목·건수 나열 문장은 만들지 않는다.
+HEADLINE_MAX_CHARS = 205
+HEADLINE_MIN_CHARS = 120
+HEADLINE_FIRST_LIMIT = 130
+HEADLINE_MORE_LIMIT = 100
+HEADLINE_BANNED = (
+    "이슈를 수집했습니다", "뒤를 이었습니다", "뒤를 잇는", "건이 뒤를",
+    "리포트는", "개 이슈를",
+)
+SIGNAL_TERMS = (
+    "금리", "대출", "예금", "실적", "특판", "FOMC", "보안", "규정", "가이드라인",
+    "개편", "발표", "순이익", "증가", "인상", "하락", "상승", "적자", "흑자",
+    "K-ICS", "가계부채", "MOU", "자본", "수급", "환율", "주담대", "적발", "제재",
+)
+# 핵심 항목(key) 선정에 쓰는 기존 감점 목록은 그대로 둔다(기간 리포트 구성이 바뀌지 않게).
+KEY_NEGATIVE_TERMS = ("일정", "체크포인트", "점검 포인트", "관전 포인트", "챙길 것", "흐름 읽기")
+# 헤드라인 순위에서는 '자료 없음·구분 필요' 같은 안내성 항목을 더 강하게 뒤로 보낸다.
+HEADLINE_NEGATIVE_TERMS = KEY_NEGATIVE_TERMS + (
+    "확인되지", "게시되지", "구분해야", "미게시", "부재", "유의사항",
+)
+
 HEADLINE_OVERRIDE = {
-    "2026-12-11": "12월 11일은 간밤 뉴욕증시 급락(나스닥 -3.03%)과 금융위의 전금업·온투업 보안대책이 겹친 날입니다. 11월 가계대출 +5.8조원, 우리은행 4.0% 무우대 특판, 인터넷은행 3사 3분기 실적 비교가 뒤를 이었습니다.",
-    "2026-12-10": "12월 10일은 FOMC 0.25%p 인상과 내년 말 4.6% 전망, 11월 가계대출·중소 금융권 보안관리 강화 방안이 핵심이었습니다. 카카오뱅크 세이프박스 개편과 인터넷은행 3사 지표 비교도 함께 담았습니다.",
-    "2026-12-09": "12월 9일은 투자성 상품 설명 가이드라인(3원칙·16준수기준)과 카드뉴스·금감원 보도자료가 중심이었습니다. 국내 증시 5,328.41 되돌림과 지주사 강세, 정기예금 금리 조정 표가 뒤를 이었습니다.",
-    "2026-12-08": "12월 8일은 코스피 약보합(5,223.94)과 美 반도체 급락, 23시간 거래체제 개시가 시장 이슈였습니다. 금융당국은 가상자산 보안 가이드라인·증안펀드 재편으로, 은행권은 대출금리·예금금리 흐름으로 채웠습니다.",
-    "2026-12-07": "12월 7일은 '오픈AI 쇼크'로 코스피가 5%대 급락한 12/4 마감분과 美 고용보고서 충격을 정리한 아침입니다. 금융위는 '100조 빚 탕감' 보도를 반박하고 자본시장 대전환위원회를 출범시켰습니다.",
-    "2026-12-06": "12월 6일(일)은 주말 휴장 가운데 12/4 급락의 배경과 주간 성적(+6.63% 뒤 -5.01%)을 되짚었습니다. 금감원 기후금융 컨퍼런스(5년 누적 31.4조원 추정)와 증안펀드 확대가 당국 파트의 중심입니다.",
-    "2026-12-05": "12월 5일(토)은 12/4 폭락장의 수급·종목별 상세와 미국 11월 고용(-6,000명) 충격을 정리했습니다. 금융권은 12월 금리 인상기 예·적금 특판 경쟁과 연말 가계대출 총량 관리로 이어졌습니다.",
-    "2026-12-04": "12월 4일은 12/3 코스피 5,518.27(6거래일 연속 상승)과 자본시장 대전환위원회 킥오프가 핵심입니다. 청년미래적금 2차 41.4만명 개설, 3분기 증권사 순이익 -60.3%가 뒤를 이었습니다.",
+    "2026-12-11": "12월 11일은 간밤 나스닥이 -3.03% 급락한 가운데 금융위가 전금업·온투업 보안규율 개선책을 내놓은 날이다. 9월 말 이후 침해사고 47건 중 8건이 관리자 계정 탈취로 회사 자금 60억원이 무단이체됐고, 코스피는 5,351.09(+1.71%)로 올랐다.",
+    "2026-12-10": "12월 10일은 12/9 FOMC가 기준금리를 4.00~4.25%로 0.25%p 올리고 점도표에서 2027년 말 4.625%를 가리킨 날이다. 11월 전 금융권 가계대출은 +5.8조원 늘었고, 카카오뱅크는 이날부터 세이프박스 1억원 한도를 없애고 초과분에 연 2.70%를 적용했다.",
+    "2026-12-09": "12월 9일은 금융위·금감원이 투자성 상품 설명 가이드라인을 내놓은 날이다. 설명 방법 9개, 설명서 작성 3개, 내부통제 4개를 핵심 원칙으로 잡았고, 코스피는 5,328.41(+2.00%)로 올랐으며 카카오뱅크는 카드 결제 내역을 AI가 요약하는 'AI 소비분석'을 출시했다.",
+    "2026-12-08": "12월 8일은 코스피가 5,223.94(-0.34%)로 약보합에 그친 가운데 필라델피아 반도체지수가 -3.96% 빠진 미국장이 부담이었다. 원/달러는 1,314.4원(-8.3원)으로 내렸고, 3분기 자산운용사 순이익은 1,740억원으로 전분기보다 93.5% 줄었다.",
+    "2026-12-07": "12월 7일은 12/4 급락(-5.01%)의 여파와 미국 고용지표 충격이 겹친 주말 뒤 첫 아침이다. 금융위는 가상자산사업자 보안사고 대응 가이드라인을 내놨고, 11월 신규 주담대 평균금리는 5대 은행 5.116%·인터넷은행 4.883%로 0.233%p 차이를 보였다.",
+    "2026-12-06": "12월 6일은 주간 기준 코스피가 +6.63%(11/27 4,915.68→12/4 5,241.55)를 쌓은 뒤 금요일 -5.01%로 끝난 주를 되짚었다. 금감원·한은 기후 스트레스 테스트에서는 2027~2028년 충격이 겹칠 때 GDP가 최대 -2.5% 줄고 5년 누적 손실이 31.4조원으로 추정됐다.",
+    "2026-12-05": "12월 5일은 12/4 코스피가 5,241.55(-5.01%)로 밀리고 코스닥이 -5.92% 빠진 폭락장과 미국 11월 비농업 고용 -6,000명 충격을 정리한 날이다. 12/9 FOMC의 0.25%p 인상 확률은 매체별로 89.8~96.9%였고, 은행권은 정기예금 금리를 4%대까지 올리며 연말 수신 경쟁을 이어갔다.",
+    "2026-12-04": "12월 4일은 12/3 코스피가 5,518.27(+3.17%)로 6거래일 연속 오른 마감분이 출발점이다. 3분기 증권사 순이익은 2조619억원으로 전분기보다 60.3% 줄었고, 5대 은행 정기예금 잔액은 1,037조7,630억원으로 4월 말보다 100조원 넘게 늘었다.",
 }
 
 # 검증된 지표만 수기로 넣는다(자동 추출은 오독 위험이 있어 쓰지 않는다).
@@ -205,6 +230,179 @@ def summarize(body: str, limit: int = 190) -> str:
     if m:
         return cut[: limit - 60 + m.end()].strip()
     return t[:limit].rstrip(" ,·-") + "…"
+
+
+# ── AI Generated 헤드라인 ────────────────────────────────────────────────────
+def load_headline_file(date: str) -> str | None:
+    """날짜별 수기 헤드라인 파일(있으면). '#'으로 시작하는 줄은 주석으로 본다."""
+    ws = os.path.dirname(ROOT)
+    compact = date.replace("-", "")
+    cands = [
+        os.path.join(ws, "downloads", f"exaone_headline_{compact}.txt"),
+        os.path.join(ws, "downloads", "headlines", f"exaone_headline_{compact}.txt"),
+        os.path.join(DATA, "headlines", f"{date}.txt"),
+    ]
+    for path in cands:
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                raw = f.read()
+        except OSError as e:
+            print(f"  ! 헤드라인 파일 무시({path}): {e}")
+            continue
+        lines = [l.strip() for l in raw.splitlines() if l.strip() and not l.strip().startswith("#")]
+        text = " ".join(lines).strip()
+        if text:
+            return text
+    return None
+
+
+def _headline_clean(text: str) -> str:
+    """헤드라인용 문장 다듬기: 번호 붙임·짧은 괄호·책갈피 인용부호만 걷어낸다."""
+    t = clean_md(text)
+    t = re.sub(r"^[①-⑳]\s*", "", t).strip()
+    t = re.sub(r"^\(?\d{1,2}\)\s*", "", t).strip()
+    t = re.sub(r"^[-•]\s*", "", t).strip()
+    t = re.sub(r"\((?:[^()]{0,28})\)", lambda m: "" if ("%" not in m.group(0) and not re.match(r"\([+\-−]", m.group(0))) else m.group(0), t)
+    t = re.sub(r"[「」『』]", "", t)
+    t = re.sub(r"“([^”]{0,60})”", r"\1", t)
+    t = re.sub(r"\s{2,}", " ", t)
+    return t.strip()
+
+
+def _clip_sentence(s: str, limit: int) -> str:
+    """limit을 넘기면 단어 경계에서 자르고 말줄임표를 붙인다(단어 중간 절단 방지)."""
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    for sep in ("다. ", "고, ", "이며 ", "하고, ", "지만 ", "며, ", ", ", "·"):
+        i = cut.rfind(sep)
+        if i >= limit * 0.55:
+            return cut[:i].rstrip(" ,·") + "…"
+    i = cut.rfind(" ")  # 마지막 수단: 단어 단위로 끊는다
+    if i >= limit * 0.55:
+        return cut[:i].rstrip(" ,·") + "…"
+    return cut.rstrip(" ,·") + "…"
+
+
+def lead_sentence(summary: str, limit: int = HEADLINE_FIRST_LIMIT) -> str:
+    """항목 summary의 첫 문장(수치·표현 그대로)을 헤드라인 재료로 쓴다."""
+    t = _headline_clean(summary)
+    if not t:
+        return ""
+    m = re.match(r"(.+?[.!?。])(?:\s|$)", t)
+    s = (m.group(1) if m else t).strip()
+    return _clip_sentence(s, limit)
+
+
+def _too_similar(a: str, b: str) -> bool:
+    """같은 사실을 두 번 쓰지 않도록 글자 4-gram 자카드로 겹침을 본다."""
+    ga = {a[i:i + 4] for i in range(max(0, len(a) - 3))}
+    gb = {b[i:i + 4] for i in range(max(0, len(b) - 3))}
+    if not ga or not gb:
+        return False
+    return len(ga & gb) / len(ga | gb) > 0.35
+
+
+def _signal_score(it: dict) -> float:
+    title = it.get("title") or ""
+    summary = it.get("summary") or ""
+    s = min(it.get("chars", 0), 1200) * 0.004
+    s += sum(7 for k in SIGNAL_TERMS if k in title)
+    s += sum(2.5 for k in SIGNAL_TERMS if k in summary)
+    s -= sum(30 for k in HEADLINE_NEGATIVE_TERMS if k in title)
+    s -= sum(12 for k in ("현황", "지형", "목록", "전망", "예정", "비교", "정리") if k in title)
+    if any(k in summary[:90] for k in ("확인되지 않", "게시되지 않", "공식 수치")):
+        s -= 18
+    if re.search(r"\d[\d,.]*(조|억|%p|%|원|명|건)", summary[:140]):
+        s += 4
+    return s
+
+
+DATE_LEAD_RE = re.compile(r"^(?:\d{1,2}월\s*\d{1,2}일|\d{1,2}/\d{1,2}(?:~\(?\d{1,2}\)?)?|어제|오늘|간밤)")
+
+
+def headline_rank(items: list[dict]) -> list[dict]:
+    """최다 보도(붙은 언론사 기사 수) → 핵심 여부 → 신호 점수 → 분량 순."""
+    return sorted(
+        items,
+        key=lambda it: (
+            -len(it.get("sources") or []),
+            -int(bool(it.get("key"))),
+            -round(_signal_score(it), 3),
+            -it.get("chars", 0),
+        ),
+    )
+
+
+def auto_headline(items: list[dict], d: dt.date) -> str:
+    """당일 최다·핵심 이슈의 실제 summary 첫 문장으로 2~3문장 요약을 만든다."""
+    if not items:
+        return f"{d.month}월 {d.day}일 리포트가 아직 준비되지 않았습니다."
+    ranked = headline_rank(items)
+    cands: list[tuple[dict, str]] = []
+    for it in ranked:
+        full = lead_sentence(it.get("summary") or "", 1000)  # 첫 문장을 그대로
+        if len(full) >= 25:
+            cands.append((it, full))
+    if not cands:
+        top = ranked[0]
+        return f"{d.month}월 {d.day}일 핵심 이슈는 {top['title']}이다."
+
+    # 첫 문장: 순위가 높은 이슈 중 문장이 limit에 들어오는 것을 우선(말줄임표 최소화)
+    first_it, first_s = cands[0]
+    for it, full in cands:
+        if len(full) <= HEADLINE_FIRST_LIMIT:
+            first_it, first_s = it, full
+            break
+    else:
+        first_s = _clip_sentence(first_s, HEADLINE_FIRST_LIMIT)
+
+    leads = [first_s]
+    used_cats = {first_it.get("category")}
+    # 두 번째·세 번째 문장: 다른 이슈, 다른 분야를 먼저, limit 이내
+    for prefer_new_cat in (True, False):
+        for it, full in cands:
+            if len(leads) >= 3:
+                break
+            if full == first_s or len(full) > HEADLINE_MORE_LIMIT or len(full) < 25:
+                continue
+            if prefer_new_cat and it.get("category") in used_cats:
+                continue
+            if any(_too_similar(full, u) for u in leads):
+                continue
+            leads.append(full)
+            used_cats.add(it.get("category"))
+        if len(leads) >= 2:
+            break
+
+    # 첫 문장이 이미 '그날'을 가리키면 접두 날짜를 겹치지 않게 붙인다
+    m = DATE_LEAD_RE.match(leads[0])
+    same_day = bool(m) and m.group(0) in (
+        f"{d.month}월 {d.day}일", f"{d.month}/{d.day}", f"{d.year}-{d.month:02d}-{d.day:02d}", "오늘",
+    )
+    head = "" if same_day else f"{d.month}월 {d.day}일 "
+    out = head + leads[0]
+    own_date_re = re.compile(rf"^(?:{d.month}월\s*{d.day}일|{d.month}/{d.day}|{d:%Y-%m-%d})\s*")
+    for s in leads[1:]:
+        if len(out) + 1 + len(s) > HEADLINE_MAX_CHARS:
+            continue
+        s = own_date_re.sub("", s) if own_date_re.match(s) else s  # 같은 날짜 반복 제거
+        out = f"{out} {s}"
+        if len(out) >= HEADLINE_MIN_CHARS:
+            break
+    return out
+
+
+def headline_for(date: str, items: list[dict], d: dt.date) -> str:
+    """파일 → 수기 override → 자동 요약 순으로 헤드라인을 정한다."""
+    text = load_headline_file(date)
+    if text:
+        return text
+    if HEADLINE_OVERRIDE.get(date):
+        return HEADLINE_OVERRIDE[date]
+    return auto_headline(items, d)
 
 
 def classify(title: str, body: str, part: int | None) -> str:
@@ -589,12 +787,6 @@ def build_report(date: str, md_path: str, status: str = "complete") -> dict:
               + " / ".join(h[:40] for h in dropped[:3]))
 
     # 핵심 항목: 카테고리별 중요도 점수 1위
-    SIGNAL = (
-        "금리", "대출", "예금", "실적", "특판", "FOMC", "보안", "규정", "가이드라인",
-        "개편", "발표", "순이익", "증가", "인상", "하락", "상승", "적자", "흑자",
-        "K-ICS", "가계부채", "MOU", "자본", "수급", "환율", "주담대", "적발", "제재",
-    )
-    NEGATIVE = ("일정", "체크포인트", "점검 포인트", "관전 포인트", "챙길 것", "흐름 읽기")
     for cat in CAT_IDS:
         pool = [i for i in items if i["category"] == cat]
         if not pool:
@@ -602,9 +794,9 @@ def build_report(date: str, md_path: str, status: str = "complete") -> dict:
 
         def score(it: dict) -> float:
             s = it["chars"] * 0.02
-            s += sum(6 for k in SIGNAL if k in it["title"])
-            s += sum(2 for k in SIGNAL if k in it["summary"])
-            s -= sum(28 for k in NEGATIVE if k in it["title"])
+            s += sum(6 for k in SIGNAL_TERMS if k in it["title"])
+            s += sum(2 for k in SIGNAL_TERMS if k in it["summary"])
+            s -= sum(28 for k in KEY_NEGATIVE_TERMS if k in it["title"])
             return s
 
         max(pool, key=score)["key"] = True
@@ -614,15 +806,7 @@ def build_report(date: str, md_path: str, status: str = "complete") -> dict:
     if os.path.abspath(md_path) != os.path.abspath(dst):
         shutil.copyfile(md_path, dst)
     chars = len(clean_md(text, drop_tables=False))
-    headline = HEADLINE_OVERRIDE.get(date)
-    if not headline:
-        tops = sorted(items, key=lambda x: -x["chars"])[:3]
-        names = " · ".join(f"'{t['title'][:34]}'" for t in tops[:2])
-        headline = (
-            f"{d.month}월 {d.day}일 리포트는 {names} 등 {len(items)}개 이슈를 수집했습니다. "
-            + ", ".join(f"{CAT_LABEL[c]} {cat_count[c]}건" for c in CAT_IDS if cat_count[c])
-            + "이 뒤를 이었습니다."
-        )
+    headline = headline_for(date, items, d)
     return {
         "type": "daily",
         "id": date,

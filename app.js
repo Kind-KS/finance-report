@@ -161,6 +161,8 @@ function renderHero() {
     $("#heroMeta").textContent = base + total;
   }
   $("#headline").textContent = r.headline;
+  const tagSub = $("#aiTagSub");
+  if (tagSub) tagSub.textContent = state.view === "daily" ? "당일 최다 이슈" : "기간 총평";
   const notes = [];
   if (r.summary_note) notes.push(r.summary_note);
   if (r.status_note) notes.push(r.status_note);

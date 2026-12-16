@@ -26,6 +26,7 @@ scripts/make_favicons.py     파비콘 PNG/ICO 생성기(빨간 둥근 사각형
 data/index.json              리포트 목록(일간·주간·월간·분기)
 data/market_indices.json     지수·금리 탭 데이터(지수 8종 시계열 + 기초 금리)
 data/reports/YYYY-MM-DD.json  일간 리포트 1건
+data/headlines/YYYY-MM-DD.txt AI Generated 헤드라인 수기 지정(선택)
 data/periods/*.json          주간·월간·분기 리포트
 data/raw/*.md                브리핑 원문(다운로드 대상)
 data/raw/periods/*.md        기간 리포트 요약 원문
@@ -54,6 +55,18 @@ python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만
 - 같은 날짜 원문이 `data/raw/`에만 있으면 `status: draft`(1차 요약)로 표시되고, 실제 원문이 들어오면 `complete`로 바뀝니다.
 - 기간 리포트는 `scripts/periods.py`의 `PERIOD_SPECS`(수치·비교표·문장)를 기간이 끝날 때마다 고쳐 주면 됩니다.
 - `git add -A && git commit && git push` 하면 Vercel이 자동 재배포합니다.
+
+## AI Generated 헤드라인(당일 최다 이슈)
+
+상단 `AI Generated · 당일 최다 이슈` 문단은 그날 가장 많이 보도된 이슈와 핵심 이슈를 실제 항목 요약으로 엮은 2~3문장입니다.
+
+1. `downloads/exaone_headline_YYYYMMDD.txt` 또는 `data/headlines/YYYY-MM-DD.txt`가 있으면 그 문장을 그대로 씁니다(첫 줄 `#`은 주석).
+2. 없으면 `build_report.py`의 `HEADLINE_OVERRIDE`에 적힌 날짜의 문장을 씁니다.
+3. 둘 다 없으면 자동 생성합니다: 붙은 언론사 기사 수(최다 보도) → 핵심 항목 → 신호 점수 → 분량 순으로 이슈를 고르고, 각 항목 `summary`의 첫 문장을 그대로 이어 120~200자 안팎으로 만듭니다. 제목·건수 나열 문장은 만들지 않습니다.
+
+```bash
+python3 scripts/build_report.py --only 2026-12-17   # 헤드라인만 바꿔 다시 빌드
+```
 
 ## 관련 언론사 원문 링크
 
