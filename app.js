@@ -249,7 +249,7 @@ function itemCard(item) {
   const top = el("div", "card-top");
   top.append(el("span", `badge ${item.category}`, item.category_label));
   if (item.key) top.append(el("span", "badge key", "핵심"));
-  top.append(el("span", "date", state.view === "daily" ? `12.${item.date.split(".")[1]}` : item.date));
+  top.append(el("span", "date", item.date));
   card.append(top);
 
   const h3 = el("h3");
