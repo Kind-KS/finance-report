@@ -1261,7 +1261,7 @@ function renderIdxChart() {
     stats.append(cell("기간 최고", fmtNum(hi[1], it.dp), ptShort(hi[0], pdef.kind)));
     stats.append(cell("기간 최저", fmtNum(lowI[1], it.dp), ptShort(lowI[0], pdef.kind)));
     stats.append(cell("기간 시작", fmtNum(first, it.dp), ptShort(data[0][0], pdef.kind)));
-    stats.append(cell("52주 최고/최저", `${fmtNum(it.high52, it.dp)} / ${fmtNum(it.low52, it.dp)}`, "최근 1년"));
+    stats.append(cell("52주 최고", fmtNum(it.high52, it.dp), `최저 ${fmtNum(it.low52, it.dp)} · 최근 1년`));
   }
 
   const color = pdir === "down" ? "#2f6fd0" : pdir === "up" ? "#d0342c" : "#8b95a1";
