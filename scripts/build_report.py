@@ -800,12 +800,13 @@ def render_period_md(p: dict) -> str:
 
 
 def discover_sources() -> dict[str, str]:
-    """downloads/·attachments/ 아래 exaone_briefing_YYYYMMDD.md 를 날짜→경로로 모은다.
+    """downloads/·attachments/ 아래 exaone_briefing_YYYYMMDD(_humanized).md 를 날짜→경로로 모은다.
 
-    같은 날짜의 원문이 여러 곳에 있으면 downloads/ → attachments/ → data/raw/ 순으로
-    앞의 것을 쓴다. data/raw/ 는 손으로 작성한 1차 요약(draft)을 둘 수 있는 자리다.
+    같은 날짜의 원문이 여러 곳에 있으면 downloads/ → attachments/ → data/raw/ 순으로,
+    같은 위치(또는 동일 날짜)에서는 `_humanized.md`를 일반 `.md`보다 우선한다.
     """
     out: dict[str, str] = {}
+    score: dict[str, tuple[int, int]] = {}
     ws = os.path.dirname(ROOT)
     for base in ("attachments", "downloads"):
         d = os.path.join(ws, base)
@@ -820,11 +821,15 @@ def discover_sources() -> dict[str, str]:
             else:
                 cands = []
             for c in cands:
-                m = re.search(r"exaone_briefing_(\d{8})\.md$", c)
+                m = re.search(r"exaone_briefing_(\d{8})(_humanized)?\.md$", c)
                 if m:
                     date = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}"
-                    if date not in out or base == "downloads":
+                    is_hum = 1 if m.group(2) else 0
+                    is_dl = 1 if base == "downloads" else 0
+                    cand_score = (is_hum, is_dl)
+                    if date not in out or cand_score > score[date]:
                         out[date] = c
+                        score[date] = cand_score
     if os.path.isdir(RAW):
         for entry in sorted(os.listdir(RAW)):
             m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.md", entry)
