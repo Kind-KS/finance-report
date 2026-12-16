@@ -1375,8 +1375,8 @@ function renderRates() {
     g2.append(grid);
     g2.append(el("div", "chart-note",
       "COFIX는 매월 15일 15시 은행연합회가 공시하며, 공시값은 다음 영업일부터 다음 공시 전일까지 적용됩니다. " +
-      `추이 그래프에는 공시된 ${c.monthly.length}개월(${c.monthly[0][0].replace("-", ".")}~` +
-      `${c.monthly[c.monthly.length - 1][0].replace("-", ".")})이 들어 있습니다.`));
+      `공시 이력은 ${c.monthly.length}개월(${c.monthly[0][0].replace("-", ".")}~` +
+      `${c.monthly[c.monthly.length - 1][0].replace("-", ".")})까지 보관합니다.`));
     body.append(g2);
   }
 
