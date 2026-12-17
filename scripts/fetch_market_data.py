@@ -132,14 +132,31 @@ def fetch_yahoo(symbol: str) -> dict:
     series = sorted(merged.items())
     if len(series) < 30:
         raise RuntimeError(f"{symbol}: 데이터 {len(series)}건뿐")
+
+    # 일봉이 아직 확정되지 않았거나(종가 null) 차트에 당일 봉이 빠졌는데 meta 에는
+    # 당일 종가(regularMarketPrice)가 들어오는 경우가 있다(예: 코스피·코스닥).
+    # 그때는 regularMarketTime 을 거래소 타임존의 날짜로 바꿔 마지막 봉으로 붙인다.
+    # 이렇게 해야 value 의 날짜(date)와 직전 봉(prev_date)이 일봉과 어긋나지 않는다.
+    price = _f(meta.get("regularMarketPrice"))
+    market_time = meta.get("regularMarketTime")
+    if price and price > 0 and market_time:
+        market_date = (datetime.fromtimestamp(market_time, tz=timezone.utc)
+                       .astimezone(tz).strftime("%Y-%m-%d"))
+        last_d, last_c = series[-1]
+        if market_date > last_d:
+            gap = (datetime.strptime(market_date, "%Y-%m-%d")
+                   - datetime.strptime(last_d, "%Y-%m-%d")).days
+            # 휴장으로 며칠 비는 것은 정상이지만, 오래된 시계열에 동떨어진 값은 붙이지 않는다
+            if gap <= 14 and last_c > 0 and 0.25 <= price / last_c <= 4.0:
+                series.append((market_date, price))
     return {
         "series": series,
         "meta": {
             "currency": meta.get("currency"),
             "exchange": meta.get("fullExchangeName"),
             "tz": tzname,
-            "market_time": meta.get("regularMarketTime"),
-            "price": _f(meta.get("regularMarketPrice")),
+            "market_time": market_time,
+            "price": price,
             "pct": _f(meta.get("regularMarketChangePercent")),
             "last_date": series[-1][0],
         },

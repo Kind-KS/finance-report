@@ -59,6 +59,21 @@ def main() -> int:
               str(page.locator("#idxCards .idx-card svg.spark").count()))
         check("카드에 등락률", "%" in cards.first.inner_text(), cards.first.inner_text().replace("\n", " ")[:70])
 
+        # 1-1) 날짜 라벨 정합: value·date·prev_date 가 일봉 마지막 두 점과 맞물려야 한다
+        for it in DATA["indices"]:
+            daily = it["series"]["daily"]
+            check(f"날짜 라벨 · {it['short']} date = 마지막 일봉", it["date"] == daily[-1][0],
+                  f"date {it['date']} / 일봉 {daily[-1][0]}")
+            check(f"날짜 라벨 · {it['short']} prev_date = 직전 일봉", it["prev_date"] == daily[-2][0],
+                  f"prev_date {it['prev_date']} / 일봉 {daily[-2][0]}")
+            check(f"날짜 라벨 · {it['short']} value = 마지막 일봉 종가",
+                  abs(it["value"] - daily[-1][1]) <= max(1e-6, abs(it["value"]) * 1e-6),
+                  f"value {it['value']} / 일봉 {daily[-1][1]}")
+            check(f"날짜 라벨 · {it['short']} history_end = date", it["history_end"] == it["date"],
+                  f"{it['history_end']} / {it['date']}")
+            check(f"날짜 라벨 · {it['short']} 주간 끝 = date", it["series"]["weekly"][-1][0] == it["date"],
+                  f"{it['series']['weekly'][-1][0]} / {it['date']}")
+
         # 2) 메인 차트 + 5개 기간 전환
         check("메인 차트 SVG", page.locator("#idxHost svg path").count() >= 1)
         check("7년치 보관(분기 28개 이상)", len(idx["kospi"]["series"]["quarterly"]) >= 28,
