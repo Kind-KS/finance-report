@@ -1,0 +1,782 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "코스피, 2%대 상승 5,100대 회복…코스닥 1.5%↑(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261217141251008",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "외국인 10거래일째 '팔자'에도 코스피 5150선 회복…반도체주 강세 [fn마감시황]",
+  "url": "https://www.fnnews.com/news/202612171556334713",
+  "keywords": [
+   "코스피",
+   "외국인",
+   "기관"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "SK하닉 자사주 매입 종료+외인 매도에도…기관이 지킨 5100선",
+  "url": "https://www.mt.co.kr/stock/2026/12/17/2026121715205056765",
+  "keywords": [
+   "SK하이닉스",
+   "자사주",
+   "기관"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "'AI 반도체 호재' 삼전닉스 2~4% 강세…외국인 열흘째 순매도[시황종합]",
+  "url": "https://www.news1.kr/finance/market-exr/6390514",
+  "keywords": [
+   "삼성전자",
+   "SK하이닉스",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국경제TV",
+  "headline": "미국 반도체 훈풍에 코스피 2%대 상승 마감",
+  "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612170137",
+  "keywords": [
+   "코스피",
+   "반도체",
+   "상승"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "10분 주식",
+  "headline": "12월 17일 코스피 코스닥 마감 시황: 코스피 5,153 상승, 반도체 반등·외국인 10일 연속 매도",
+  "url": "https://10minstock.kr/%ec%bd%94%ec%8a%a4%ed%94%bc-%ec%bd%94%ec%8a%a4%eb%8b%a5-%eb%a7%88%ea%b0%90-%ec%8b%9c%ed%99%a9-1217/",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "수급"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "국고채 금리 일제히 상승…3년물 연 3.510%",
+  "url": "https://www.yna.co.kr/view/AKR20261217159200008",
+  "keywords": [
+   "국고채",
+   "3년물",
+   "10년물"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "국고채 금리 일제히 상승…美 금리 반등·유가 상승(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261217159251008",
+  "keywords": [
+   "국고채",
+   "금리",
+   "상승"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "[채권마감] 10년금리 2주만 상승, 위험 선호+외인 선물 5일만 매도",
+  "url": "https://www.etoday.co.kr/news/view/2662383",
+  "keywords": [
+   "채권",
+   "10년물",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "[채권-마감] 증시·美 금리 상승·外人 순매도…국고 3년 3.5% 상회",
+  "url": "http://relevent.news.einfomax.co.kr/content/AKR20261217159100016/tiger",
+  "keywords": [
+   "국고",
+   "3년",
+   "채권"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국은행",
+  "headline": "금융시장 주요지표(금리,주가,환율, 12.17)",
+  "url": "https://www.bok.or.kr/portal/bbs/P0002018/view.do?menuNo=200366&nttId=11067928",
+  "keywords": [
+   "금융시장",
+   "주요지표",
+   "국고채"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "원/달러 환율, 이틀간 30원 급등 후 하락…1,344.8원",
+  "url": "https://www.yna.co.kr/view/AKR20261217153300002",
+  "keywords": [
+   "원/달러",
+   "환율",
+   "하락"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "원/달러 환율, 5.2원 내린 1344.8원",
+  "url": "https://www.mt.co.kr/economy/2026/12/17/2026121715400518111",
+  "keywords": [
+   "원/달러",
+   "환율",
+   "1,344.8"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "강달러에도 환율 사흘 만에 하락…1344.8원 마감",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=04349286645679504",
+  "keywords": [
+   "환율",
+   "달러",
+   "마감"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시, AI 반도체주 급등에 이틀째 랠리…나스닥 4.1%↑",
+  "url": "https://www.yna.co.kr/view/AKR20261218011900072",
+  "keywords": [
+   "다우",
+   "나스닥",
+   "S&P500"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "[서울데이터랩]미 뉴욕증시 급반등 마감…나스닥 4%대·반도체지수 8%대 강세",
+  "url": "https://www.seoul.co.kr/news/economy/2026/12/18/20261218500007",
+  "keywords": [
+   "뉴욕증시",
+   "나스닥",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "MarketWatch",
+  "headline": "U.S. stocks end sharply higher as Dow surges more than 1,000 points and AI trade rallies",
+  "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-tech-led-rebound-micron-results/card/u-s-stock-market-ends-sharply-higher-as-dow-surges-more-than-1-000-points-VB4i4ONL3LstFVWihJA5",
+  "keywords": [
+   "다우",
+   "S&P500",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNA(로이터)",
+  "headline": "Stocks surge, Nasdaq jumps about 4% as tech powers rally",
+  "url": "https://www.channelnewsasia.com/business/stocks-surge-nasdaq-jumps-about-4-tech-powers-rally-6724121",
+  "keywords": [
+   "나스닥",
+   "반도체",
+   "랠리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "TradingKey",
+  "headline": "Nasdaq 4% 급등, 필라델피아 반도체 지수 8% 이상 폭등; 엔비디아 12% 넘게 상승하며 반도체주 시장 견인",
+  "url": "https://www.tradingkey.com/kr/analysis/stocks/us-stocks/262353383-nasdaq-surges-ai-stocks-rebound-nvidia-tradingkey",
+  "keywords": [
+   "엔비디아",
+   "반도체",
+   "나스닥"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Investing.com",
+  "headline": "마이크론 테크놀로지, 사상 최대 분기 실적·긍정적 전망에도 주가 5% 하락",
+  "url": "https://kr.investing.com/news/stock-market-news/article-2213702",
+  "keywords": [
+   "마이크론",
+   "실적",
+   "시간외"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "StockAnalysis",
+  "headline": "Micron revenue grows 366% to $63.6B and guides to $68B, shares fall after hours",
+  "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/",
+  "keywords": [
+   "마이크론",
+   "매출",
+   "가이던스"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Benzinga",
+  "headline": "Micron Stock Slips Despite Record Q1 Earnings, Revenue: Details",
+  "url": "https://www.benzinga.com/markets/earnings/26/12/64277691/micron-earnings-q1-fy2027",
+  "keywords": [
+   "마이크론",
+   "실적",
+   "EPS"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Investor's Business Daily",
+  "headline": "Micron Tops Views On AI-Driven Demand, But Stock Drops Late",
+  "url": "https://www.investors.com/news/technology/micron-stock-fiscal-q1-2027-earnings-mu/",
+  "keywords": [
+   "마이크론",
+   "실적",
+   "전망"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "ECB 올해 세번째 금리 인상…\"2029년에야 물가 목표 도달\"(종합2보)",
+  "url": "https://www.yna.co.kr/view/AKR20261217189253082",
+  "keywords": [
+   "ECB",
+   "금리",
+   "인상"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "유럽중앙은행(ECB)",
+  "headline": "Monetary policy decisions (17 December 2026)",
+  "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+  "keywords": [
+   "ECB",
+   "예금금리",
+   "통화정책"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "유럽중앙은행, 기준금리 0.25%P 인상…연 2.75%",
+  "url": "https://www.mt.co.kr/world/2026/12/17/2026121722221945114",
+  "keywords": [
+   "ECB",
+   "기준금리",
+   "2.75"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "201조원 미래기금 출범…여유자금 129조원 굴린다",
+  "url": "https://www.yna.co.kr/view/AKR20261217092700002",
+  "keywords": [
+   "미래대응기금",
+   "여유자금",
+   "연기금투자풀"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "미래대응기금 공식 출범…여유자금, 연기금투자풀에 한시 위탁",
+  "url": "https://www.mt.co.kr/economy/2026/12/17/2026121710011167863",
+  "keywords": [
+   "미래대응기금",
+   "여유자금",
+   "위탁"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "세금 39조 연기금투자풀서 굴린다…목표수익률 4.2%",
+  "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02797846645679504",
+  "keywords": [
+   "미래대응기금",
+   "목표",
+   "수익률"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "기획예산처",
+  "headline": "제1차 미래대응기금운용심의회 개최",
+  "url": "https://www.mpb.go.kr/bbs/view.do?key=2607150016&pageIndex=1&pageSize=10&pstSn=7001010054",
+  "keywords": [
+   "미래대응기금",
+   "운용심의회",
+   "기획예산처"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "한은 노조, 지방 이전 반발…\"파업 총투표 추진\"",
+  "url": "https://www.yna.co.kr/view/MYH20261217010200038",
+  "keywords": [
+   "한국은행",
+   "노조",
+   "파업"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "주주권익 제고를 위한 기업공시 개선방안 등 2026년 하반기 적극행정 우수공무원 시상(보도자료)",
+  "url": "https://www.fsc.go.kr/no010101/88409",
+  "keywords": [
+   "금융위",
+   "적극행정",
+   "우수공무원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스(뉴스1)",
+  "headline": "보이스피싱·기업 공시 개선…금융위 적극행정 우수 사례로",
+  "url": "https://www.fnnews.com/news/202612171700589280",
+  "keywords": [
+   "금융위",
+   "보이스피싱",
+   "공시"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "금융투자업 폐지 승인(공고 제2026-785호)",
+  "url": "https://www.fsc.go.kr/po040200/88405",
+  "keywords": [
+   "금융투자업",
+   "폐지",
+   "공고"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "언론사 기자 등의 부정거래행위 등 불공정거래 행위에 대한 조치 의결(2건)",
+  "url": "https://fsc.go.kr/edu/news/88390",
+  "keywords": [
+   "증권선물위원회",
+   "부정거래",
+   "과징금"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "PG업 정산자금 60% 외부관리 의무(카드뉴스)",
+  "url": "https://www.fsc.go.kr/no040000",
+  "keywords": [
+   "PG업",
+   "정산자금",
+   "외부관리"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "새도약기금, 채무자 상환능력 심사를 거쳐 장기연체채권 2.3조원(15.3만명) 소각",
+  "url": "https://www.fsc.go.kr/edu/news/88394",
+  "keywords": [
+   "새도약기금",
+   "장기연체채권",
+   "소각"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원(한국금융연구원 보도자료 게재)",
+  "headline": "금감원, 2026년 하반기 은행권 내부통제 워크숍 개최",
+  "url": "https://www.kif.re.kr/KIF/publication/reportdetail.aspx?controlno=371139",
+  "keywords": [
+   "금감원",
+   "내부통제",
+   "워크숍"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "금감원 '용도 외 사업자대출' 무더기 적발",
+  "url": "https://www.fnnews.com/news/202612171830578309",
+  "keywords": [
+   "사업자대출",
+   "용도",
+   "적발"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "금감원, 사업자대출 용도외유용 점검 확대…은행 내부통제 강화 주문",
+  "url": "https://www.mt.co.kr/finance/2026/12/17/2026121711555627808",
+  "keywords": [
+   "사업자대출",
+   "내부통제",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이투데이",
+  "headline": "금감원, 사업자대출 편법 이용 점검 확대⋯은행권 내부통제 강화 주문",
+  "url": "https://www.etoday.co.kr/news/view/2661826",
+  "keywords": [
+   "사업자대출",
+   "점검",
+   "은행권"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "아시아투데이",
+  "headline": "금감원, 은행권 내부통제 워크숍 개최…디지털 금융 대응·소비자보호 강화 주문",
+  "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261217010007185",
+  "keywords": [
+   "내부통제",
+   "디지털",
+   "소비자보호"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "문화일보",
+  "headline": "금감원, 사업자 대출 점검강화…주택구입 등 유용행위 막는다",
+  "url": "https://www.munhwa.com/article/11639425",
+  "keywords": [
+   "사업자",
+   "대출",
+   "점검"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "YTN",
+  "headline": "■12월 18일 (금) 경제 캘린더",
+  "url": "https://www.ytn.co.kr/_ln/0102_202612180527161336",
+  "keywords": [
+   "보이스피싱",
+   "카드",
+   "이용정지"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "서울경제(네이트)",
+  "headline": "'4% 금리' 은행으로 예금 이탈…농협은 대출 늘려 연체 물타기도",
+  "url": "https://news.nate.com/view/20261217n32335",
+  "keywords": [
+   "예금",
+   "금리",
+   "농협"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "조선일보(네이트)",
+  "headline": "지방은행·저축은행 4%대 예금 금리 경쟁",
+  "url": "https://news.nate.com/view/20261217n00400",
+  "keywords": [
+   "예금",
+   "금리",
+   "지방은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "위키트리",
+  "headline": "은행에 3억원 넣어두면 이자만 1000만원…다시 등장한 연 4% 정기예금",
+  "url": "https://www.wikitree.co.kr/articles/1184139",
+  "keywords": [
+   "정기예금",
+   "특판",
+   "4%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뱅보드",
+  "headline": "2026년 12월 17일(목) 통합 뱅보드 차트(오후 6시 30분)",
+  "url": "https://www.bankboard.kr/archive/2026/12-17-1830",
+  "keywords": [
+   "정기예금",
+   "금리",
+   "차트"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "금융감독원 금융상품통합비교공시(정리: stjeongbo)",
+  "headline": "12월 예금·적금 금리 비교: 은행 정기예금 최고 4.05%, 1천만 원 1년 세후 이자 한눈에",
+  "url": "https://stjeongbo.co.kr/blog/bank-deposit-rates/",
+  "keywords": [
+   "정기예금",
+   "적금",
+   "금리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스핌",
+  "headline": "우리은행, 외화송금 AI 심사 시스템으로 'AI 서비스어워드' 최고대상",
+  "url": "https://ir.newspim.com/news/view/20261217001108",
+  "keywords": [
+   "우리은행",
+   "AI",
+   "서비스어워드"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한국금융신문",
+  "headline": "강태영號 농협은행, AI 자회사 협업·업무 자동화 병행…상담시간 '20% 단축' [은행 AI 현업혁신 전략]",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121413555623231b5a221379_18",
+  "keywords": [
+   "농협은행",
+   "AI",
+   "컨택센터"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "CEO스코어데일리",
+  "headline": "앱 속 AI는 키우고 외부 AI는 경계…5대 은행 '이중 전략' 이유는",
+  "url": "https://ceoscoredaily.com/page/view/2026121616072605653",
+  "keywords": [
+   "은행",
+   "AI",
+   "에이전트"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "데이터뉴스",
+  "headline": "\"AI가 나 대신 이체·투자\" 다음 달 열리는데, 시중은행은 아직 빗장",
+  "url": "https://www.datanews.co.kr/news/article.html?no=148198",
+  "keywords": [
+   "AI",
+   "상담",
+   "은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "전자신문",
+  "headline": "AI에 뚫린 은행권, AI로 막는다…보안점검 'AI 전환' 가속",
+  "url": "https://www.etnews.com/20261216000293",
+  "keywords": [
+   "보안",
+   "AI",
+   "은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "문화일보",
+  "headline": "\"고객님 ETF 수익률은\"… AI자산관리사, 선제 브리핑·맞춤 상담 뚝딱[은행, AI 전환의 최전선]",
+  "url": "https://www.munhwa.com/article/11639033",
+  "keywords": [
+   "우리은행",
+   "AI",
+   "자산"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스핌",
+  "headline": "[스마트혁신금융대상] 금융 본업 파고든 AI…소비자 편익 높이고 금융 문턱 낮춰",
+  "url": "https://newspim.com/news/view/20261217000636",
+  "keywords": [
+   "스마트혁신금융대상",
+   "AI",
+   "금융"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아시아경제",
+  "headline": "카카오뱅크, 241억원에 마스턴캐피탈 인수 확정…인터넷은행 첫 M&A",
+  "url": "https://www.asiae.co.kr/article/2026121715510855696",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "인수"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "뉴스핌",
+  "headline": "[스마트혁신금융대상] 'AI 선도' 카카오뱅크 종합대상 수상…\"AI 뱅크 선도할 것\"",
+  "url": "https://newspim.com/news/view/20261217000336",
+  "keywords": [
+   "카카오뱅크",
+   "AI",
+   "종합대상"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "파이낸셜뉴스",
+  "headline": "\"달러 차곡차곡 쌓인다\"…토스뱅크, '카드 캐시백 달러로 모으기' 서비스 출시",
+  "url": "https://www.fnnews.com/news/202612170903209037",
+  "keywords": [
+   "토스뱅크",
+   "캐시백",
+   "달러"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국금융신문",
+  "headline": "이은미號 토스뱅크, 내년 초 기업계좌·체크카드 출시…개인 넘어 기업금융 확장 [인뱅 2027 전략 미리보기]",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121517222777951b5a221379_18",
+  "keywords": [
+   "토스뱅크",
+   "기업",
+   "체크카드"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "경제일보",
+  "headline": "[프론티어 격돌] 기업대출 급증한 카뱅·케뱅…인터넷은행, 중소법인 금융시장 정조준",
+  "url": "https://www.kyungjeilbo.com/view/20261217104502609",
+  "keywords": [
+   "기업대출",
+   "카카오뱅크",
+   "케이뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "돈은 지방은행보다 더 버는데…인터넷은행, 증안펀드 형평성 논란",
+  "url": "https://www.etnews.com/20261216000297",
+  "keywords": [
+   "증안펀드",
+   "인터넷은행",
+   "형평성"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아시아에이(오픈블록체인인공지능협회 게재)",
+  "headline": "케이뱅크, IPO 성공·스테이블코인 기반 구축…개인사업자 대출 대폭 성장",
+  "url": "http://www.obdia.org/news/member/?mod=document&uid=4075",
+  "keywords": [
+   "케이뱅크",
+   "IPO",
+   "개인사업자"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니터링",
+  "headline": "12월 18일 BOJ 회의와 주요 해외 지표 발표 일정",
+  "url": "https://www.moneytoring.ai/mv/2681030",
+  "keywords": [
+   "BOJ",
+   "일본은행",
+   "일정"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Stock7AM",
+  "headline": "코스피 반도체 반등을 기관이 받쳤다…마이크론 결과 확인 국면, 외국인 매도 변수 (12/18 데일리 리포트)",
+  "url": "https://stock7am.com/",
+  "keywords": [
+   "코스피",
+   "외국인",
+   "마이크론"
+  ]
+ }
+]
