@@ -1,0 +1,889 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "코스피, 보합권 등락하다 0.06%↓…사흘만에 하락 마감(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261218124951008",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "[마감시황] 외인 6000억원 던진 코스피, 약보합 마감…반도체 쉬고 조선·자동차 달렸다",
+  "url": "https://newspim.com/news/view/20261218000950",
+  "keywords": [
+   "코스피",
+   "반도체",
+   "조선"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "[마감시황] 코스피, 기관 매수에도 5150.48 마감…외국인·개인 동반 매도",
+  "url": "https://m.seoul.co.kr/news/2026/12/18/20261218500242",
+  "keywords": [
+   "코스피",
+   "기관",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "美 반도체 훈풍에도 외인 이탈…코스피 약보합 마감",
+  "url": "https://www.mt.co.kr/stock/2026/12/18/2026121815493550634",
+  "keywords": [
+   "코스피",
+   "외국인",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "[속보] 美반도체 훈풍에도…코스피, 혼조세 끝에 약보합·코스닥 강세",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=03309526645679832",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "수급"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "[이번주 증시는?] 바닥 찍고 반등했지만…외국인 11조 매도 여전",
+  "url": "https://www.fnnews.com/news/202612182035207389",
+  "keywords": [
+   "코스피",
+   "외국인",
+   "주간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "12월 셋째 주 코스피 수익률 1.70%↑…코스닥은 5.52%↑",
+  "url": "https://mincheol.im/20181/kospi-kosdaq-weekly-20261218",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "주간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "국고채 금리 일제히 상승…3년물 연 3.543%",
+  "url": "https://www.yna.co.kr/view/AKR20261218142500008",
+  "keywords": [
+   "국고채",
+   "3년물",
+   "10년물"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "국고채 금리 일제히 상승…외인 국채선물 매도 지속(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261218142551008",
+  "keywords": [
+   "국고채",
+   "금리",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "[채권-마감] 금리 상승…美 국채 금리 급등·外人 대거 매도",
+  "url": "http://relevent.news.einfomax.co.kr/content/AKR20261218146000016/tiger",
+  "keywords": [
+   "채권",
+   "국채선물",
+   "외국인"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원",
+  "url": "https://www.yna.co.kr/view/AKR20261218132100002",
+  "keywords": [
+   "원/달러",
+   "환율",
+   "하락"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "원/달러 환율, 6.7원 내린 1338.1원",
+  "url": "https://www.mt.co.kr/economy/2026/12/18/2026121815101431849",
+  "keywords": [
+   "원/달러",
+   "환율",
+   "1,338.1"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "[환율마감] 원·달러 이틀째 하락, 결제 vs 네고 팽팽",
+  "url": "https://www.etoday.co.kr/news/view/2662817",
+  "keywords": [
+   "원/달러",
+   "환율",
+   "네고"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "달러-원 환율 1,343.50원으로 야간거래 마감",
+  "url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxlist",
+  "keywords": [
+   "원/달러",
+   "야간거래",
+   "1,343.50"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시, AI 불안 완화에 사흘째 상승…나스닥 1.9%↑(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261219008951072",
+  "keywords": [
+   "다우",
+   "나스닥",
+   "S&P500"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound",
+  "url": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
+  "keywords": [
+   "다우",
+   "나스닥",
+   "S&P500"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "나스닥 1.9%↑…마이크론 급락에도 모든 업종 상승",
+  "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=01256246645680160",
+  "keywords": [
+   "나스닥",
+   "마이크론",
+   "업종"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "디지털데일리",
+  "headline": "美 증시 사흘째 상승했지만 불안한 뒷맛…마이크론, 최대 실적에도 6% 급락",
+  "url": "https://www.ddaily.co.kr/page/view/2026121907021801943",
+  "keywords": [
+   "마이크론",
+   "나스닥",
+   "실적"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Treasury yields extend 3-day rise as 10-year hovers just under 5%",
+  "url": "https://www.cnbc.com/2026/12/18/treasury-yields-bonds-fed.html",
+  "keywords": [
+   "국채",
+   "10년물",
+   "금리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "日기준금리 1.25%→1.5% 인상…31년 만에 최고 수준",
+  "url": "https://www.mk.co.kr/news/world/12237955",
+  "keywords": [
+   "일본은행",
+   "기준금리",
+   "BOJ"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "우에다 BOJ 총재 \"금융환경 여전히 상당히 완화적\"...내년 추가 금리인상 시사",
+  "url": "https://newspim.com/news/view/20261218001053",
+  "keywords": [
+   "일본은행",
+   "우에다",
+   "금리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "일본은행, 기준금리 1.5%로 다시 올렸다…37년만에 年3회 인상(종합2보)",
+  "url": "https://www.yna.co.kr/view/AKR20261218084753073",
+  "keywords": [
+   "일본은행",
+   "기준금리",
+   "1.5"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국경제TV",
+  "headline": "유조선 잇단 피격에 치솟던 국제유가…급등세 일단 진정",
+  "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612190005",
+  "keywords": [
+   "유가",
+   "브렌트",
+   "WTI"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
+  "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
+  "keywords": [
+   "유가",
+   "호르무즈",
+   "유조선"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "靑 노동비서관, '지방이전 반발' 한은 노조 면담…\"의견 청취\"(종합)",
+  "url": "https://www.news1.kr/politics/president/6392033",
+  "keywords": [
+   "한국은행",
+   "노조",
+   "지방이전"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "한은 직원 절반 이상 거리로 나왔다…29년 만의 장외집회",
+  "url": "https://www.yna.co.kr/view/AKR20261218138600002",
+  "keywords": [
+   "한국은행",
+   "노조",
+   "집회"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "한은 노조, 지방 이전 저지 '총력투쟁'…팀·부장급도 집단 반발(종합)",
+  "url": "https://www.fnnews.com/news/202612181150062464",
+  "keywords": [
+   "한국은행",
+   "노조",
+   "이전"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "이형일 부총리 \"양극화 대응 정책에 현장 목소리 적극 반영\"",
+  "url": "https://www.etoday.co.kr/news/view/2662528",
+  "keywords": [
+   "비상경제장관회의",
+   "경제정책방향",
+   "양극화"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "정부, 내년도 '경제정책방향' 조만간 발표…양극화 완화 방안 공모",
+  "url": "https://www.news1.kr/economy/trend/6391141",
+  "keywords": [
+   "경제정책방향",
+   "양극화",
+   "공모"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "이억원 \"AI라는 괴물 어떻게 다룰지\"...금융권 보안·자금조달 '새 숙제'",
+  "url": "https://search.newspim.com/news/view/20261218000885",
+  "keywords": [
+   "금융위",
+   "AI",
+   "국민성장펀드"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "은행권 잇단 해킹에…금융위, 22일 5대 금융지주 소집",
+  "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=02059846645679832",
+  "keywords": [
+   "해킹",
+   "금융위",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "금융위, 해킹 피해 잇따르자 5개 금융지주·은행 22일 소집",
+  "url": "https://newspim.com/news/view/20261218000377",
+  "keywords": [
+   "해킹",
+   "금융지주",
+   "보안"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "우리은행·SC제일은행도 해킹 피해… 석달새 4대 시중은행 모두 뚫렸다",
+  "url": "https://www.seoul.co.kr/news/economy/finance/2026/12/18/20261218032006",
+  "keywords": [
+   "해킹",
+   "우리은행",
+   "SC제일은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "블로터",
+  "headline": "[금융사 해킹 쇼크] 당국 보안 대수술…전담국 신설에 580개사 전수점검까지",
+  "url": "https://news.nate.com/view/20261218n09906",
+  "keywords": [
+   "해킹",
+   "금감원",
+   "전수점검"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "헤럴드경제",
+  "headline": "금융사마다 떼던 부채증명서, 21일부터 5000원에 통합 발급",
+  "url": "https://biz.heraldcorp.com/article/10974296",
+  "keywords": [
+   "부채증명서",
+   "통합발급",
+   "금융위"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "통합 부채증명서 발급 서비스 구축 및 활용 업무협약",
+  "url": "https://www.yna.co.kr/view/PYH20261218145000013",
+  "keywords": [
+   "부채증명서",
+   "업무협약"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국경제",
+  "headline": "금융소비자 울리는 기습적 대출 절벽",
+  "url": "https://www.hankyung.com/article/2026121894851",
+  "keywords": [
+   "신용대출",
+   "한도",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "'27년 정책금융 계획 260.5조원 중 160조원을 5대 중점분야에 집중 공급 - 제15차 정책금융지원협의회 개최",
+  "url": "https://www.fsc.go.kr/no010101/88411",
+  "keywords": [
+   "정책금융",
+   "260.5조",
+   "5대 중점분야"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "2026년도 포용금융 시상식 및 발표회 개최",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250555&menuNo=200218&pageIndex=1",
+  "keywords": [
+   "포용금융",
+   "시상식",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "'26년도 금융정보보호협의회 정기총회 개최",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250554&menuNo=200218&pageIndex=1",
+  "keywords": [
+   "금융정보보호협의회",
+   "CISO",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "2026년 11월 외국인 증권투자 동향",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250548&menuNo=200218&pageIndex=1",
+  "keywords": [
+   "외국인",
+   "증권투자",
+   "순매도"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "금감원 \"IT보안, 생존과 직결…금융사 경영진 투자 앞장서야\"",
+  "url": "https://www.fnnews.com/news/202612181100570205",
+  "keywords": [
+   "금감원",
+   "IT보안",
+   "금융정보보호협의회"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "금감원, 카카오뱅크·국민은행 등 포용금융 우수기관 포상",
+  "url": "https://www.yna.co.kr/view/AKR20261218063000002",
+  "keywords": [
+   "포용금융",
+   "카카오뱅크",
+   "국민은행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이투데이",
+  "headline": "금감원, 포용금융 시상식 개최⋯카뱅·국민·신한·부산은행 기관상",
+  "url": "https://www.etoday.co.kr/news/view/2662671",
+  "keywords": [
+   "포용금융",
+   "시상식",
+   "부산은행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "금감원, 포용금융 우수기관 시상…국민銀·신한銀·부산銀·카뱅 선정",
+  "url": "https://www.fnnews.com/news/202612181431194784",
+  "keywords": [
+   "포용금융",
+   "우수기관",
+   "시상"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이데일리",
+  "headline": "제32회 보험중개사 시험에 총 327명 합격",
+  "url": "https://www.edaily.co.kr/articles/economy/finance/20261218",
+  "keywords": [
+   "보험중개사",
+   "시험",
+   "합격자"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한국은행",
+  "headline": "[보도참고자료] ECOS 지역통계 서비스 확대 개편 및 메인화면 개선",
+  "url": "https://www.bok.or.kr/portal/main/main.do",
+  "keywords": [
+   "한국은행",
+   "ECOS",
+   "지역통계"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한국은행",
+  "headline": "주간보도계획(26.12.21~26.12.28)",
+  "url": "https://www.bok.or.kr/portal/bbs/P0001726/view.do?depth=201150&menuNo=200039&nttId=11067954&oldMenuNo=200761&pageIndex=1&pageUnit=10&programType=newsData",
+  "keywords": [
+   "한국은행",
+   "주간보도계획",
+   "통화안정증권"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "은행 예적금 금리 줄줄이 오른다…농협은행도 0.15%p 인상",
+  "url": "https://www.yna.co.kr/view/AKR20261218052900002",
+  "keywords": [
+   "예금",
+   "금리",
+   "농협은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "정기예금 금리 최고 年 4.3%…연말 은행권 수신 경쟁 후끈",
+  "url": "https://www.mk.co.kr/news/business/12237943",
+  "keywords": [
+   "정기예금",
+   "특판",
+   "수신"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뱅보드 차트",
+  "headline": "2026년 12월 18일(금) 통합 뱅보드 차트(오후 6시 30분)",
+  "url": "https://www.bankboard.kr/archive/2026/12-18-1830",
+  "keywords": [
+   "정기예금",
+   "금리",
+   "차트"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "우리금융 조직개편 단행…포용금융·정보보호 조직 강화",
+  "url": "https://www.mt.co.kr/finance/2026/12/18/2026121818224574776",
+  "keywords": [
+   "우리금융",
+   "조직개편",
+   "정보보호"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "우리금융, 정보보호·포용금융 강화...은행은 영업력 결집·세대교체",
+  "url": "https://www.fnnews.com/news/202612181711036311",
+  "keywords": [
+   "우리금융",
+   "정보보호센터",
+   "포용금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "우리금융, 포용금융·보안에 힘 실은 조직개편…70년대생 전면 배치",
+  "url": "https://www.fnnews.com/news/202612181835186321",
+  "keywords": [
+   "우리금융",
+   "조직개편",
+   "임원"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "전자신문",
+  "headline": "하나은행, 현대차·기아 해외 협력사에 최대 4000억원 지원",
+  "url": "https://www.etnews.com/20261218000303",
+  "keywords": [
+   "하나은행",
+   "현대차",
+   "무역보험공사"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "하나은행, 현대차·기아와 해외 진출 협력사에 4000억 금융지원",
+  "url": "https://www.newsis.com/view/NISX20261218_0003914721",
+  "keywords": [
+   "하나은행",
+   "기아",
+   "금융지원"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "토요경제",
+  "headline": "하나은행, 현대차·기아 해외 협력사에 4000억 금융지원…KB국민은행은 시니어 헬스케어 확대",
+  "url": "https://www.sateconomy.co.kr/news/view/1065580080020744",
+  "keywords": [
+   "하나은행",
+   "KB국민은행",
+   "헬스케어"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "에너지경제",
+  "headline": "[은행권 풍향계] 신한은행, 환전 고객에 해외여행 eSIM 무료 제공 外",
+  "url": "https://m.ekn.kr/view.php?key=20261218027055463",
+  "keywords": [
+   "신한은행",
+   "환전",
+   "eSIM"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "비즈니스코리아",
+  "headline": "신한은행, 환전 고객 전원 해외 데이터 eSIM 무료 제공",
+  "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284118",
+  "keywords": [
+   "신한은행",
+   "eSIM",
+   "환전"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "매년 2000명씩 짐 싸는 은행원들…30대까지 연말 희망퇴직 '칼바람'",
+  "url": "https://www.fnnews.com/news/202612181009424436",
+  "keywords": [
+   "희망퇴직",
+   "은행권",
+   "신한은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴데일리",
+  "headline": "연말 은행권 '장부 마감' … 대출 조이고 상환 유도, 부실채권 정리",
+  "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/18/2026121850123.html",
+  "keywords": [
+   "신용대출",
+   "연체율",
+   "부실채권"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "더벨",
+  "headline": "신한금융, LIG D&A와 깊어진 인연…5000억 영구채 수임",
+  "url": "https://www.thebell.co.kr/front/newsview.asp?key=202612181808143040109082",
+  "keywords": [
+   "신한금융",
+   "영구채",
+   "LIG"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이코노미스트",
+  "headline": "기준금리 오르는데…주담대 금리 '고정 vs 변동' 선택은?",
+  "url": "https://economist.co.kr/article/list/ecn_SC003001000",
+  "keywords": [
+   "주담대",
+   "코픽스",
+   "고정금리"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "'스테이블코인 시대' 준비하는 인뱅 3사...송금·전송·지갑으로 차별화",
+  "url": "https://www.insight.co.kr/news/586752",
+  "keywords": [
+   "스테이블코인",
+   "인터넷은행",
+   "케이뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "메가경제",
+  "headline": "토스뱅크, 애플페이 첫 결제 최대 3000원 캐시백",
+  "url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065598734622889",
+  "keywords": [
+   "토스뱅크",
+   "애플페이",
+   "캐시백"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "스포츠서울",
+  "headline": "카카오뱅크, 금감원 '포용금융 우수기관' 선정…서민금융 지원 공로",
+  "url": "https://news.nate.com/view/20261218n23980",
+  "keywords": [
+   "카카오뱅크",
+   "포용금융",
+   "새희망홀씨"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "비즈니스포스트",
+  "headline": "카카오뱅크 10년 경영 윤호영의 첫 인수합병, 마스턴캐피탈 안착이 카드·증권 진출 가늠자",
+  "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454850",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "인수"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더레이더",
+  "headline": "카카오뱅크, 마스턴캐피탈 100% 22일 취득…인수 금액은 빠져",
+  "url": "https://theradar.co.kr/article/20261218000019",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "취득"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "블로터",
+  "headline": "[디깅노트] 대면과 비대면, 자리 바꾸는 인터넷은행과 시중은행",
+  "url": "https://news.nate.com/view/20261218n21733",
+  "keywords": [
+   "인터넷은행",
+   "대면",
+   "케이뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "카뱅·케뱅 충당금 전입액 늘고, 토스는 감소...엇갈린 인터넷은행",
+  "url": "https://www.insight.co.kr/news/586031",
+  "keywords": [
+   "인터넷은행",
+   "충당금",
+   "연체율"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카카오뱅크",
+  "headline": "공지사항: 개인사업자 대출 시스템 점검 안내 (12/18~12/19)",
+  "url": "https://kakaobank.com/Corp/News/Notices/view/20531",
+  "keywords": [
+   "카카오뱅크",
+   "개인사업자",
+   "시스템 점검"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카카오뱅크",
+  "headline": "공지사항: 주민등록증을 이용한 일부 진위확인 서비스 중단 안내(12/18~19)",
+  "url": "https://kakaobank.com/Corp/News/Notices/view/20530",
+  "keywords": [
+   "카카오뱅크",
+   "정부24",
+   "체크카드"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더팩트",
+  "headline": "\"AI가 송금하고 분실신고까지\"…인터넷은행 3사, 안전장치 경쟁 본격화",
+  "url": "https://news.tf.co.kr/read/economy/2401849.htm",
+  "keywords": [
+   "인터넷은행",
+   "AI",
+   "케이뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "연합뉴스",
+  "headline": "카카오뱅크, 마스턴캐피탈 인수…내년 캐피탈 자회사 출범",
+  "url": "https://www.yna.co.kr/view/AKR20261217092100002",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "캐피탈"
+  ]
+ }
+]
