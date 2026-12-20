@@ -1,0 +1,876 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "[주간증시전망]굵직한 이벤트 넘긴 코스피…뒤늦은 '산타랠리' 펼쳐질까",
+  "url": "https://www.fnnews.com/news/202612200701460348",
+  "keywords": [
+   "코스피",
+   "산타랠리",
+   "주간전망"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "중앙신문",
+  "headline": "[투자전략]코스피 산타랠리 관문…한국 수출·미국 물가 주목",
+  "url": "https://www.jasm.co.kr/news/view/328620/%ED%88%AC%EC%9E%90%EC%A0%84%EB%9E%B5-%EC%BD%94%EC%8A%A4%ED%94%BC-%EC%82%B0%ED%83%80%EB%9E%A0%EB%A6%AC-%EA%B4%80%EB%AC%B8-%ED%95%9C%EA%B5%AD-%EC%88%98%EC%B6%9C-%EB%AF%B8%EA%B5%AD-%EB%AC%BC%EA%B0%80-%EC%A3%BC%EB%AA%A9-2026",
+  "keywords": [
+   "코스피",
+   "수출",
+   "PCE"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피…美 PCE 물가·의회 휴회 주목",
+  "url": "https://www.etoday.co.kr/news/view/2662881",
+  "keywords": [
+   "코스피",
+   "외국인",
+   "PCE"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "[마켓인사이트] 美증시 사흘째 상승…코스피, 산타랠리 가능할까",
+  "url": "https://www.fnnews.com/news/202612200600478334",
+  "keywords": [
+   "코스피",
+   "뉴욕증시",
+   "산타랠리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울경제(영문)",
+  "headline": "KOSPI Reclaims 5,150: Is a Year-End Santa Rally Possible?",
+  "url": "https://en.sedaily.com/market/2026/12/20/kospi-reclaims-5150-is-a-year-end-santa-rally-possible",
+  "keywords": [
+   "KOSPI",
+   "산타랠리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "1300원대 중반으로 오른 환율…美 물가·엔화 향방 주목[주간외환전망]",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=01092246645680488",
+  "keywords": [
+   "원달러",
+   "환율",
+   "PCE"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "코리안투데이",
+  "headline": "[오늘의 환율] 12월 20일(일) 달러 1,349.9원 ▼0.9원 · 18일 고시",
+  "url": "https://www.thekorean.today/63638",
+  "keywords": [
+   "환율",
+   "매매기준율"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "연말 환율 상승 주의보…外人 배당 '53억弗' 대기 중",
+  "url": "http://relevent.news.einfomax.co.kr/content/AKR20261218033000016/tiger",
+  "keywords": [
+   "환율",
+   "외국인배당",
+   "역송금"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "[한미정상회담] 트럼프가 콕집은 대미 무역흑자…관세·대미투자에 영향 미치나",
+  "url": "https://www.yna.co.kr/view/AKR20261219023900003",
+  "keywords": [
+   "한미정상회담",
+   "무역흑자",
+   "관세"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "靑 \"트럼프 '900억弗' 무역적자 언급…반도체·에너지·투자 이행 대응\"",
+  "url": "https://www.newspim.com/news/view/20261219000097",
+  "keywords": [
+   "한미정상회담",
+   "반도체",
+   "LNG"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스토마토",
+  "headline": "트럼프, 900억달러 적자 정조준…한국, 'LNG·반도체' 카드 정면 돌파(종합)",
+  "url": "https://m.newstomato.com/ReadNews.aspx?no=1324800",
+  "keywords": [
+   "한미정상회담",
+   "무역적자",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "마러라고서 숙제 받은 李대통령…트럼프, 반도체發 무역적자 해소 요구",
+  "url": "https://www.mk.co.kr/news/politics/12238369",
+  "keywords": [
+   "한미정상회담",
+   "반도체",
+   "무역적자"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국일보",
+  "headline": "'격의없는 대화' 한미 정상... 靑 \"무역적자·반도체 투자 논의\"",
+  "url": "https://www.hankookilbo.com/news/article/A2026121912090004780",
+  "keywords": [
+   "한미정상회담",
+   "반도체투자"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스TV",
+  "headline": "한미, 무역적자 해소 협의…李, 안보 논의 가속 당부",
+  "url": "https://www.yna.co.kr/view/MYH20261219007000038",
+  "keywords": [
+   "한미정상회담",
+   "안보",
+   "핵잠"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스TV",
+  "headline": "트럼프 '무역적자' 직격…커지는 대미투자 부담",
+  "url": "https://www.yonhapnewstv.co.kr/news/MYH20261219181250Inh",
+  "keywords": [
+   "한미정상회담",
+   "대미투자"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "한국은행 지방 이전 이번주 결론…독립성 침해 우려",
+  "url": "https://www.newsis.com/view/NISX20261218_0003915639",
+  "keywords": [
+   "한국은행",
+   "지방이전",
+   "독립성"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "한은 간부 \"지방 이전 안 된다는 게 아냐…일 잘할 곳이 서울\"",
+  "url": "https://www.yna.co.kr/view/AKR20261218171800002",
+  "keywords": [
+   "한국은행",
+   "지방이전",
+   "장정수"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "한은 노조, 정부·여당에 \"지방 이전 공개 토론 촉구\"",
+  "url": "https://www.yna.co.kr/view/AKR20261219050600002",
+  "keywords": [
+   "한국은행",
+   "노조",
+   "집회"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "BIS, 한은 이전 논란에 \"중앙은행 독립성이 통화정책 보호\"",
+  "url": "https://www.yna.co.kr/view/AKR20261219044600002",
+  "keywords": [
+   "BIS",
+   "중앙은행",
+   "독립성"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "한은 총력 반발에도 李 \"이전 예외 없다\"…23일 발표 앞두고 정면충돌",
+  "url": "https://www.news1.kr/economy/trend/6392148",
+  "keywords": [
+   "한국은행",
+   "지방이전",
+   "고위당정"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "민주, 오늘 고위당정협의회…한은이전·정년연장·민생입법 등 논의",
+  "url": "https://www.news1.kr/politics/assembly/6392331",
+  "keywords": [
+   "고위당정협의회",
+   "한국은행",
+   "정년연장"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "YTN",
+  "headline": "오늘 고위당정협의회...한국은행 이전 논의 가능성",
+  "url": "https://www.ytn.co.kr/_ln/0101_202612200000282406",
+  "keywords": [
+   "고위당정협의회",
+   "한국은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "YTN",
+  "headline": "'한은 이전' 논란, 정치 쟁점화?...이 대통령 \"국가정책 협조해라\"",
+  "url": "https://www.ytn.co.kr/_ln/0101_202612200023184309",
+  "keywords": [
+   "한국은행",
+   "대통령",
+   "조건부"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "YTN",
+  "headline": "[단독] 한은, 이전 강행에 '충격'…지도부 회의에 전 직원 토론회",
+  "url": "https://news.nate.com/view/20261219n12021",
+  "keywords": [
+   "한국은행",
+   "토론회"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "기촉법마저 일몰 위기…파병 연장안도 국회 파행에 표류",
+  "url": "https://www.mt.co.kr/society/2026/12/20/2026121814483083449",
+  "keywords": [
+   "기촉법",
+   "일몰",
+   "예금자보호법"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "필버 대결 예고에 '曺탄핵' 여론전 격화…연말 '강 대강' 대치",
+  "url": "https://www.yna.co.kr/view/AKR20261219039300001",
+  "keywords": [
+   "국회",
+   "본회의",
+   "기촉법"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국금융신문",
+  "headline": "기촉법 4년 연장…한국형 기업 구조조정 체계 개편 과제 부상",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026120910394985882a735e27af_18",
+  "keywords": [
+   "기촉법",
+   "워크아웃"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "아이뉴스24",
+  "headline": "\"해외 스테이블코인 상품권 거래 확대⋯자금세탁 악용 우려\"",
+  "url": "http://www.inews24.com/view/2039204",
+  "keywords": [
+   "스테이블코인",
+   "상품권",
+   "자금세탁"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "금융연 \"은행 건전성 4년 넘게 악화…중기 연체율 3.5배로\"",
+  "url": "https://www.yna.co.kr/view/AKR20261218173600002",
+  "keywords": [
+   "은행건전성",
+   "연체율",
+   "지방은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "디지털타임스",
+  "headline": "부실징후 넷 중 하나는 부동산… 건설·금융 도미노 우려",
+  "url": "https://www.dt.co.kr/article/12101256",
+  "keywords": [
+   "부실징후기업",
+   "부동산",
+   "PF"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "디지털타임스",
+  "headline": "부실징후기업, 1년 새 40% 증가…부동산업 2배 넘게↑",
+  "url": "https://www.dt.co.kr/article/12100947",
+  "keywords": [
+   "부실징후기업",
+   "신용위험평가"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "디지털타임스",
+  "headline": "보이스피싱 당했다면 카드사 한 곳에만 신고…보유 카드 일괄 정지",
+  "url": "https://www.dt.co.kr/article/12101433",
+  "keywords": [
+   "보이스피싱",
+   "카드",
+   "일괄정지"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "보이스피싱 피해 때 카드사 한 곳에 신고…모든 카드 정지 가능",
+  "url": "https://www.yna.co.kr/view/AKR20261217168700002",
+  "keywords": [
+   "보이스피싱",
+   "카드",
+   "일괄신고"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "[경제스냅] 우리금융캐피탈, 두산로보틱스와 '로봇금융' 지원 업무협약",
+  "url": "https://www.yna.co.kr/view/AKR20261218073300002",
+  "keywords": [
+   "우리금융캐피탈",
+   "두산로보틱스",
+   "로봇금융"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "전자신문",
+  "headline": "우리금융캐피탈, 두산로보틱스와 '로봇금융' 지원",
+  "url": "https://www.etnews.com/20261218000242",
+  "keywords": [
+   "우리금융캐피탈",
+   "두산로보틱스"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "셀데이 인슈킷",
+  "headline": "2026-12-20 보험·금융 일간 브리핑",
+  "url": "https://selldayinsukit.kr/blog/report/daily?date=2026-12-20",
+  "keywords": [
+   "보험",
+   "금융",
+   "환율"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "경남·부산은행 합병 추진에 들끓는 경남…연일 반대 목소리",
+  "url": "https://www.fnnews.com/news/202612190755363026",
+  "keywords": [
+   "BNK",
+   "경남은행",
+   "부산은행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스핌",
+  "headline": "이번주 국내 주요 금융일정(12.20~12.27)",
+  "url": "https://newspim.com/news/view/20261218001087",
+  "keywords": [
+   "금융일정",
+   "금융위",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이데일리",
+  "headline": "다음주 금융당국 일정",
+  "url": "https://www1.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01226726645680160",
+  "keywords": [
+   "금융일정",
+   "보도계획"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "보도자료 목록",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
+  "keywords": [
+   "금감원",
+   "보도자료"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "금감원, 사업자대출 용도외유용 점검 확대…은행 내부통제 강화 주문",
+  "url": "https://www.mt.co.kr/finance/2026/12/17/2026121711555627808",
+  "keywords": [
+   "금감원",
+   "내부통제",
+   "사업자대출"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한국금융신문",
+  "headline": "\"해킹 자금 빠져나가기 전에 묶는다\"…금융당국, 선제적 지급정지 추진",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121509045659462a735e27af_18",
+  "keywords": [
+   "해킹",
+   "지급정지",
+   "계좌동결"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "전자금융·온투업 해킹 47건에 60억 탈취…즉시 계좌동결 추진(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261210120051002",
+  "keywords": [
+   "해킹",
+   "전자금융",
+   "온투업"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한국금융신문",
+  "headline": "CPO 임명하려면 이사회 동의…보안 전문성 시험대",
+  "url": "https://www.mt.co.kr/finance/2026/12/17/2026120713380389061",
+  "keywords": [
+   "CPO",
+   "이사회",
+   "정보보호"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "비즈워치",
+  "headline": "\"땜질로는 한계\"…은행 서비스 닫고 전체 보안 점검 나선다",
+  "url": "https://news.bizwatch.co.kr/article/finance/2026/12/17/0022",
+  "keywords": [
+   "제주은행",
+   "인터넷뱅킹",
+   "보안점검"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "\"다시 차곡차곡 모아볼까\"…'적금의 부활' 5개월 새 3조 불었다[피난처 찾은 개미들②]",
+  "url": "https://www.fnnews.com/news/202612200802420338",
+  "keywords": [
+   "적금",
+   "5대은행",
+   "잔액"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "새해 은행 대출 숨통 트일 듯…규제 유지에도 한도 재설정",
+  "url": "https://www.fnnews.com/news/202612200633431375",
+  "keywords": [
+   "가계대출",
+   "총량관리",
+   "한도"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "새해 은행 대출 숨통 트일 듯…규제 유지에도 한도 재설정",
+  "url": "https://stock.mk.co.kr/news/view/1220605",
+  "keywords": [
+   "가계대출",
+   "총량관리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "노컷뉴스",
+  "headline": "주담대 3억 제한·고위험 대출 자본규제까지…내년 대출 문턱 여전",
+  "url": "https://news.nate.com/view/20261219n01231",
+  "keywords": [
+   "주담대",
+   "고위험",
+   "자본규제"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "중앙신문",
+  "headline": "12월 정기예금 최고 4.25%…4대 시중은행은 3.7%대",
+  "url": "https://www.jasm.co.kr/news/view/328609/12%EC%9B%94-%EC%A0%95%EA%B8%B0%EC%98%88%EA%B8%88-%EC%B5%9C%EA%B3%A0-4-25-4%EB%8C%80-%EC%8B%9C%EC%A4%91%EC%9D%80%ED%96%89-3-7-%EB%8C%80-2026",
+  "keywords": [
+   "정기예금",
+   "금리",
+   "SC제일은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한국금융신문",
+  "headline": "12개월 최고 연 4.25%…SC제일은행 'e-그린세이브예금' [이주의 은행 예금금리-12월 3주]",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121809295635575e6e69892f_18",
+  "keywords": [
+   "예금금리",
+   "SC제일은행",
+   "12월3주"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뱅보드",
+  "headline": "2026년 12월 19일(토) 통합 뱅보드 차트(오후 6시 30분)",
+  "url": "https://www.bankboard.kr/archive/2026/12-19-1830",
+  "keywords": [
+   "정기예금",
+   "금리비교"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "EconoJabis",
+  "headline": "농협 0.15%포인트·iM뱅크 최대 0.35%포인트 인상…은행권 예적금 금리 경쟁 확산",
+  "url": "https://www.econojabis.com/article/news-6a0a9dd2625581c71d76",
+  "keywords": [
+   "NH농협",
+   "iM뱅크",
+   "예적금"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "은행 예적금 금리 줄줄이 오른다…농협은행도 0.15%p 인상",
+  "url": "https://www.yna.co.kr/view/AKR20261218052900002",
+  "keywords": [
+   "NH농협",
+   "예적금",
+   "금리인상"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "1코노미뉴스",
+  "headline": "5대 은행 예금금리 줄줄이 인상…우리·농협銀 일부 대출금리 인하도",
+  "url": "https://www.1conomynews.co.kr/news/articleView.html?idxno=52210",
+  "keywords": [
+   "5대은행",
+   "예금금리",
+   "대출금리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이투데이",
+  "headline": "예금금리 올리고 대출금리 내리고… 은행권의 달라진 셈법",
+  "url": "https://www.etoday.co.kr/news/view/2660620",
+  "keywords": [
+   "예대금리차",
+   "예금금리",
+   "대출금리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "\"이게 맞나요?\"…은행권 쏟아지는 AI비서 전화, AI상담원이 받을 준비",
+  "url": "https://www.mk.co.kr/news/economy/12238404",
+  "keywords": [
+   "AI비서",
+   "콜센터",
+   "가이드라인"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "비즈워치",
+  "headline": "우리은행 내년 영업력 강화에 힘 실었다…순위 변동 오나",
+  "url": "https://news.bizwatch.co.kr/article/finance/2026/12/19/0001",
+  "keywords": [
+   "우리은행",
+   "영업추진그룹",
+   "조직개편"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "우리금융, 포용금융·정보보호 강화…은행은 '영업추진그룹' 꾸렸다",
+  "url": "https://www.fnnews.com/news/202612181825320032",
+  "keywords": [
+   "우리금융",
+   "조직개편",
+   "CIFO"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스1",
+  "headline": "우리은행, 희망퇴직 신청 접수…최대 31개월치 특별퇴직금 지급",
+  "url": "https://www.news1.kr/finance/general-finance/6390752",
+  "keywords": [
+   "우리은행",
+   "희망퇴직",
+   "특별퇴직금"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "매년 2000명씩 짐 싸는 은행원들…30대까지 연말 희망퇴직 '칼바람'",
+  "url": "https://www.fnnews.com/news/202612181009424436",
+  "keywords": [
+   "희망퇴직",
+   "신한은행",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "스마트비즈",
+  "headline": "[금융家 브리핑]금융권, 생활밀착형 서비스 확대···기업 지원·사회공헌도 활발",
+  "url": "https://news.nate.com/view/20261218n20087",
+  "keywords": [
+   "신한은행",
+   "KB국민은행",
+   "하나은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "IBK기업은행",
+  "headline": "일부 금융거래 일시중단 안내(12/20)",
+  "url": "https://www.ibk.co.kr/commonMall/newDetailComNew.ibk?srno=317370",
+  "keywords": [
+   "IBK기업은행",
+   "시스템점검"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "미디어펜",
+  "headline": "AI 내부통제 강화나선 인뱅…의심거래 차단하고 고객상담 고도화",
+  "url": "https://www.mediapen.com/news/view/1145939",
+  "keywords": [
+   "인터넷은행",
+   "AI",
+   "내부통제"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "'스테이블코인 시대' 준비하는 인뱅 3사...송금·전송·지갑으로 차별화",
+  "url": "https://www.insight.co.kr/news/586752",
+  "keywords": [
+   "스테이블코인",
+   "케이뱅크",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더팩트",
+  "headline": "\"AI가 송금하고 분실신고까지\"…인터넷은행 3사, 안전장치 경쟁 본격화",
+  "url": "https://news.tf.co.kr/read/economy/2401849.htm",
+  "keywords": [
+   "인터넷은행",
+   "AI이체",
+   "내부통제"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국금융신문",
+  "headline": "최우형號 케이뱅크, 내년 개인사업자대출 2조 순증 목표…'중소법인 공략'",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121716072072051b5a221379_18",
+  "keywords": [
+   "케이뱅크",
+   "개인사업자대출",
+   "중소법인"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국금융신문",
+  "headline": "이은미號 토스뱅크, 내년 초 기업계좌·체크카드 출시…개인 넘어 기업금융 확장",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026121517222777951b5a221379_18",
+  "keywords": [
+   "토스뱅크",
+   "기업금융",
+   "체크카드"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "경제일보",
+  "headline": "[프론티어 격돌] 기업대출 급증한 카뱅·케뱅…인터넷은행, 중소법인 금융시장 정조준",
+  "url": "https://www.kyungjeilbo.com/view/20261217104502609",
+  "keywords": [
+   "카카오뱅크",
+   "케이뱅크",
+   "기업대출"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아주경제",
+  "headline": "카뱅·토뱅 뛰어든 애플페이…케이뱅크는 관망",
+  "url": "https://www.ajunews.com/view/20261211150656070",
+  "keywords": [
+   "애플페이",
+   "카카오뱅크",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "머니투데이",
+  "headline": "유동수 정무위원장 \"인뱅 대면 규제 없애야…명칭, 디지털뱅크로\"",
+  "url": "https://www.mt.co.kr/finance/2026/12/15/2026121511143555815",
+  "keywords": [
+   "인터넷은행",
+   "대면규제",
+   "디지털뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "[이슈플러스]인터넷은행 10년, 금융 메기 넘어 AX 퍼스트 펭귄 진화",
+  "url": "https://www.etnews.com/20261215000223",
+  "keywords": [
+   "인터넷은행",
+   "AX",
+   "10주년"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국아이닷컴",
+  "headline": "케이뱅크 vs 토스뱅크, '인뱅 2위' 경쟁 격화…4분기 실적에 달렸다",
+  "url": "https://www.hankooki.com/news/articleView.html?idxno=350560",
+  "keywords": [
+   "케이뱅크",
+   "토스뱅크",
+   "실적"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카카오뱅크",
+  "headline": "세금/공과금 납부, 고향사랑기부제 서비스 일시중단 안내(12/19 ~ 20)",
+  "url": "https://kakaobank.com/Corp/News/Notices/view/20494",
+  "keywords": [
+   "카카오뱅크",
+   "공지",
+   "금융결제원"
+  ]
+ }
+]
