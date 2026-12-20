@@ -1,0 +1,986 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "[외환-주간] 美 PCE가 연준 '백투백' 이끌까…상방 압력 시험대",
+  "url": "https://ksureapi.einfomax.co.kr/datafeed/ksure/fxview?id=20261220130002604",
+  "keywords": [
+   "환율",
+   "PCE",
+   "주간전망"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "1300원대 중반으로 오른 환율…美 물가·엔화 향방 주목[주간외환전망]",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=01092246645680488",
+  "keywords": [
+   "환율",
+   "PCE",
+   "주간외환전망"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "美·유럽·日 줄줄이 금리 인상…내년에도 글로벌 긴축 이어진다",
+  "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01977846645680488",
+  "keywords": [
+   "긴축",
+   "금리",
+   "한국은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "물가 2% 복귀, 빠르면 2028년 하반기…금리 더 올려도 장담 못해",
+  "url": "https://www.mt.co.kr/economy/2026/12/20/2026121912500477551",
+  "keywords": [
+   "물가",
+   "한국은행",
+   "정책시계"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국은행",
+  "headline": "[제2026-39호] 정책시계를 고려한 인플레이션 안정화 경로 점검(BOK 이슈노트)",
+  "url": "https://www.bok.or.kr/portal/bbs/P0002353/view.do?menuNo=200433&nttId=11067966",
+  "keywords": [
+   "한국은행",
+   "이슈노트",
+   "물가"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "[미리보는 이데일리 신문] 무역적자 청구서 내민 美…혹 떼려다 혹 붙였다",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=01961446645680488",
+  "keywords": [
+   "한미정상회담",
+   "무역적자",
+   "조간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "대출금리 '2% → 5%'… 영끌족 몰렸던 노도강서 매물 속출",
+  "url": "https://www.mk.co.kr/news/realestate/12238774",
+  "keywords": [
+   "주담대",
+   "금리",
+   "매물"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "매일경제",
+  "headline": "저금리 대출로 산 집 … 다시 토해낸 영끌족",
+  "url": "https://www.mk.co.kr/news/realestate/12238777",
+  "keywords": [
+   "주담대",
+   "영끌",
+   "등기정보"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "SBS",
+  "headline": "공공기관 이전 23일 발표 확정…한국은행 묻자 \"총체적으로\"",
+  "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901814",
+  "keywords": [
+   "한국은행",
+   "공공기관이전",
+   "당정"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "중앙일보",
+  "headline": "당정 “정년연장 영향 종합점검”…한은 이전엔 “원활 이전 위해 법 개정”",
+  "url": "https://www.joongang.co.kr/article/25489189",
+  "keywords": [
+   "한국은행",
+   "정년연장",
+   "당정"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "사실상 공식화된 한은의 지방 이전…\"대의에 동참하라\" 압박",
+  "url": "https://www.mt.co.kr/economy/2026/12/20/2026122017391249714",
+  "keywords": [
+   "한국은행",
+   "지방이전",
+   "당정"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "동아일보",
+  "headline": "당정 “상생고용추진단 꾸려 정년연장 영향 점검…청년 일자리 지원”",
+  "url": "https://www.donga.com/news/Politics/article/all/20261220/135234451/1",
+  "keywords": [
+   "정년연장",
+   "당정",
+   "상생고용추진단"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "당정 “공공기관 지방 이전 시대적 소명… 정년연장은 영향 종합점검”(종합)",
+  "url": "https://www.seoul.co.kr/news/politics/2026/12/20/20261220500103",
+  "keywords": [
+   "공공기관이전",
+   "당정",
+   "정년연장"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "李대통령, 한은 지방 이전 반발 일축…당정, 공공기관 2차 이전 속도",
+  "url": "https://www.seoul.co.kr/news/politics/2026/12/20/20261220500102",
+  "keywords": [
+   "한국은행",
+   "대통령",
+   "지방이전"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국신용신문",
+  "headline": "지방이전 반발 한국은행 콕 찍은 靑 \"흔들림 없이 추진\"",
+  "url": "https://www.creditnews.kr/news/articleView.html?idxno=34009",
+  "keywords": [
+   "한국은행",
+   "청와대",
+   "지방이전"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "[현장연결] 당정, 한은이전 등 논의…고위당정협의 브리핑",
+  "url": "https://www.yna.co.kr/view/MYH20261220013300038",
+  "keywords": [
+   "고위당정협의회",
+   "한국은행",
+   "브리핑"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "디지털타임스",
+  "headline": "국힘 오늘 의총서 ‘국회 전면 보이콧’ 후속 방침 논의",
+  "url": "https://www.dt.co.kr/article/12101578",
+  "keywords": [
+   "국민의힘",
+   "의원총회",
+   "필리버스터"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "필버 대결 예고에 '曺탄핵' 여론전 격화…연말 '강 대 강' 대치(종합)",
+  "url": "https://www.yna.co.kr/view/AKR20261219039351001",
+  "keywords": [
+   "기촉법",
+   "필리버스터",
+   "본회의"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스1",
+  "headline": "정국 급랭 속 민주, 22일 본회의 추진…국힘 \"탄핵 규탄 필리버스터\"",
+  "url": "https://www.news1.kr/politics/assembly/6392480",
+  "keywords": [
+   "본회의",
+   "필리버스터",
+   "일몰법안"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스",
+  "headline": "비쟁점 법안까지 필리버스터 예고… 연말 '식물국회' 현실로",
+  "url": "https://www.fnnews.com/news/202612201807314718",
+  "keywords": [
+   "기촉법",
+   "예금자보호법",
+   "본회의"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "국회 파생 속 與, 22·29일 본회의 강행...일몰 법안 강행처리 수순",
+  "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01774486645680488",
+  "keywords": [
+   "기촉법",
+   "일몰",
+   "본회의"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "메트로신문",
+  "headline": "국회 문 열어도 법안 처리 난항… 野 전면 필리버스터 방침에 민생입법 비상",
+  "url": "https://www.emetro.co.kr/article/20261220500425",
+  "keywords": [
+   "필리버스터",
+   "기촉법",
+   "민생입법"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "동아일보",
+  "headline": "고물가-고금리에 힘든데… 내년 실손보험료 8~9% 인상될 듯",
+  "url": "https://www.donga.com/news/Economy/article/all/20261221/135235004/2",
+  "keywords": [
+   "실손보험료",
+   "보험",
+   "8~9%"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "내년 실손보험료 8~9%↑…차보험도 인상 추진",
+  "url": "https://www.yna.co.kr/view/MYH20261220006700038",
+  "keywords": [
+   "실손보험료",
+   "자동차보험",
+   "인상"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "실손보험료 인상폭 3년 연속 커지나…내년 8~9% 전망",
+  "url": "https://www.newsis.com/view/NISX20261220_0003916347",
+  "keywords": [
+   "실손보험료",
+   "적자",
+   "보험개발원"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "조선비즈",
+  "headline": "내년 실손의료보험 보험료 8~9% 오를 전망",
+  "url": "https://cbiz.chosun.com/svc/bulletin/bulletin_art.html?contid=2026122000499",
+  "keywords": [
+   "실손보험료",
+   "손해율",
+   "인상"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "동아일보",
+  "headline": "내년 실손보험료 뛴다…‘1조 적자’ 보험사들 8~9% 인상 수순",
+  "url": "https://www.donga.com/news/Economy/article/all/20261220/135231839/1",
+  "keywords": [
+   "실손보험료",
+   "적자",
+   "보험사"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "[오늘의 주요일정]금융·증권(12월21일 월요일)",
+  "url": "https://www.newsis.com/view/NISX20261219_0003916054",
+  "keywords": [
+   "일정",
+   "금융위",
+   "금감원"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "다음주 금융당국 일정",
+  "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01226726645680160",
+  "keywords": [
+   "일정",
+   "금융당국",
+   "보도계획"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "이번주 국내 주요 금융일정(12.20~12.27)",
+  "url": "https://ir.newspim.com/news/view/20261218001087",
+  "keywords": [
+   "일정",
+   "금융",
+   "한국은행"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스",
+  "headline": "[다음주 한국은행 및 금융위·금감원 일정]",
+  "url": "http://relevent.news.einfomax.co.kr/content/AKR20261218172500016/tiger",
+  "keywords": [
+   "일정",
+   "한국은행",
+   "금융위"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이슈모아",
+  "headline": "뉴스모아 · 2026년 12월 21일 오늘 아침 신문 1면 비교",
+  "url": "https://issuemoa.co.kr/news",
+  "keywords": [
+   "조간",
+   "1면",
+   "헤드라인"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "보도자료 목록(금융위원회 알림마당)",
+  "url": "https://www.fsc.go.kr/no010101",
+  "keywords": [
+   "금융위",
+   "보도자료",
+   "목록"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "보도자료(목록) - 금융감독원",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
+  "keywords": [
+   "금감원",
+   "보도자료",
+   "목록"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "헤럴드경제",
+  "headline": "금융사마다 떼던 부채증명서, 21일부터 5000원에 통합 발급",
+  "url": "https://biz.heraldcorp.com/article/10974296",
+  "keywords": [
+   "통합부채증명서",
+   "개인회생",
+   "5000원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스1",
+  "headline": "개인회생·파산 부채증명서, 5000원에 한 번에 뗀다…발급비용 10분의 1로",
+  "url": "https://www.news1.kr/finance/financial-policy/6392650",
+  "keywords": [
+   "통합부채증명서",
+   "발급수수료",
+   "마이데이터"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴시스",
+  "headline": "금융사 일일이 안 찾아가도 된다…21일 '통합 부채증명서' 서비스 개시",
+  "url": "https://www.newsis.com/view/NISX20261218_0003915580",
+  "keywords": [
+   "통합부채증명서",
+   "243개사",
+   "시행"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "트위그뉴스",
+  "headline": "돈 없는데 ‘빚 증명서’ 4만원… 5000원에 뗀다",
+  "url": "https://www.twig24.com/news/2026/12/21/20261221031005",
+  "keywords": [
+   "통합부채증명서",
+   "대부업",
+   "참여기관"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "금융위, 21일부터 4분기 혁신금융서비스 지정 신청 접수",
+  "url": "https://www.yna.co.kr/view/AKR20261219054400002",
+  "keywords": [
+   "혁신금융서비스",
+   "샌드박스",
+   "신청"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이데일리",
+  "headline": "금융위, 4분기 혁신금융서비스 지정 신청 접수",
+  "url": "https://www.edaily.co.kr/news/read?mediaCodeNo=257&newsid=01518646645680488",
+  "keywords": [
+   "혁신금융서비스",
+   "정기신청",
+   "컨설팅"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "아시아경제",
+  "headline": "금융위, 4분기 혁신금융서비스 지정 정기신청 개시",
+  "url": "https://www.asiae.co.kr/article/2026121918050725084",
+  "keywords": [
+   "혁신금융서비스",
+   "금융규제샌드박스",
+   "공고"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "고인 계좌서 빠져나가는 통신비·구독료…한 번에 조회한다",
+  "url": "https://www.mt.co.kr/finance/2026/12/20/2026121817340318060",
+  "keywords": [
+   "고인계좌",
+   "자동납부",
+   "일괄조회"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "고인 자동납부 내역 한눈에…금융회사 한 곳서 조회",
+  "url": "https://www.yna.co.kr/view/AKR20261219040400002",
+  "keywords": [
+   "고인계좌",
+   "자동납부",
+   "상속인"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴시스",
+  "headline": "故人 계좌에 연결된 자동납부 내역, 금융사 한 곳서 한 번에 조회",
+  "url": "https://www.fnnews.com/news/202612201203041386",
+  "keywords": [
+   "고인계좌",
+   "자동납부",
+   "4789개사"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이데일리",
+  "headline": "고인 계좌에 등록된 자동납부 내역 한 번에 조회한다",
+  "url": "https://www.edaily.co.kr/News/Read?newsId=01515366645680488",
+  "keywords": [
+   "고인계좌",
+   "페이인포",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "증권사 MTS서 '추종매매 유도' 안 된다…금감원, 가이드라인 마련",
+  "url": "https://www.mt.co.kr/stock/2026/12/20/2026121921380188764",
+  "keywords": [
+   "MTS",
+   "추종매매",
+   "가이드라인"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "금감원, 증권사 '포모' 자극에 제동…추종매매 방지",
+  "url": "https://www.yna.co.kr/view/AKR20261219037400002",
+  "keywords": [
+   "포모",
+   "증권사",
+   "디지털플랫폼"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한겨레",
+  "headline": "금감원 “증권사 커뮤니티에 ‘추종매매 유의사항’ 표시해야”",
+  "url": "https://www.hani.co.kr/arti/economy/finance/1292785.html",
+  "keywords": [
+   "증권사커뮤니티",
+   "추종매매",
+   "금감원"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "\"주식 고수 따라 샀다간 낭패\"…금감원, 증권사 MTS 관리 강화",
+  "url": "https://www.fnnews.com/news/202612191024201198",
+  "keywords": [
+   "MTS",
+   "AI리포트",
+   "투자자보호"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "아시아경제",
+  "headline": "'리딩방'으로 변모하는 MTS 커뮤니티…금감원, 디지털 플랫폼 가이드 마련",
+  "url": "https://www.asiae.co.kr/article/2026121819301342364",
+  "keywords": [
+   "리딩방",
+   "MTS",
+   "내부통제"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "은행권 '영업용' 신용평가체계 손본다",
+  "url": "https://news.nate.com/view/20261221n00777",
+  "keywords": [
+   "금감원",
+   "신용평가",
+   "오버라이드"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "글로벌이코노믹",
+  "headline": "4대 시중은행·지방은행까지 정보 유출…금융위, 22일 5대 금융지주·은행 소집",
+  "url": "https://www.g-enews.com/article/Economy/2026/12/202612201224044382e30fcb1ba8_1",
+  "keywords": [
+   "정보유출",
+   "금융위",
+   "보안"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이투데이",
+  "headline": "우리은행, 국내 최대 해남 태양광 사업에 5819억 금융주선",
+  "url": "https://www.etoday.co.kr/news/view/2662878",
+  "keywords": [
+   "우리은행",
+   "해남태양광",
+   "국민성장펀드"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "우리銀, 해남 태양광에 5819억원 금융주선...SK하이닉스 RE100 지원",
+  "url": "https://www.fnnews.com/news/202612192253456269",
+  "keywords": [
+   "우리은행",
+   "태양광",
+   "RE100"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "우리銀, 해남 태양광 사업에 5819억 금융주선",
+  "url": "https://www.fnnews.com/news/202612201821291334",
+  "keywords": [
+   "우리은행",
+   "태양광",
+   "금융주선"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "데일리안",
+  "headline": "우리은행, 국민성장펀드 첫 태양광 사업 금융주선…5819억원 규모",
+  "url": "https://www.dailian.co.kr/news/view/1729474/",
+  "keywords": [
+   "우리은행",
+   "국민성장펀드",
+   "400MW"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스TV",
+  "headline": "우리은행, 국민성장펀드 첫 태양광 사업에 5,800억원 금융주선",
+  "url": "https://www.yonhapnewstv.co.kr/news/AKR202612201058006i4",
+  "keywords": [
+   "우리은행",
+   "태양광",
+   "국민성장펀드"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "대한경제",
+  "headline": "[금융레이더] 우리은행/신한카드",
+  "url": "https://www.cnews.co.kr/uhtml/view.jsp?idxno=202612201013575700041",
+  "keywords": [
+   "우리은행",
+   "신한카드",
+   "금융레이더"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "동아일보",
+  "headline": "새해 은행 대출 숨통 트일 듯… 올해 한도 남고 내년 재설정",
+  "url": "https://www.donga.com/news/Economy/article/all/20261220/135234098/2",
+  "keywords": [
+   "가계대출",
+   "총량규제",
+   "은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "조선비즈",
+  "headline": "점포 줄고 AI 확산… 은행권, 희망퇴직 문턱 낮추고 보상 확대",
+  "url": "https://biz.chosun.com/stock/finance/2026/12/20/OMVW43UACVFWJKFLIRFKQ7KLMM/",
+  "keywords": [
+   "희망퇴직",
+   "점포",
+   "AI"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "서울신문",
+  "headline": "포용·보안·교차… 금융권 연말 인사 막바지",
+  "url": "https://www.seoul.co.kr/news/economy/finance/2026/12/21/20261221031002",
+  "keywords": [
+   "인사",
+   "조직개편",
+   "농협금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한국금융신문",
+  "headline": "2차 인증도 뚫렸다…4대銀 보안 사각지대 된 ‘외부 업무시스템’",
+  "url": "https://www.fntimes.com/html/list.php?ct=g0302",
+  "keywords": [
+   "보안",
+   "4대은행",
+   "외부업무시스템"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "은행권, 수신금리 경쟁 확산…농협 0.15%P·iM 0.35%P↑",
+  "url": "https://www.mt.co.kr/finance/2026/12/18/2026121810312690847",
+  "keywords": [
+   "수신금리",
+   "농협은행",
+   "iM뱅크"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "인터넷지로",
+  "headline": "농협은행, 농협중앙회 등 업무중단 안내(12.20.~12.21.)",
+  "url": "https://www.giro.or.kr/girohelp/notice/qryNoticeDetail.do?seq=2627",
+  "keywords": [
+   "농협은행",
+   "업무중단",
+   "시스템이전"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "영끌족 다시 비명 지른다… 가계대출 5% 돌파, 주담대 14년7개월래 최고",
+  "url": "https://www.mk.co.kr/news/economy/12218043",
+  "keywords": [
+   "가계대출",
+   "주담대",
+   "금리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "비즈니스포스트",
+  "headline": "[12월21일자] 비즈니스포스트 아침의 주요기사",
+  "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454909",
+  "keywords": [
+   "조간",
+   "주요기사",
+   "금융"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아주경제",
+  "headline": "기업금융 판 키우는 인뱅 3사…수익성·건전성 관리 시험대",
+  "url": "https://www.ajunews.com/view/20261220140610162",
+  "keywords": [
+   "인터넷은행",
+   "기업금융",
+   "기업대출"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "‘스테이블코인 시대’ 준비하는 인뱅 3사...송금·전송·지갑으로 차별화",
+  "url": "https://www.insight.co.kr/news/586752",
+  "keywords": [
+   "스테이블코인",
+   "인터넷은행",
+   "USDC"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "카뱅·케뱅 충당금 전입액 늘고, 토스는 감소...엇갈린 인터넷은행",
+  "url": "https://www.insight.co.kr/news/586031",
+  "keywords": [
+   "충당금",
+   "인터넷은행",
+   "건전성"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "연합뉴스",
+  "headline": "카카오뱅크, 마스턴캐피탈 인수…내년 캐피탈 자회사 출범",
+  "url": "https://www.yna.co.kr/view/AKR20261217092100002",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "인수"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "비즈니스포스트",
+  "headline": "카카오뱅크 마스턴캐피탈 인수 금융당국 승인받아, 22일 지분 100% 취득",
+  "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454708",
+  "keywords": [
+   "카카오뱅크",
+   "마스턴캐피탈",
+   "승인"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "파이낸셜뉴스",
+  "headline": "카카오뱅크, 241억 마스턴캐피탈 인수 확정...내년 자회사 출범",
+  "url": "https://www.fnnews.com/news/202612171356379254",
+  "keywords": [
+   "카카오뱅크",
+   "캐피탈",
+   "241억"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "이투데이",
+  "headline": "인터넷은행 3사 “AI 금융시대 혁신의 테스트베드 될 것”",
+  "url": "https://www.etoday.co.kr/news/view/2661127",
+  "keywords": [
+   "인터넷은행",
+   "AI",
+   "디지털뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더팩트",
+  "headline": "\"AI가 송금하고 분실신고까지\"…인터넷은행 3사, 안전장치 경쟁 본격화",
+  "url": "https://news.tf.co.kr/read/economy/2401849.htm",
+  "keywords": [
+   "인터넷은행",
+   "AI",
+   "내부통제"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "머니투데이",
+  "headline": "유동수 정무위원장 \"인뱅 대면 규제 없애야…명칭, 디지털뱅크로\"",
+  "url": "https://www.mt.co.kr/finance/2026/12/15/2026121511143555815",
+  "keywords": [
+   "인터넷은행",
+   "대면규제",
+   "정무위"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아주경제",
+  "headline": "카뱅·토뱅 뛰어든 애플페이…케이뱅크는 관망",
+  "url": "https://www.ajunews.com/view/20261211150656070",
+  "keywords": [
+   "애플페이",
+   "카카오뱅크",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "[이슈플러스] 인터넷은행 10년, 금융 메기 넘어 AX 퍼스트 펭귄 진화",
+  "url": "https://www.etnews.com/20261215000223",
+  "keywords": [
+   "인터넷은행",
+   "AX",
+   "10주년"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "전자신문",
+  "headline": "돈은 지방은행보다 더 버는데…인터넷은행, 증안펀드 형평성 논란",
+  "url": "https://www.etnews.com/20261216000297",
+  "keywords": [
+   "인터넷은행",
+   "증안펀드",
+   "형평성"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국금융신문",
+  "headline": "[DQN] 카뱅 수수료익 351억·케뱅·토뱅 적자…플랫폼서 갈린 성적",
+  "url": "https://www.fntimes.com/html/view.php?ud=2026120817472556395e6e69892f_18",
+  "keywords": [
+   "인터넷은행",
+   "수수료",
+   "실적"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "매일일보",
+  "headline": "[기획] 실적·영토 키우는 인뱅 3사…내년 법인금융·비이자 ‘제2 도약’ 노린다",
+  "url": "https://www.m-i.kr/news/articleView.html?idxno=2027736",
+  "keywords": [
+   "인터넷은행",
+   "법인금융",
+   "내년"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "한국신용신문",
+  "headline": "카카오·케이·토스뱅크 대환의 역설…중저신용자 빚 늘고 건전성 위협",
+  "url": "https://www.creditnews.kr/news/articleView.html?idxno=33762",
+  "keywords": [
+   "인터넷은행",
+   "중저신용",
+   "건전성"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카카오뱅크",
+  "headline": "공지사항 - 카카오뱅크",
+  "url": "https://m.kakaobank.com/Notices/pages/2",
+  "keywords": [
+   "카카오뱅크",
+   "공지",
+   "금리변경"
+  ]
+ }
+]
