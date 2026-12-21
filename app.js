@@ -26,6 +26,12 @@ const state = {
   tocExpanded: false,
 };
 
+let booted = false;
+let bootFailed = false;
+let loadSeq = 0;
+let reportAbort = null;
+let busyN = 0;
+
 const $ = (sel) => document.querySelector(sel);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -103,8 +109,8 @@ function renderMd(md) {
 }
 
 /* ── 데이터 ───────────────────────────────────────────────── */
-async function fetchJson(path) {
-  const res = await fetch(path, { cache: "no-cache" });
+async function fetchJson(path, signal) {
+  const res = await fetch(path, { cache: "no-cache", signal });
   if (!res.ok) throw new Error(`${path} ${res.status}`);
   return res.json();
 }
@@ -116,22 +122,119 @@ function itemFor(id) {
   return listFor(state.view).find((x) => x.id === id);
 }
 
+/* ── 로딩 표시 (상단 진행 바 · 스켈레톤) ─────────────────── */
+function startBusy() {
+  busyN++;
+  const bar = $("#topProgress");
+  if (bar) { bar.classList.add("on"); bar.setAttribute("aria-hidden", "false"); }
+  document.body.setAttribute("aria-busy", "true");
+}
+function endBusy() {
+  busyN = Math.max(0, busyN - 1);
+  if (busyN > 0) return;
+  const bar = $("#topProgress");
+  if (bar) { bar.classList.remove("on"); bar.setAttribute("aria-hidden", "true"); }
+  document.body.removeAttribute("aria-busy");
+}
+function skel(cls) { return el("div", "skel" + (cls ? " " + cls : "")); }
+function statusText(text) {
+  const s = el("span", "sr-only", text);
+  s.setAttribute("role", "status");
+  s.setAttribute("aria-live", "polite");
+  return s;
+}
+function skeletonCards() {
+  const narrow = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 680px)").matches;
+  const n = narrow ? 4 : 6;
+  const wrap = el("div", "cards skel-cards");
+  wrap.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < n; i++) {
+    const c = el("div", "card skel-card");
+    c.append(skel("skel-pill"), skel("skel-line skel-title"), skel("skel-line"), skel("skel-line mid"), skel("skel-line"), skel("skel-box"));
+    wrap.append(c);
+  }
+  return wrap;
+}
+function showReportSkeleton() {
+  const block = $("#reportBlock");
+  if (block) block.classList.add("is-loading");
+  const meta = $("#heroMeta");
+  if (meta) meta.textContent = "불러오는 중…";
+  const hl = $("#headline");
+  if (hl) {
+    hl.textContent = "";
+    hl.append(skel("skel-line skel-headline"), skel("skel-line skel-headline short"));
+  }
+  const note = $("#headlineNote"); if (note) note.textContent = "";
+  const chip = $("#statusChip"); if (chip) chip.hidden = true;
+  const ed = $("#editionChip"); if (ed && state.view !== "daily") ed.hidden = true;
+  const tabs = $("#tabs"); if (tabs) tabs.classList.add("is-loading");
+  const ind = $("#indicatorsBlock"); if (ind) ind.hidden = true;
+  ["#tocBlock", "#archiveBlock"].forEach((sel) => { const n = $(sel); if (n) n.classList.add("is-updating"); });
+  const body = $("#tabBody");
+  if (body) {
+    body.textContent = "";
+    body.setAttribute("aria-busy", "true");
+    body.append(statusText("리포트를 불러오고 있어요"), skeletonCards());
+  }
+}
+function clearReportLoading() {
+  const block = $("#reportBlock"); if (block) block.classList.remove("is-loading");
+  const tabs = $("#tabs"); if (tabs) tabs.classList.remove("is-loading");
+  ["#tocBlock", "#archiveBlock"].forEach((sel) => { const n = $(sel); if (n) n.classList.remove("is-updating"); });
+  const body = $("#tabBody"); if (body) body.removeAttribute("aria-busy");
+}
+function showLoadError(msg) {
+  clearReportLoading();
+  const meta = $("#heroMeta"); if (meta) meta.textContent = "";
+  const hl = $("#headline"); if (hl) hl.textContent = msg;
+  const note = $("#headlineNote"); if (note) note.textContent = "";
+  const ind = $("#indicatorsBlock"); if (ind) ind.hidden = true;
+  const body = $("#tabBody");
+  if (body) {
+    body.textContent = "";
+    const box = el("div", "empty");
+    box.append(el("span", null, `${msg} 잠시 후 다시 시도해 주세요.`));
+    const btn = el("button", "btn", "다시 불러오기");
+    btn.type = "button";
+    btn.addEventListener("click", () => load(state.id));
+    box.append(el("br"), btn);
+    body.append(box);
+  }
+}
+
 async function load(id, pushHash = true) {
   const entry = itemFor(id);
   if (!entry) return;
+  const seq = ++loadSeq;
+  if (reportAbort) reportAbort.abort();
+  const ac = new AbortController();
+  reportAbort = ac;
   state.id = id;
   updateCalTrigger();
   try {
-    state.report = await fetchJson(entry.file);
+    startBusy();
+    showReportSkeleton();
+    const report = await fetchJson(entry.file, ac.signal);
+    if (seq !== loadSeq) return;
+    state.report = report;
+    state.tab = "all";
+    clearReportLoading();
+    renderAll();
+    if (pushHash) {
+      history.replaceState(null, "", `#${state.view}/${state.id}`);
+    }
   } catch (e) {
-    $("#headline").textContent = "리포트 데이터를 불러오지 못했습니다.";
+    if (e && e.name === "AbortError") return;
+    if (seq !== loadSeq) return;
     console.error(e);
-    return;
-  }
-  state.tab = "all";
-  renderAll();
-  if (pushHash) {
-    history.replaceState(null, "", `#${state.view}/${state.id}`);
+    showLoadError("리포트 데이터를 불러오지 못했습니다.");
+    if (!booted) {
+      bootFailed = true;
+      if (window.__alloneSplash) window.__alloneSplash.fail("리포트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
+  } finally {
+    endBusy();
   }
 }
 
@@ -385,16 +488,27 @@ async function renderRaw(target) {
   }
   tools.append(right);
   panel.append(tools);
-  const md = el("div", "md", "원문을 불러오는 중…");
+  const md = el("div", "md");
+  const skelBox = el("div", "raw-skel");
+  skelBox.setAttribute("aria-hidden", "true");
+  const widths = ["", "mid", "", "short", "", "mid", "", "short"];
+  for (const w of widths) skelBox.append(skel("skel-line" + (w ? " " + w : "")));
+  md.append(statusText("원문을 불러오고 있어요"), skelBox);
   panel.append(md);
   target.append(panel);
   if (!r.raw) { md.textContent = "이 리포트에는 원문 파일이 연결돼 있지 않습니다."; return; }
+  const mySeq = loadSeq;
+  startBusy();
   try {
     const res = await fetch(r.raw.path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`${r.raw.path} ${res.status}`);
     const text = await res.text();
+    if (mySeq !== loadSeq) return;
     md.innerHTML = renderMd(text);
   } catch (e) {
-    md.textContent = "원문을 불러오지 못했습니다.";
+    if (mySeq === loadSeq) md.textContent = "원문을 불러오지 못했습니다.";
+  } finally {
+    endBusy();
   }
 }
 
@@ -795,11 +909,14 @@ function downloadCurrentRaw() {
 
 /* ── 초기화 ───────────────────────────────────────────────── */
 async function boot() {
+  const splash = window.__alloneSplash;
   try {
     state.index = await fetchJson("data/index.json");
   } catch (e) {
     $("#headline").textContent = "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
     console.error(e);
+    bootFailed = true;
+    if (splash) splash.fail("리포트 목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
     return;
   }
   const hash = (location.hash || "").replace(/^#/, "");
@@ -889,6 +1006,9 @@ async function boot() {
     closeCal();
     load(target, false);
   });
+
+  booted = true;
+  if (!bootFailed && splash) splash.hide();
 }
 
 /* ══ 지수·금리 화면 ═══════════════════════════════════════════ */
@@ -1111,18 +1231,66 @@ function lineChart(host, series, opt = {}) {
 }
 
 /* ── 데이터 로드 ─────────────────────────────────────────── */
+function showIndicesSkeleton() {
+  const cards = $("#idxCards");
+  if (cards) {
+    cards.textContent = "";
+    cards.append(statusText("시장 지표를 불러오고 있어요"));
+    for (let i = 0; i < 8; i++) {
+      const c = el("div", "idx-card skel-idx");
+      c.setAttribute("aria-hidden", "true");
+      c.append(skel("skel-pill"), skel("skel-line skel-num"), skel("skel-pill"), skel("skel-spark"), skel("skel-line mid"));
+      cards.append(c);
+    }
+  }
+  const chartBlock = $("#idxChartBlock");
+  if (chartBlock) chartBlock.classList.add("is-loading");
+  const title = $("#idxChartTitle"); if (title) title.textContent = "시장 지수";
+  const chartMeta = $("#idxChartMeta"); if (chartMeta) chartMeta.textContent = "";
+  const price = $("#idxPrice"); if (price) price.textContent = "–";
+  const delta = $("#idxDelta"); if (delta) { delta.textContent = ""; delta.className = "delta"; }
+  const seg = $("#idxSeg"); if (seg) seg.textContent = "";
+  const stats = $("#idxStats"); if (stats) stats.textContent = "";
+  const host = $("#idxHost");
+  if (host) { host.textContent = ""; host.append(skel("skel-chart")); }
+  const note = $("#idxNote"); if (note) note.textContent = "";
+  const ratesMeta = $("#ratesMeta"); if (ratesMeta) ratesMeta.textContent = "";
+  const rates = $("#ratesBody");
+  if (rates) {
+    rates.textContent = "";
+    const g = el("div", "rate-grid");
+    g.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 8; i++) {
+      const c = el("div", "rate-card skel-rate");
+      c.append(skel("skel-line mid"), skel("skel-line skel-num-sm"), skel("skel-line short"));
+      g.append(c);
+    }
+    rates.append(g);
+  }
+}
+function clearIndicesSkeleton() {
+  const chartBlock = $("#idxChartBlock");
+  if (chartBlock) chartBlock.classList.remove("is-loading");
+}
+
 async function ensureMarket(force = false) {
   if (MKT.data && !force) { renderIndices(); return; }
   const meta = $("#idxMeta");
   if (meta) meta.textContent = "시장 데이터를 불러오는 중…";
+  const first = !MKT.data;
+  startBusy();
+  if (first) showIndicesSkeleton();
   try {
     MKT.data = await fetchJson(`data/market_indices.json${force ? `?v=${Date.now()}` : ""}`);
   } catch (e) {
     console.error(e);
+    clearIndicesSkeleton();
     if (meta) meta.textContent = "시장 데이터를 불러오지 못했습니다.";
     const body = $("#idxCards");
     if (body) { body.textContent = ""; body.append(el("div", "empty", "data/market_indices.json 을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.")); }
     return;
+  } finally {
+    endBusy();
   }
   if (MKT.data.indices && !MKT.data.indices.some((i) => i.id === MKT.sel)) MKT.sel = MKT.data.indices[0].id;
   renderIndices();
@@ -1130,6 +1298,7 @@ async function ensureMarket(force = false) {
 
 function renderIndices() {
   if (!MKT.data) return;
+  clearIndicesSkeleton();
   const d = MKT.data;
   const doc = $("#idxMeta");
   if (doc) {

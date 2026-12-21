@@ -613,6 +613,8 @@ footer.foot .right { margin-left: auto; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   .card:hover, .toc-item:hover, .arch:hover { transform: none; }
+  .top-progress i { animation: none !important; left: 30%; width: 40%; }
+  .skel::after { animation: none !important; display: none; }
 }
 
 /* ── 화면 전환 탭 (브리핑 · 지수/금리) ───────────────────── */
@@ -923,4 +925,77 @@ footer.foot .right { margin-left: auto; font-variant-numeric: tabular-nums; }
   .rate-card { padding: 12px 12px 11px; }
   .rate-card .v { font-size: 21px; }
   .legend button { font-size: 12px; padding: 6px 10px; }
+}
+
+/* ── 로딩 표시 (상단 진행 바 · 스켈레톤) ─────────────────── */
+.top-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70;
+  pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.top-progress.on { opacity: 1; }
+.top-progress i {
+  position: absolute; top: 0; bottom: 0; left: -38%; width: 38%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(208, 52, 44, 0) 0%, var(--accent) 45%, #f19a93 100%);
+  animation: tp-slide 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes tp-slide {
+  0% { left: -38%; width: 32%; }
+  55% { left: 38%; width: 44%; }
+  100% { left: 102%; width: 26%; }
+}
+
+.skel {
+  position: relative; display: block; overflow: hidden;
+  background: #eef1f4; border-radius: 8px;
+}
+.skel::after {
+  content: ""; position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: skel-shimmer 1.25s ease-in-out infinite;
+}
+@keyframes skel-shimmer { 100% { transform: translateX(100%); } }
+
+.skel-line { height: 13px; width: 100%; border-radius: 6px; }
+.skel-line.short { width: 45%; }
+.skel-line.mid { width: 68%; }
+.skel-pill { width: 64px; height: 20px; border-radius: 7px; }
+.skel-title { width: 86%; height: 18px; margin-top: 2px; }
+.skel-box { height: 46px; margin-top: auto; border-radius: var(--r-sm); }
+.skel-num { width: 62%; height: 24px; border-radius: 7px; margin: 2px 0; }
+.skel-num-sm { width: 48%; height: 22px; border-radius: 7px; }
+.skel-spark { width: 100%; height: 30px; border-radius: 6px; margin: 2px 0; }
+.skel-chart { width: 100%; height: 100%; border-radius: var(--r-sm); }
+
+/* 카드형 쉬머 스켈레톤 — 실제 카드와 비슷한 크기로 레이아웃 흔들림 최소화 */
+.skel-cards { pointer-events: none; }
+.skel-card { min-height: 228px; pointer-events: none; }
+.skel-card:hover { transform: none; box-shadow: var(--shadow-1); }
+
+/* 총평 자리 스켈레톤 */
+#headline .skel-headline { height: 18px; width: 82%; margin: 4px 0; }
+#headline .skel-headline.short { width: 46%; }
+#headline .skel-headline + .skel-headline { margin-top: 10px; }
+
+/* 로딩 중인 영역 */
+#tabs.is-loading { opacity: 0.55; pointer-events: none; }
+.is-updating { opacity: 0.45; pointer-events: none; transition: opacity 0.18s ease; }
+.raw-skel { display: flex; flex-direction: column; gap: 12px; }
+
+/* 지수·금리 스켈레톤 */
+.skel-idx { pointer-events: none; }
+.skel-idx:hover { transform: none; box-shadow: var(--shadow-1); }
+.skel-rate { min-height: 96px; gap: 8px; pointer-events: none; }
+.skel-rate .skel-line { height: 11px; }
+#idxChartBlock.is-loading .seg { opacity: 0.5; pointer-events: none; }
+
+/* 빈 상태 안의 버튼 */
+.empty .btn { margin-top: 14px; }
+
+/* 스크린리더 전용 텍스트 */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }

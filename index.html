@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="splashing">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,9 +16,153 @@
 <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
-<link rel="stylesheet" href="styles.css" />
+
+<!-- 초기 로딩 화면(스플래시) — 외부 CSS·JS를 기다리지 않고 즉시 그려지도록 인라인 스타일·스크립트로 둔다 -->
+<style id="splashCss">
+  html.splashing, html.splashing body { overflow: hidden; }
+  #appSplash {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: #f9fafb;
+    background-image: radial-gradient(62% 46% at 50% 36%, rgba(208, 52, 44, 0.07), rgba(208, 52, 44, 0) 72%);
+    color: #191f28;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    letter-spacing: -0.01em; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    opacity: 1; transition: opacity 0.28s ease;
+  }
+  #appSplash[hidden] { display: none !important; }
+  #appSplash.is-hiding { opacity: 0; pointer-events: none; }
+  #appSplash .sp-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; width: 100%; max-width: 320px; }
+  #appSplash .sp-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 26px; color: #191f28; white-space: nowrap; }
+  #appSplash .sp-mark { display: block; flex: none; width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 8px 22px rgba(208, 52, 44, 0.24); animation: sp-breathe 1.8s ease-in-out infinite; }
+  #appSplash .sp-jk { font-weight: 700; font-size: 12px; letter-spacing: 0; color: #8b95a1; background: #f2f4f6; border-radius: 7px; padding: 3px 7px; transform: translateY(2px); }
+  #appSplash .sp-loading { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  #appSplash .sp-bar { position: relative; width: 208px; max-width: 64vw; height: 4px; border-radius: 999px; background: #e5e8eb; overflow: hidden; }
+  #appSplash .sp-bar i { position: absolute; top: 0; bottom: 0; left: -42%; width: 36%; border-radius: 999px; background: linear-gradient(90deg, #f3c9c4 0%, #d0342c 62%, #d0342c 100%); animation: sp-sweep 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+  #appSplash .sp-msg { margin: 0; font-size: 14px; font-weight: 600; color: #6b7684; line-height: 1.55; word-break: keep-all; }
+  #appSplash .sp-retry { border: 0; border-radius: 12px; background: #d0342c; color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; padding: 11px 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(208, 52, 44, 0.22); }
+  #appSplash .sp-retry:hover { background: #bf2b23; }
+  #appSplash .sp-retry[hidden] { display: none !important; }
+  #appSplash.is-failed .sp-bar { background: #f3c9c4; }
+  #appSplash.is-failed .sp-bar i { display: none; }
+  #appSplash.is-slow .sp-bar i { animation-duration: 2s; }
+  #appSplash .sp-b1 { animation: sp-bars 1.3s ease-in-out infinite; }
+  #appSplash .sp-b2 { animation: sp-bars 1.3s ease-in-out 0.16s infinite; }
+  #appSplash .sp-b3 { animation: sp-bars 1.3s ease-in-out 0.32s infinite; }
+  #appSplash .sp-noscript { margin: 0; max-width: 320px; text-align: center; font-size: 13.5px; font-weight: 600; color: #6b7684; line-height: 1.6; }
+  #appSplash .sp-noscript a { color: #bf2b23; font-weight: 700; margin-left: 4px; }
+  @keyframes sp-sweep { 0% { left: -42%; width: 36%; } 55% { left: 40%; width: 46%; } 100% { left: 104%; width: 30%; } }
+  @keyframes sp-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  @keyframes sp-bars { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @media (max-width: 420px) {
+    #appSplash .sp-brand { font-size: 22px; gap: 8px; }
+    #appSplash .sp-mark { width: 40px; height: 40px; border-radius: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #appSplash, #appSplash * { animation: none !important; transition: none !important; }
+    #appSplash .sp-bar i { left: 30%; width: 40%; }
+    #appSplash.is-hiding { display: none !important; }
+  }
+</style>
+<script>
+/* 초기 스플래시 제어 — app.js 의 boot() 가 hide()/fail() 을 호출한다. */
+(function () {
+  "use strict";
+  var s = { start: performance.now(), minShow: 320, loaded: false, cssDone: false, failed: false, hidden: false, slowTimer: null, hideTimer: null, hideWhenCss: false };
+  var SLOW_MS = 7000;
+  function byId(id) { return document.getElementById(id); }
+  function showRetry() { var b = byId("splashRetry"); if (b) b.hidden = false; }
+  function fail(msg) {
+    if (s.loaded || s.failed || s.hidden) return;
+    s.failed = true;
+    clearTimeout(s.slowTimer);
+    var box = byId("appSplash");
+    if (!box) return;
+    box.classList.remove("is-slow");
+    box.classList.add("is-failed");
+    var m = byId("splashMsg");
+    if (m) m.textContent = msg || "화면을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+    showRetry();
+  }
+  function setSlow() {
+    if (s.loaded || s.failed || s.hidden) return;
+    var box = byId("appSplash");
+    if (box) box.classList.add("is-slow");
+    var m = byId("splashMsg");
+    if (m) m.textContent = "네트워크가 느려 조금 더 걸리고 있어요";
+    showRetry();
+  }
+  function finishFade() {
+    if (s.hidden) return;
+    s.hidden = true;
+    var box = byId("appSplash");
+    document.documentElement.classList.remove("splashing");
+    if (!box) return;
+    box.classList.add("is-hiding");
+    box.setAttribute("aria-hidden", "true");
+    var removed = false;
+    var remove = function () { if (removed) return; removed = true; if (box.parentNode) box.parentNode.removeChild(box); };
+    box.addEventListener("transitionend", remove, { once: true });
+    setTimeout(remove, 450);
+  }
+  function hide() {
+    if (s.loaded) return;
+    s.loaded = true;
+    clearTimeout(s.slowTimer);
+    var wait = Math.max(0, s.minShow - (performance.now() - s.start));
+    s.hideTimer = setTimeout(function () { if (s.cssDone) finishFade(); else s.hideWhenCss = true; }, wait);
+  }
+  function cssReady() {
+    s.cssDone = true;
+    if (s.hideWhenCss && s.loaded) finishFade();
+  }
+  window.addEventListener("error", function (ev) {
+    if (s.loaded || s.failed) return;
+    var t = ev && ev.target;
+    if (t && t.tagName === "SCRIPT") { fail("화면을 준비하지 못했어요. 새로고침해서 다시 시도해 주세요."); return; }
+    if (t && t.tagName === "LINK") { if (t.getAttribute("data-main-css") !== null) cssReady(); return; }
+    if (ev && ev.message) fail("화면을 준비하지 못했어요. 새로고침해서 다시 시도해 주세요.");
+  }, true);
+  window.addEventListener("unhandledrejection", function () {
+    if (!s.loaded) fail("화면을 준비하지 못했어요. 새로고침해서 다시 시도해 주세요.");
+  });
+  s.slowTimer = setTimeout(setSlow, SLOW_MS);
+  window.__alloneSplash = { hide: hide, fail: fail, cssReady: cssReady };
+})();
+</script>
+<!-- styles.css 는 스플래시 뒤에서 비차단으로 불러온다(로딩 중 빈 화면 방지). JS가 꺼져 있으면 noscript 쪽이 일반 방식으로 불러온다. -->
+<link rel="stylesheet" href="styles.css" media="print" data-main-css onload="this.media='all';this.onload=null;window.__alloneSplash&&window.__alloneSplash.cssReady();" />
+<noscript><link rel="stylesheet" href="styles.css" /></noscript>
 </head>
 <body>
+
+<div id="appSplash" role="status" aria-live="polite" aria-label="금융AllOne 페이지를 불러오는 중">
+  <div class="sp-inner">
+    <div class="sp-brand">
+      <svg class="sp-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#d0342c" />
+        <rect class="sp-b1" x="8" y="17.6" width="4.6" height="6.4" rx="2.3" fill="#fff" opacity=".78" />
+        <rect class="sp-b2" x="13.7" y="12.6" width="4.6" height="11.4" rx="2.3" fill="#fff" opacity=".9" />
+        <rect class="sp-b3" x="19.4" y="7.6" width="4.6" height="16.4" rx="2.3" fill="#fff" />
+      </svg>
+      <span class="sp-word">금융AllOne</span>
+      <small class="sp-jk">JK</small>
+    </div>
+    <div class="sp-loading">
+      <div class="sp-bar" aria-hidden="true"><i></i></div>
+      <p class="sp-msg" id="splashMsg">오늘의 금융 브리핑을 불러오고 있어요</p>
+    </div>
+    <button type="button" id="splashRetry" class="sp-retry" hidden onclick="location.reload()">다시 시도</button>
+    <noscript>
+      <style>#appSplash .sp-loading{display:none !important;}</style>
+      <p class="sp-noscript">이 페이지는 JavaScript가 필요해요. 브라우저에서 JavaScript를 켠 뒤 <a href="">새로고침</a>해 주세요.</p>
+    </noscript>
+  </div>
+</div>
+
+<div id="topProgress" class="top-progress" aria-hidden="true"><i></i></div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
