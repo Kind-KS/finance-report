@@ -286,14 +286,26 @@ def _clip_sentence(s: str, limit: int) -> str:
     return cut.rstrip(" ,·") + "…"
 
 
+BOILERPLATE_LEAD_RE = re.compile(
+    r"(?:국내\s*정규장은\s*\d{1,2}:\d{2}\s*마감|작성\s*시점.*(?:개장\s*전|마감\s*전)|아직\s*개장\s*전|정규장\s*개장\s*전이다)"
+)
+
+
 def lead_sentence(summary: str, limit: int = HEADLINE_FIRST_LIMIT) -> str:
-    """항목 summary의 첫 문장(수치·표현 그대로)을 헤드라인 재료로 쓴다."""
+    """항목 summary의 첫 의미 문장(마감·개장 전 안내 제외)을 헤드라인 재료로 쓴다."""
     t = _headline_clean(summary)
     if not t:
         return ""
-    m = re.match(r"(.+?[.!?。])(?:\s|$)", t)
-    s = (m.group(1) if m else t).strip()
-    return _clip_sentence(s, limit)
+    sents = [s.strip() for s in re.split(r"(?<=[.!?。])\s+", t) if s.strip()]
+    picked = ""
+    for cand in sents:
+        if BOILERPLATE_LEAD_RE.search(cand):
+            continue
+        picked = cand
+        break
+    if not picked:
+        return ""
+    return _clip_sentence(picked, limit)
 
 
 def _too_similar(a: str, b: str) -> bool:
