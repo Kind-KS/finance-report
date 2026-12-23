@@ -21,7 +21,7 @@ if [[ -z "$(git status --porcelain)" ]]; then
   exit 0
 fi
 
-git add -A
+git add data
 git commit -m "리포트 데이터 갱신 $(date '+%Y-%m-%d %H:%M')"
 git push origin main
 echo "푸시 완료 — Vercel 이 자동 재배포합니다."

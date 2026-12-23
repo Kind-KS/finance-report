@@ -43,13 +43,19 @@ const nf = (n) => (n == null ? "-" : n.toLocaleString("ko-KR"));
 
 /* ── 마크다운 (표·굵게·목록·인용) ─────────────────────────── */
 function esc(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+// 링크는 http(s) 주소만 허용한다(데이터에 javascript: 등이 섞여도 실행하지 않도록).
+function safeHref(u) {
+  const s = String(u == null ? "" : u).trim();
+  return /^https?:\/\//i.test(s) && !/[\u0000-\u001f\u007f]/.test(s) ? s : "";
 }
 function inline(s) {
   return esc(s)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:[^)\s"'<>]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 function renderMd(md) {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
@@ -322,14 +328,14 @@ function renderTabs() {
 
 /* 관련 언론사 원문 — 언론사명 + 헤드라인 + 새 탭 링크만. 기사 본문·발췌는 넣지 않는다. */
 function pressBlock(item, limit) {
-  const list = Array.isArray(item.sources) ? item.sources.filter((s) => s && s.url && s.headline) : [];
+  const list = Array.isArray(item.sources) ? item.sources.filter((s) => s && safeHref(s.url) && s.headline) : [];
   if (!list.length) return null;
   const box = el("div", "pressbox");
   box.append(el("div", "lbl", "관련 언론사 원문"));
   const show = limit ? list.slice(0, limit) : list;
   for (const s of show) {
     const a = el("a", "press-link");
-    a.href = s.url;
+    a.href = safeHref(s.url);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.title = `${s.press} · ${s.headline}`;
@@ -374,9 +380,9 @@ function itemCard(item) {
   row.addEventListener("click", () => openModal(item));
   box.append(row);
 
-  if (item.source_url) {
+  if (safeHref(item.source_url)) {
     const a = el("a", "src-btn");
-    a.href = item.source_url;
+    a.href = safeHref(item.source_url);
     a.target = "_blank";
     a.rel = "noopener";
     a.append(el("span", "tag muted", "출처"));
@@ -627,9 +633,9 @@ function openModal(item) {
   meta.textContent = "";
   meta.append(el("span", null, `출처 ${item.source}`));
   meta.append(el("span", null, `${item.date} · ${nf(item.chars)}자`));
-  if (item.source_url) {
+  if (safeHref(item.source_url)) {
     const a = el("a", null, "기관 사이트 ↗");
-    a.href = item.source_url;
+    a.href = safeHref(item.source_url);
     a.target = "_blank";
     a.rel = "noopener";
     meta.append(a);
@@ -1194,12 +1200,12 @@ function lineChart(host, series, opt = {}) {
         if (anchorY == null) anchorY = Y(v);
       });
       cross.setAttribute("opacity", 1);
-      let html = `<div class="d">${ptFull(label, o.kind)}</div>`;
+      let html = `<div class="d">${esc(ptFull(label, o.kind))}</div>`;
       live.forEach((s, si) => {
         const v = maps[si].get(label);
         if (v == null) return;
-        html += `<div class="row"><i style="background:${s.color}"></i>${fmtNum(v, o.dp)}${o.unit}` +
-          (live.length > 1 ? `<span style="font-weight:600;color:#8b95a1;font-size:11px">${s.name}</span>` : "") + `</div>`;
+        html += `<div class="row"><i style="background:${esc(s.color)}"></i>${fmtNum(v, o.dp)}${esc(o.unit)}` +
+          (live.length > 1 ? `<span style="font-weight:600;color:#8b95a1;font-size:11px">${esc(s.name)}</span>` : "") + `</div>`;
       });
       tip.innerHTML = html;
       tip.classList.add("on");
@@ -1447,11 +1453,14 @@ function renderIdxChart() {
   const note = el("span");
   note.textContent = noteTxt;
   $("#idxNote").append(note);
-  const a = el("a", null, `${it.source} ↗`);
-  a.href = it.source_url;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  $("#idxNote").append(a);
+  const srcUrl = safeHref(it.source_url);
+  if (srcUrl) {
+    const a = el("a", null, `${it.source} ↗`);
+    a.href = srcUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    $("#idxNote").append(a);
+  }
 }
 
 function rateCard({ k, sub, value, unit = "%", change, changeText, note, source, url, soft }) {
@@ -1464,10 +1473,10 @@ function rateCard({ k, sub, value, unit = "%", change, changeText, note, source,
   card.append(v);
   if (changeText) card.append(el("div", `c ${dirOf(change || 0)}`, changeText));
   if (note) card.append(el("div", "s", note));
-  if (source) {
+  if (source && safeHref(url)) {
     const s = el("div", "s");
     const a = el("a", null, `${source} ↗`);
-    a.href = url;
+    a.href = safeHref(url);
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     s.append(a);
