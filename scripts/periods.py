@@ -614,7 +614,42 @@ def _auto_headline(base: dict, items: list[dict], dates: list[str], reports: dic
     return out
 
 
-def _auto_highlights(items: list[dict], max_n: int = 4) -> list[dict]:
+DATE_MD_RE = re.compile(r"(?<![\d.])(\d{1,2})/(\d{1,2})(?![\d.])")
+DATE_KO_RE = re.compile(r"(?<!\d)(\d{1,2})월\s*(\d{1,2})일")
+DATE_ISO_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+
+
+def _fresh_for_new(text: str, cutoff: str, day: str) -> bool:
+    """새 구간 자동 핵심 흐름이 손글 구간(≤ cutoff)의 옛 소식만 다시 말하지 않게 거른다.
+
+    글에 날짜가 있으면 그중 하나라도 cutoff 이상이면 새 소식으로 본다.
+    날짜가 없으면 그대로 둔다.
+    """
+    cut = _d(cutoff)
+    ref = _d(day).year if day else cut.year
+    found: list[dt.date] = []
+    for y, m, d in DATE_ISO_RE.findall(text):
+        try:
+            found.append(dt.date(int(y), int(m), int(d)))
+        except ValueError:
+            pass
+    for m, d in DATE_MD_RE.findall(DATE_ISO_RE.sub(" ", text)) + DATE_KO_RE.findall(text):
+        try:
+            cand = dt.date(ref, int(m), int(d))
+        except ValueError:
+            continue
+        if day and cand > _d(day) + dt.timedelta(days=7):
+            try:
+                cand = dt.date(ref - 1, int(m), int(d))
+            except ValueError:
+                continue
+        found.append(cand)
+    if not found:
+        return True
+    return any(c >= cut for c in found)
+
+
+def _auto_highlights(items: list[dict], max_n: int = 4, keep=None) -> list[dict]:
     """분야별로 가장 많이 보도된 핵심 항목의 첫 문장을 핵심 흐름으로 뽑는다."""
     ranked = sorted(items, key=_rank_key)
     chosen: list[dict] = []
@@ -628,6 +663,8 @@ def _auto_highlights(items: list[dict], max_n: int = 4) -> list[dict]:
         if any(_too_similar(txt, c["text"]) for c in chosen):
             return False
         it = ranked[idx]
+        if keep is not None and not keep(txt, it):
+            return False
         chosen.append({"label": CAT_LABEL.get(it.get("category"), it.get("category_label") or ""), "text": txt})
         used.add(idx)
         return True
@@ -921,7 +958,10 @@ def _extend_with_curated(spec: dict, curated: dict, reports: dict[str, dict]) ->
     new_dates = [d for d in spec["dates"] if d > cutoff]
     base_hls = list(curated.get("highlights", []))
     if new_dates:
-        fresh = _auto_highlights(period_items(new_dates, reports), 4)
+        fresh = _auto_highlights(
+            period_items(new_dates, reports), 4,
+            keep=lambda txt, it: _fresh_for_new(txt, cutoff, it.get("day") or ""),
+        )
         # 이미 손으로 쓴 흐름과 같은 사실이면 덧붙이지 않는다.
         fresh = [h for h in fresh if not any(_too_similar(h["text"], c["text"]) for c in base_hls)]
         base_hls += fresh
