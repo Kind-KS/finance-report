@@ -31,11 +31,12 @@ data/headlines/YYYY-MM-DD.txt AI Generated 헤드라인 수기 지정(선택)
 data/periods/*.json          주간·월간·분기 리포트
 data/raw/*.md                브리핑 원문(다운로드 대상)
 data/raw/periods/*.md        기간 리포트 요약 원문
+scripts/periods.py           주간·월간·분기 자동 생성(일간 날짜 기준) + 12/11 이전 수기 기간
 scripts/build_report.py      원문 → JSON 빌더 (일간 + 기간 + index.json)
 scripts/fetch_market_data.py 지수·금리 수집기 (Yahoo · 한국은행 · 연준 · 은행연합회)
-scripts/periods.py           주간·월간·분기 정의(수치·문장)
 tests/verify.py              Playwright 화면·동작 검증
 tests/verify_indices.py      Playwright 지수·금리 탭 검증
+tests/test_periods.py        주간·월간·분기 자동 생성 단위 테스트(2027년 픽스처 포함)
 vercel.json                  캐시·보안 헤더
 ```
 
@@ -49,12 +50,20 @@ scripts/update_and_push.sh --md ../downloads/exaone_briefing_20261212.md --date 
 
 # 데이터만 다시 만들기
 python3 scripts/build_report.py            # 전체 재빌드 + 기간 리포트 + index.json
-python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만
+python3 scripts/build_report.py --periods-only     # 일간은 그대로 두고 주간·월간·분기와 index.json만 재생성
+python3 scripts/build_report.py --only 2026-12-12   # 특정 날짜만 다시 빌드(기간 리포트도 함께 갱신)
 ```
 
 - 원문이 `downloads/`·`attachments/` 어디에 있든 `exaone_briefing_YYYYMMDD.md` 이름이면 자동으로 찾습니다.
 - 같은 날짜 원문이 `data/raw/`에만 있으면 `status: draft`(1차 요약)로 표시되고, 실제 원문이 들어오면 `complete`로 바뀝니다.
-- 기간 리포트는 `scripts/periods.py`의 `PERIOD_SPECS`(수치·비교표·문장)를 기간이 끝날 때마다 고쳐 주면 됩니다.
+- **주간·월간·분기는 `scripts/periods.py`가 `data/reports/*.json`의 날짜 전체를 기준으로 자동으로 만듭니다.**
+  - 주간: 달력 월 기준 n주차(1일이 든 월~일 주가 1주차, 예: 12월 1주차 `12/1~12/6`, 2주차 `12/7~12/13`), `week-YYYY-MM-wN`
+  - 월간: `month-YYYY-MM`, 분기: `quarter-YYYY-qN`(분기 범위는 달력 분기 `YYYY-01-01 ~ …`)
+  - 날짜가 있는 기간은 완료·진행 중 모두 만들고, 진행 중 기간은 `status: ongoing`으로 새 일간 리포트가 들어오면 같은 기간에 누적됩니다.
+  - AI 총평은 그 기간 일간 리포트의 총평 첫 문장(언론사 원문이 많이 붙은 날부터, `data/headlines` 수기 헤드라인 우선)을 이어 붙이고, 핵심 흐름은 분야별 대표 핵심 항목의 첫 문장을 씁니다.
+  - 주요 지표·증시 비교표는 `data/market_indices.json`(코스피·코스닥·원/달러·나스닥·VIX·미 10년물·한국은행·연준 기준금리)에서 계산하며, 시장 데이터가 없는 기간은 해당 표만 빠집니다.
+  - 2026-12-11 이전에 손으로 쓴 기간(`CURATED_PERIODS`)은 날짜가 같으면 그대로 쓰고, 새 날짜가 붙으면 자동 본문에 수기 핵심 흐름·비교표·겹치지 않는 지표를 덧붙입니다(기존 ID·라벨·스키마 유지).
+  - `scripts/update_and_push.sh` 한 번으로 시장 데이터 → 일간 → 주간·월간·분기 → `index.json`이 모두 갱신되고 `data/`가 커밋·푸시됩니다.
 - `git add -A && git commit && git push` 하면 Vercel이 자동 재배포합니다.
 
 ## AI Generated 헤드라인(당일 최다 이슈)
@@ -107,6 +116,7 @@ python3 -m http.server 8811      # 이 폴더에서
 ## 검증
 
 ```bash
+python3 -m unittest tests/test_periods.py -v             # 기간 자동 생성 단위 테스트(2027년 픽스처 포함)
 python3 -m http.server 8811 &
 python3 tests/verify.py http://127.0.0.1:8811          # 브리핑 화면 66개
 python3 tests/verify_indices.py http://127.0.0.1:8811  # 지수·금리 탭 75개

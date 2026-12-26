@@ -1,7 +1,15 @@
-"""주간·월간·분기 리포트 정의.
+"""주간·월간·분기 리포트 자동 생성.
 
-원칙: 수치는 모두 data/raw/ 의 브리핑 원문에서 확인한 값만 쓴다.
-원문에 없는 값은 넣지 않고, 근거 범위(수집일)를 status_note 로 밝힌다.
+data/reports/*.json 에 실제로 존재하는 일간 리포트 날짜를 기준으로
+주간(월~일, 달력 월 기준 n주차)·월간(YYYY-MM)·분기(YYYY-Qn) 기간을 자동으로 계산한다.
+기간마다 AI 총평(헤드라인)·핵심 흐름·주요 지표·비교표를 datareports 와
+data/market_indices.json 에서 확인되는 값만으로 구성한다(수치를 지어내지 않는다).
+
+- CURATED_PERIODS: 2026-12-11 까지 손으로 쓴 기간. 같은 기간이 그대로면(또는 pinned 면)
+  손으로 쓴 내용을 그대로 쓴다(기존 ID·라벨·스키마 호환).
+- 그 뒤에 새 일간 리포트가 쌓이면 기간 날짜가 늘어나 자동 본문으로 다시 만들고,
+  손으로 쓴 핵심 흐름·비교표·겹치지 않는 지표는 뒤에 붙인다.
+- 새 주·달·분기(예: 2027-01, 2027 Q1)는 일간 리포트가 생기는 대로 자동으로 만들어진다.
 """
 
 NOV = [f"2026-11-{d:02d}" for d in range(18, 31)]
@@ -9,7 +17,8 @@ DEC = [f"2026-12-{d:02d}" for d in range(1, 12)]
 DEC_W1 = [f"2026-12-{d:02d}" for d in range(1, 7)]
 DEC_W2 = [f"2026-12-{d:02d}" for d in range(7, 12)]
 
-PERIOD_SPECS = [
+# ── 손으로 쓴 기간(2026-12-11 기준, 12/11 이전 기간 호환용) ─────────────────
+CURATED_PERIODS = [
     # ── 주간 ────────────────────────────────────────────────────────────
     {
         "type": "week",
@@ -253,6 +262,7 @@ PERIOD_SPECS = [
     {
         "type": "quarter",
         "id": "quarter-2026-q3",
+        "pinned": True,
         "label": "2026년 3분기",
         "short_label": "2026 Q3",
         "range": "2026-07-01 ~ 2026-09-30",
@@ -316,3 +326,650 @@ PERIOD_SPECS = [
         ],
     },
 ]
+
+
+# ── 자동 기간 생성 ──────────────────────────────────────────────────────────
+import calendar
+import copy
+import datetime as dt
+import re
+
+CATEGORIES = [
+    {"id": "market", "label": "시장·매크로"},
+    {"id": "regulator", "label": "금융당국"},
+    {"id": "bank", "label": "시중은행"},
+    {"id": "internet", "label": "인터넷은행"},
+]
+CAT_LABEL = {c["id"]: c["label"] for c in CATEGORIES}
+CAT_ORDER = [c["id"] for c in CATEGORIES]
+WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"]
+
+PERIOD_LIMITS = {"week": 3, "month": 3, "quarter": 4}
+PERIOD_UNIT = {"week": "주", "month": "달", "quarter": "분기"}
+
+# build_report.py 의 일간 헤드라인 선정 기준과 같은 목록을 쓴다.
+SIGNAL_TERMS = (
+    "금리", "대출", "예금", "실적", "특판", "FOMC", "보안", "규정", "가이드라인",
+    "개편", "발표", "순이익", "증가", "인상", "하락", "상승", "적자", "흑자",
+    "K-ICS", "가계부채", "MOU", "자본", "수급", "환율", "주담대", "적발", "제재",
+)
+NEGATIVE_TERMS = (
+    "일정", "체크포인트", "점검 포인트", "관전 포인트", "챙길 것", "흐름 읽기",
+    "확인되지", "게시되지", "구분해야", "미게시", "부재", "유의사항",
+)
+
+BOILERPLATE_LEAD_RE = re.compile(
+    r"(?:국내\s*정규장은\s*\d{1,2}:\d{2}\s*마감|작성\s*시점.*(?:개장\s*전|마감\s*전)"
+    r"|아직\s*개장\s*전|정규장\s*개장\s*전이다|작성\s*시점은)"
+)
+
+HEADLINE_MAX = 290
+HEADLINE_FIRST = 130
+HEADLINE_MORE = 100
+HIGHLIGHT_MAX = 175
+
+# 지표 표에 담는 시장 지수(순서 고정). kind: pct=등락률, fx=원, bp=금리차
+INDEX_ROWS = [
+    ("kospi", "코스피", "pct", "kr"),
+    ("kosdaq", "코스닥", "pct", "kr"),
+    ("usdkrw", "원/달러", "fx", "kr"),
+    ("nasdaq", "美 나스닥", "pct", "us"),
+    ("vix", "VIX", "pct", "us"),
+    ("ust10y", "美 10년물", "bp", "us"),
+]
+# 손으로 쓴 기간의 지표 이름과 자동 지표 이름이 다를 때 중복으로 보는 쌍
+INDICATOR_ALIASES = {"美 기준금리": "美 연준 기준금리", "한국 기준금리": "한국은행 기준금리"}
+
+
+def _d(s: str) -> dt.date:
+    return dt.date.fromisoformat(str(s))
+
+
+def _mmdd(s: str) -> str:
+    d = _d(s)
+    return f"{d.month:02d}/{d.day:02d}"
+
+
+def month_week(day: dt.date) -> int:
+    """달력 월 기준 n주차. 1일이 든 주(월~일)가 1주차다(2026-12-01 화 → 1주차, 12-07 월 → 2주차)."""
+    first = day.replace(day=1)
+    return (day.day + first.weekday() - 1) // 7 + 1
+
+
+def _week_bounds(day: dt.date) -> tuple[dt.date, dt.date]:
+    monday = day - dt.timedelta(days=day.weekday())
+    sunday = monday + dt.timedelta(days=6)
+    mstart = day.replace(day=1)
+    mend = day.replace(day=calendar.monthrange(day.year, day.month)[1])
+    return max(monday, mstart), min(sunday, mend)
+
+
+def _month_bounds(day: dt.date) -> tuple[dt.date, dt.date]:
+    return day.replace(day=1), day.replace(day=calendar.monthrange(day.year, day.month)[1])
+
+
+def _quarter_of(day: dt.date) -> int:
+    return (day.month - 1) // 3 + 1
+
+
+def _quarter_bounds(day: dt.date) -> tuple[dt.date, dt.date]:
+    q = _quarter_of(day)
+    sm = 3 * (q - 1) + 1
+    em = sm + 2
+    return dt.date(day.year, sm, 1), dt.date(day.year, em, calendar.monthrange(day.year, em)[1])
+
+
+def _base_spec(kind: str, pid: str, dates: list[str], latest: dt.date) -> dict:
+    first, last = _d(dates[0]), _d(dates[-1])
+    if kind == "week":
+        m = re.fullmatch(r"week-(\d{4})-(\d{2})-w(\d+)", pid)
+        y, mo, w = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        cs, ce = _week_bounds(first)
+        label, short = f"{y}년 {mo}월 {w}주차", f"{mo}월 {w}주차"
+        rng = f"{first.isoformat()} ~ {last.isoformat()}"
+        rs = f"{first:%m.%d}~{last:%m.%d}"
+    elif kind == "month":
+        m = re.fullmatch(r"month-(\d{4})-(\d{2})", pid)
+        y, mo = int(m.group(1)), int(m.group(2))
+        cs, ce = _month_bounds(first)
+        label, short = f"{y}년 {mo}월", f"{y}년 {mo}월"
+        rng = f"{first.isoformat()} ~ {last.isoformat()}"
+        rs = f"{first:%m.%d}~{last:%m.%d}"
+    else:
+        m = re.fullmatch(r"quarter-(\d{4})-q(\d)", pid)
+        y, q = int(m.group(1)), int(m.group(2))
+        cs, ce = _quarter_bounds(first)
+        sm, em = cs.month, ce.month
+        label, short = f"{y}년 {q}분기", f"{y} Q{q}"
+        rng = f"{cs.isoformat()} ~ {ce.isoformat()}"
+        rs = f"{sm}~{em}월"
+    ongoing = ce >= latest
+    if ongoing:
+        rs += " (진행 중)"
+    return {
+        "type": kind,
+        "id": pid,
+        "label": label,
+        "short_label": short,
+        "range": rng,
+        "range_short": rs,
+        "status": "ongoing" if ongoing else "closed",
+        "limit_per_cat": PERIOD_LIMITS[kind],
+        "dates": list(dates),
+        "_cal_start": cs.isoformat(),
+        "_cal_end": ce.isoformat(),
+    }
+
+
+def _period_groups(dates: list[str]) -> dict[str, dict[str, list[str]]]:
+    groups: dict[str, dict[str, list[str]]] = {"week": {}, "month": {}, "quarter": {}}
+    for s in dates:
+        d = _d(s)
+        groups["week"].setdefault(f"week-{d.year:04d}-{d.month:02d}-w{month_week(d)}", []).append(s)
+        groups["month"].setdefault(f"month-{d.year:04d}-{d.month:02d}", []).append(s)
+        groups["quarter"].setdefault(f"quarter-{d.year:04d}-q{_quarter_of(d)}", []).append(s)
+    return groups
+
+
+# ── 기간 본문 재료 ──────────────────────────────────────────────────────────
+def period_items(dates: list[str], reports: dict[str, dict]) -> list[dict]:
+    """기간에 든 일간 리포트의 핵심 항목(key)을 날짜와 함께 모은다."""
+    out = []
+    for d in dates:
+        rep = reports.get(d)
+        if not rep:
+            continue
+        for it in rep.get("items", []):
+            if not it.get("key"):
+                continue
+            out.append(dict(it, day=d))
+    return out
+
+
+def _sig_score(it: dict) -> float:
+    title = it.get("title") or ""
+    summary = it.get("summary") or ""
+    s = min(it.get("chars", 0), 1200) * 0.004
+    s += sum(7 for k in SIGNAL_TERMS if k in title)
+    s += sum(2.5 for k in SIGNAL_TERMS if k in summary)
+    s -= sum(30 for k in NEGATIVE_TERMS if k in title)
+    s -= sum(12 for k in ("현황", "지형", "목록", "전망", "예정", "비교", "정리") if k in title)
+    if any(k in summary[:90] for k in ("확인되지 않", "게시되지 않", "공식 수치")):
+        s -= 18
+    if re.search(r"\d[\d,.]*(조|억|%p|%|원|명|건)", summary[:140]):
+        s += 4
+    return s
+
+
+def _rank_key(it: dict):
+    """일간 헤드라인 순위와 같은 기준: 언론사 원문 수 → 신호 점수 → 분량."""
+    return (-len(it.get("sources") or []), -round(_sig_score(it), 3), -int(it.get("chars", 0)))
+
+
+def _sentences(summary: str) -> list[str]:
+    t = re.sub(r"\s+", " ", str(summary or "")).strip()
+    return [s.strip() for s in re.split(r"(?<=[.!?。])\s+", t) if s.strip()]
+
+
+def _clip(s: str, limit: int) -> str:
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    for sep in ("다. ", "고, ", "이며 ", "하고, ", "지만 ", "며, ", ", ", "·"):
+        i = cut.rfind(sep)
+        if i >= limit * 0.55:
+            return cut[:i].rstrip(" ,·") + "…"
+    i = cut.rfind(" ")
+    if i >= limit * 0.55:
+        return cut[:i].rstrip(" ,·") + "…"
+    return cut.rstrip(" ,·") + "…"
+
+
+ENUM_PREFIX_RE = re.compile(r"^\s*(?:[①-⑳]|\(?\d{1,2}\)|\[?\d{1,2}\]|\d{1,2}\.\s+|[■□●○•])\s*")
+
+
+def _strip_enum(s: str) -> str:
+    """앞머리 번호(1) · 3. · ① 등)만 걷어낸다. 수치·날짜는 건드리지 않는다."""
+    return ENUM_PREFIX_RE.sub("", s).strip()
+
+
+def _lead_text(summary: str, limit: int = HEADLINE_FIRST) -> str:
+    """요약의 첫 의미 문장(작성 시점·개장 전 안내는 건너뜀)을 그대로 쓴다."""
+    for s in _sentences(summary):
+        if BOILERPLATE_LEAD_RE.search(s) or len(s) < 12:
+            continue
+        s = _strip_enum(s)
+        if len(s) < 12:
+            continue
+        return _clip(s, limit)
+    return ""
+
+
+def _too_similar(a: str, b: str) -> bool:
+    ga = {a[i:i + 4] for i in range(max(0, len(a) - 3))}
+    gb = {b[i:i + 4] for i in range(max(0, len(b) - 3))}
+    if not ga or not gb:
+        return False
+    return len(ga & gb) / len(ga | gb) > 0.35
+
+
+def _plain_range(base: dict) -> str:
+    return base["range_short"].replace(" (진행 중)", "")
+
+
+def _day_headline_leads(dates: list[str], reports: dict[str, dict]) -> list[tuple[str, str]]:
+    """기간 안 일간 리포트의 AI 총평 첫 문장 후보. 그날 언론사 원문이 많이 붙은 날을 앞세운다."""
+    cands = []
+    for d in dates:
+        rep = reports.get(d) or {}
+        text = _lead_text(rep.get("headline") or "", 1000)
+        if len(text) < 25:
+            continue
+        st = rep.get("stats") or {}
+        weight = int(st.get("press_links") or 0) * 10 + int(st.get("items") or 0)
+        cands.append((d, weight, text))
+    cands.sort(key=lambda x: x[0], reverse=True)   # 같은 무게면 최근 날짜 먼저
+    cands.sort(key=lambda x: x[1], reverse=True)
+    return [(d, text) for d, _w, text in cands]
+
+
+def _auto_headline(base: dict, items: list[dict], dates: list[str], reports: dict[str, dict]) -> str:
+    """기간 총평. 그날그날의 AI 총평 첫 문장(이미 정리된 문장)을 골라 이어 붙인다.
+
+    일간 총평이 없으면 기간 핵심 항목 요약의 첫 문장을 쓴다. 수치·표현은 그대로 둔다.
+    """
+    cands: list[tuple[str, str]] = _day_headline_leads(dates, reports)
+    if not cands:
+        for it in sorted(items, key=_rank_key):
+            full = _lead_text(it.get("summary") or "", 1000)
+            if len(full) >= 25:
+                cands.append((it.get("day") or "", full))
+    if not cands:
+        return f"{base['label']}({_plain_range(base)}) 기간의 일간 리포트 {len(dates)}일분입니다."
+
+    first_s = ""
+    for _d0, full in cands:
+        if len(full) <= HEADLINE_FIRST:
+            first_s = full
+            break
+    if not first_s:
+        first_s = _clip(cands[0][1], HEADLINE_FIRST)
+    leads = [first_s]
+    for _d0, full in cands[1:]:
+        if len(leads) >= 3:
+            break
+        if len(full) > 170:
+            full = _clip(full, HEADLINE_MORE + 10)
+        if full == first_s or len(full) < 25:
+            continue
+        if any(_too_similar(full, u) for u in leads):
+            continue
+        leads.append(full)
+
+    out = f"{base['label']}({_plain_range(base)}) — {leads[0]}"
+    for s in leads[1:]:
+        if len(out) + 1 + len(s) > HEADLINE_MAX:
+            continue
+        out = f"{out} {s}"
+    return out
+
+
+def _auto_highlights(items: list[dict], max_n: int = 4) -> list[dict]:
+    """분야별로 가장 많이 보도된 핵심 항목의 첫 문장을 핵심 흐름으로 뽑는다."""
+    ranked = sorted(items, key=_rank_key)
+    chosen: list[dict] = []
+    used: set[int] = set()
+
+    def add(idx: int) -> bool:
+        txt = _lead_text(ranked[idx].get("summary") or "", 1000)
+        if len(txt) < 25:
+            return False
+        txt = _clip(txt, HIGHLIGHT_MAX)
+        if any(_too_similar(txt, c["text"]) for c in chosen):
+            return False
+        it = ranked[idx]
+        chosen.append({"label": CAT_LABEL.get(it.get("category"), it.get("category_label") or ""), "text": txt})
+        used.add(idx)
+        return True
+
+    for cat in CAT_ORDER:
+        if len(chosen) >= max_n:
+            break
+        for idx, it in enumerate(ranked):
+            if idx in used or it.get("category") != cat:
+                continue
+            if add(idx):
+                break
+    for idx in range(len(ranked)):
+        if len(chosen) >= max_n:
+            break
+        if idx in used:
+            continue
+        add(idx)
+    return chosen
+
+
+def _auto_status_note(base: dict, dates: list[str]) -> str:
+    first, last = _d(dates[0]), _d(dates[-1])
+    cs = _d(base["_cal_start"])
+    parts = []
+    if cs < first:
+        parts.append(
+            f"{cs.month}월 {cs.day}일 이전 원문은 보관돼 있지 않아 "
+            f"{first.month}월 {first.day}일~{last.month}월 {last.day}일 수집분 기준입니다."
+        )
+    if base.get("status") == "ongoing":
+        parts.append(
+            f"{last.month}월 {last.day}일까지 수집분 기준(진행 중)입니다. "
+            f"매일 아침 브리핑이 추가되면 같은 {PERIOD_UNIT[base['type']]} 리포트에 자동으로 합산됩니다."
+        )
+    return " ".join(parts)
+
+
+# ── 시장 데이터(data/market_indices.json)에서 지표·비교표 만들기 ─────────────
+def _daily_series(market: dict, idx_id: str) -> tuple[list[tuple[str, float]], int]:
+    for i in (market or {}).get("indices", []) or []:
+        if i.get("id") == idx_id:
+            pts = (i.get("series") or {}).get("daily") or []
+            out = []
+            for p in pts:
+                if isinstance(p, (list, tuple)) and len(p) >= 2 and p[1] is not None:
+                    out.append((str(p[0]), float(p[1])))
+            out.sort(key=lambda x: x[0])
+            return out, int(i.get("dp", 2))
+    return [], 2
+
+
+def _period_change(pts: list[tuple[str, float]], cs: str, ce: str):
+    base_pt = end_pt = None
+    for d, v in pts:
+        if d < cs:
+            base_pt = (d, v)
+        elif d <= ce:
+            end_pt = (d, v)
+        else:
+            break
+    return base_pt, end_pt
+
+
+def _fmt_val(v: float, dp: int, kind: str) -> str:
+    if kind == "fx":
+        return f"{v:,.{dp}f}원"
+    if kind == "bp":
+        return f"{v:.{dp}f}%"
+    return f"{v:,.{dp}f}"
+
+
+def _auto_indicators(base: dict, market: dict) -> list[list[str]]:
+    cs, ce = base["_cal_start"], base["_cal_end"]
+    rows: list[list[str]] = []
+    for idx_id, label, kind, region in INDEX_ROWS:
+        pts, dp = _daily_series(market, idx_id)
+        base_pt, end_pt = _period_change(pts, cs, ce)
+        if not end_pt:
+            continue
+        d, v = end_pt
+        where = ("현지 " if region == "us" else "") + ("주간거래" if kind == "fx" else "종가")
+        if base_pt:
+            bd, bv = base_pt
+            if kind == "fx":
+                diff = v - bv
+                pct = diff / bv * 100 if bv else 0.0
+                chg = f"{diff:+.2f}원 ({pct:+.2f}%)"
+            elif kind == "bp":
+                chg = f"{(v - bv) * 100:+.1f}bp"
+            else:
+                pct = (v / bv - 1) * 100 if bv else 0.0
+                chg = f"{pct:+.2f}%"
+            note = f"{_mmdd(d)} {where} ({_mmdd(bd)} {_fmt_val(bv, dp, kind)} 대비)"
+        else:
+            chg = "—"
+            note = f"{_mmdd(d)} {where}"
+        rows.append([label, _fmt_val(v, dp, kind), chg, note])
+
+    for p in ((market or {}).get("rates") or {}).get("policy", []) or []:
+        changes = p.get("changes") or []
+        cur = prev = None
+        for entry in changes:
+            if str(entry[0]) <= ce:
+                prev, cur = cur, entry
+            else:
+                break
+        if not cur:
+            continue
+        changed = cs <= str(cur[0]) <= ce
+        cd = _d(cur[0])
+        dlabel = f"{cd:%m/%d}" if cd.year == _d(cs).year else f"{cd.year}-{cd:%m-%d}"
+        if p.get("id") == "bok":
+            v = float(cur[1])
+            pv = float(prev[1]) if prev else v
+            rows.append([
+                "한국은행 기준금리", f"{v:.2f}%",
+                f"{v - pv:+.2f}%p" if changed and prev else "변동 없음",
+                f"{dlabel} 금통위" + ("" if changed else " (기준)"),
+            ])
+        elif p.get("id") == "fed":
+            low, high = float(cur[1]), float(cur[2])
+            phigh = float(prev[2]) if prev else high
+            rows.append([
+                "美 연준 기준금리", f"{low:.2f}~{high:.2f}%",
+                f"{high - phigh:+.2f}%p" if changed and prev else "변동 없음",
+                f"{dlabel} FOMC" + ("" if changed else " (기준)"),
+            ])
+    return rows
+
+
+def _kospi_kosdaq(market: dict):
+    kp, _ = _daily_series(market, "kospi")
+    kq, _ = _daily_series(market, "kosdaq")
+    return kp, kq, {d: (i, v) for i, (d, v) in enumerate(kq)}
+
+
+def _kq_at(kq: list[tuple[str, float]], day: str):
+    """day 이하 마지막 코스닥 종가와 그 전 거래일 종가."""
+    idx = None
+    for i, (d, _v) in enumerate(kq):
+        if d <= day:
+            idx = i
+        else:
+            break
+    if idx is None:
+        return None
+    v = kq[idx][1]
+    prev = kq[idx - 1][1] if idx > 0 else None
+    return v, prev
+
+
+def _row_for_day(kp, kq, i: int, prev_i: int | None = None):
+    """i번째 거래일 종가 행. 등락은 prev_i(기본: 직전 거래일) 종가 대비."""
+    d, v = kp[i]
+    pj = i - 1 if prev_i is None else prev_i
+    prev = kp[pj][1] if pj is not None and pj >= 0 else None
+    pct = (v / prev - 1) * 100 if prev else 0.0
+    qtxt = "—"
+    q = _kq_at(kq, d)
+    if q:
+        qv = q[0]
+        qprev = None
+        if pj is not None and pj >= 0:
+            qp = _kq_at(kq, kp[pj][0])
+            qprev = qp[0] if qp else None
+        qtxt = f"{qv:,.2f} ({((qv / qprev - 1) * 100):+.2f}%)" if qprev else f"{qv:,.2f}"
+    dd = _d(d)
+    return dd, v, pct, qtxt
+
+
+def _last_idx_before(kp, day: str) -> int | None:
+    idx = None
+    for i, (d, _v) in enumerate(kp):
+        if d < day:
+            idx = i
+        else:
+            break
+    return idx
+
+
+def _compare_week(base: dict, market: dict) -> dict | None:
+    kp, kq, _qmap = _kospi_kosdaq(market)
+    lo, hi = base["dates"][0], base["dates"][-1]   # 그 주에 실제로 리포트가 있는 날짜 범위
+    rows = []
+    for i, (d, _v) in enumerate(kp):
+        if d < lo or d > hi:
+            continue
+        dd, v, pct, qtxt = _row_for_day(kp, kq, i)
+        rows.append([f"{dd:%m/%d} ({WEEKDAYS[dd.weekday()]})", f"{v:,.2f}", f"{pct:+.2f}%", qtxt])
+    if not rows:
+        return None
+    return {
+        "title": f"{base['short_label']} 국내 증시 흐름",
+        "note": "코스피·코스닥 종가 기준, 거래일만 담았습니다.",
+        "columns": ["일자", "코스피", "등락", "코스닥"],
+        "rows": rows,
+    }
+
+
+def _compare_month(base: dict, market: dict) -> dict | None:
+    kp, kq, _qmap = _kospi_kosdaq(market)
+    weeks: dict[int, list[int]] = {}
+    for i, (d, _v) in enumerate(kp):
+        if d < base["_cal_start"] or d > base["_cal_end"]:
+            continue
+        weeks.setdefault(month_week(_d(d)), []).append(i)
+    rows = []
+    mo = _d(base["_cal_start"]).month
+    prev_last: int | None = _last_idx_before(kp, base["_cal_start"])
+    for wk in sorted(weeks):
+        i = weeks[wk][-1]  # 그 주차 마지막 거래일
+        dd, v, pct, qtxt = _row_for_day(kp, kq, i, prev_last)
+        rows.append([f"{mo}월 {wk}주차 ({dd:%m/%d})", f"{v:,.2f}", f"{pct:+.2f}%", qtxt])
+        prev_last = i
+    if not rows:
+        return None
+    return {
+        "title": f"{_d(base['_cal_start']).year}년 {mo}월 주차별 국내 증시",
+        "note": "각 주차 마지막 거래일 종가 기준, 등락은 직전 주 마지막 거래일 대비입니다.",
+        "columns": ["주차", "코스피", "등락", "코스닥"],
+        "rows": rows,
+    }
+
+
+def _compare_quarter(base: dict, market: dict) -> dict | None:
+    kp, kq, _qmap = _kospi_kosdaq(market)
+    cs, ce = _d(base["_cal_start"]), _d(base["_cal_end"])
+    rows = []
+    prev_last: int | None = _last_idx_before(kp, base["_cal_start"])
+    for mo in range(cs.month, ce.month + 1):
+        idxs = [i for i, (d, _v) in enumerate(kp) if _d(d).year == cs.year and _d(d).month == mo and cs <= _d(d) <= ce]
+        if not idxs:
+            continue
+        i = idxs[-1]
+        dd, v, pct, qtxt = _row_for_day(kp, kq, i, prev_last)
+        rows.append([f"{mo}월 ({dd:%m/%d})", f"{v:,.2f}", f"{pct:+.2f}%", qtxt])
+        prev_last = i
+    if not rows:
+        return None
+    q = _quarter_of(cs)
+    return {
+        "title": f"{cs.year}년 {q}분기 월별 국내 증시",
+        "note": "각 달 마지막 거래일 종가 기준, 등락은 전달 마지막 거래일 대비입니다.",
+        "columns": ["월", "코스피", "등락", "코스닥"],
+        "rows": rows,
+    }
+
+
+def _auto_comparisons(base: dict, market: dict) -> list[dict]:
+    fn = {"week": _compare_week, "month": _compare_month, "quarter": _compare_quarter}[base["type"]]
+    block = fn(base, market)
+    return [block] if block else []
+
+
+def _auto_spec(base: dict, reports: dict[str, dict], market: dict) -> dict:
+    items = period_items(base["dates"], reports)
+    kind = base["type"]
+    if kind == "week":
+        ind_title, ind_cols = "주간 주요 지표", ["지표", "주간 말", "주간 변화", "비고"]
+    elif kind == "month":
+        ind_title, ind_cols = f"{_d(base['_cal_start']).month}월 주요 지표", ["지표", "최신값", "변화", "기준"]
+    else:
+        ind_title, ind_cols = f"{_quarter_of(_d(base['_cal_start']))}분기 주요 지표", ["지표", "최신값", "변화", "기준"]
+    spec = {
+        "type": kind,
+        "id": base["id"],
+        "label": base["label"],
+        "short_label": base["short_label"],
+        "range": base["range"],
+        "range_short": base["range_short"],
+        "status": base["status"],
+        "status_note": _auto_status_note(base, base["dates"]),
+        "summary_note": "",
+        "limit_per_cat": PERIOD_LIMITS[kind],
+        "dates": list(base["dates"]),
+        "headline": _auto_headline(base, items, base["dates"], reports),
+        "highlights": _auto_highlights(items, 4),
+        "indicators_title": ind_title,
+        "indicators_columns": ind_cols,
+        "indicators": _auto_indicators(base, market),
+        "comparisons": _auto_comparisons(base, market),
+        "days_label": "포함된 일간 리포트",
+    }
+    return spec
+
+
+def _extend_with_curated(spec: dict, curated: dict, reports: dict[str, dict]) -> None:
+    """새 날짜가 붙은 손글 기간: 새 구간의 자동 핵심 흐름과 기존 수기 자료를 합친다."""
+    cutoff = max(curated.get("dates") or ["0000-00-00"])
+    new_dates = [d for d in spec["dates"] if d > cutoff]
+    base_hls = list(curated.get("highlights", []))
+    if new_dates:
+        fresh = _auto_highlights(period_items(new_dates, reports), 4)
+        # 이미 손으로 쓴 흐름과 같은 사실이면 덧붙이지 않는다.
+        fresh = [h for h in fresh if not any(_too_similar(h["text"], c["text"]) for c in base_hls)]
+        base_hls += fresh
+    spec["highlights"] = base_hls
+
+    auto_labels = {r[0] for r in spec.get("indicators", [])}
+    extras = []
+    for row in curated.get("indicators", []):
+        if INDICATOR_ALIASES.get(row[0], row[0]) in auto_labels or row[0] in auto_labels:
+            continue
+        extras.append(row)
+    spec["indicators"] = list(spec.get("indicators", [])) + extras[:3]
+    spec["comparisons"] = list(spec.get("comparisons", [])) + list(curated.get("comparisons", []))
+
+
+def build_period_specs(report_dates, reports: dict[str, dict] | None = None, market: dict | None = None) -> list[dict]:
+    """실제 존재하는 일간 리포트 날짜 → 주간·월간·분기 기간 스펙 목록.
+
+    - 날짜가 있는 기간은 모두 만든다(닫힌 기간·진행 중 기간 포함).
+    - CURATED_PERIODS 의 기간과 날짜가 같으면 손으로 쓴 스펙을 그대로 쓴다.
+      날짜가 늘어났으면 자동 스펙으로 다시 만들고 수기 자료를 덧붙인다.
+    - pinned 수기 기간(quarter-2026-q3)은 보고 있는 날짜가 없어도 그대로 유지한다.
+    """
+    reports = reports or {}
+    market = market or {}
+    dates = sorted({str(d) for d in (report_dates or []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d))})
+    curated = {s["id"]: s for s in CURATED_PERIODS}
+    specs: list[dict] = []
+    dynamic_ids: set[str] = set()
+    if dates:
+        latest = _d(dates[-1])
+        groups = _period_groups(dates)
+        for kind in ("week", "month", "quarter"):
+            for pid, ds in sorted(groups[kind].items(), key=lambda kv: (kv[1][-1], kv[0]), reverse=True):
+                dynamic_ids.add(pid)
+                base = _base_spec(kind, pid, ds, latest)
+                c = curated.get(pid)
+                if c is not None and sorted(c.get("dates") or []) == ds:
+                    specs.append(copy.deepcopy(c))
+                elif c is not None and not c.get("pinned"):
+                    spec = _auto_spec(base, reports, market)
+                    _extend_with_curated(spec, c, reports)
+                    specs.append(spec)
+                elif c is not None:
+                    specs.append(copy.deepcopy(c))
+                else:
+                    specs.append(_auto_spec(base, reports, market))
+    for c in CURATED_PERIODS:
+        if c.get("pinned") and c["id"] not in dynamic_ids:
+            specs.append(copy.deepcopy(c))
+    return specs

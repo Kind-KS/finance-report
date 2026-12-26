@@ -1093,6 +1093,7 @@ def main() -> int:
     ap.add_argument("--date")
     ap.add_argument("--only")
     ap.add_argument("--no-periods", action="store_true")
+    ap.add_argument("--periods-only", action="store_true", help="일간은 그대로 두고 주간·월간·분기와 index.json만 다시 만든다")
     args = ap.parse_args()
 
     srcs = discover_sources()
@@ -1103,23 +1104,42 @@ def main() -> int:
         dates = [d for d in dates if d == args.only]
     os.makedirs(REPORTS, exist_ok=True)
     built = []
-    for date in dates:
-        src = srcs[date]
-        is_draft = os.path.abspath(src).startswith(os.path.abspath(RAW))
-        rep = build_report(date, src, status="draft" if is_draft else "complete")
-        with open(os.path.join(REPORTS, f"{date}.json"), "w", encoding="utf-8") as f:
-            json.dump(rep, f, ensure_ascii=False, indent=1)
-        built.append((date, rep["stats"]["items"], rep["stats"]["chars"], rep["status"]))
+    if not args.periods_only:
+        for date in dates:
+            src = srcs[date]
+            is_draft = os.path.abspath(src).startswith(os.path.abspath(RAW))
+            rep = build_report(date, src, status="draft" if is_draft else "complete")
+            with open(os.path.join(REPORTS, f"{date}.json"), "w", encoding="utf-8") as f:
+                json.dump(rep, f, ensure_ascii=False, indent=1)
+            built.append((date, rep["stats"]["items"], rep["stats"]["chars"], rep["status"]))
     for date, n, c, st in built:
         print(f"  {date}  items={n:3d}  chars={c:6d}  {st}")
 
-    if not args.no_periods and not args.only:
+    if not args.no_periods:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from periods import PERIOD_SPECS
+        from periods import build_period_specs
+
+        # 기간은 data/reports/*.json 에 실제로 있는 날짜 전체를 기준으로 계산한다.
+        report_dates = sorted(
+            n[:-5] for n in os.listdir(REPORTS) if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", n)
+        )
+        reports = {}
+        for d in report_dates:
+            with open(os.path.join(REPORTS, f"{d}.json"), encoding="utf-8") as f:
+                reports[d] = json.load(f)
+        market = None
+        mpath = os.path.join(DATA, "market_indices.json")
+        if os.path.isfile(mpath):
+            try:
+                with open(mpath, encoding="utf-8") as f:
+                    market = json.load(f)
+            except (OSError, json.JSONDecodeError) as e:
+                print(f"  ! market_indices.json 무시: {e}")
+        specs = build_period_specs(report_dates, reports=reports, market=market)
 
         os.makedirs(PERIODS, exist_ok=True)
-        for spec in PERIOD_SPECS:
-            status = "ongoing" if "진행 중" in spec.get("range_short", "") else "closed"
+        for spec in specs:
+            status = spec.get("status") or ("ongoing" if "진행 중" in spec.get("range_short", "") else "closed")
             p = build_period(spec, status=status)
             with open(os.path.join(PERIODS, f"{spec['id']}.json"), "w", encoding="utf-8") as f:
                 json.dump(p, f, ensure_ascii=False, indent=1)

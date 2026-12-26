@@ -178,12 +178,14 @@ def main() -> int:
         page.fill("#searchInput", "")
         page.wait_for_timeout(200)
 
-        # 8) 주간·월간·분기
-        for view, label, expect in [
-            ("week", "주간", "12월 2주차"),
-            ("month", "월간", "2026년 12월"),
-            ("quarter", "분기", "2026년 4분기"),
-        ]:
+        # 8) 주간·월간·분기 (기간 목록은 data/reports 날짜로 자동 생성되므로 index.json의 최신 기간을 기준으로 본다)
+        latest_period = {v: (INDEX.get("periods", {}).get(v) or [None])[0] for v in ("week", "month", "quarter")}
+        for view, label in [("week", "주간"), ("month", "월간"), ("quarter", "분기")]:
+            latest = latest_period[view]
+            check(f"{label} 기간 존재", latest is not None, str(latest and latest["id"]))
+            if latest is None:
+                continue
+            expect = latest["label"]
             page.locator(f"#mainNav button[data-view='{view}']").click()
             page.wait_for_timeout(900)
             hl = page.inner_text("#headline")
