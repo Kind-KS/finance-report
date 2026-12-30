@@ -1,0 +1,818 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "'9천' 찍었던 코스피, 5,177로 피날레…연간 상승률 22.9%(종합) (12-30 16:07)",
+  "url": "https://www.yna.co.kr/view/AKR20261230133751008",
+  "keywords": [
+   "코스피",
+   "폐장일",
+   "5177"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "'9000피' 찍었던 코스피, 올해 마지막 장엔 5100피 (12-30 16:58)",
+  "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/30/20261230500231",
+  "keywords": [
+   "코스피",
+   "코스닥",
+   "마감"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "올해 코스닥 16% '뚝'…시가총액 59兆 급감 (12-30 16:58)",
+  "url": "https://www.newsis.com/view/NISX20261230_0003929872",
+  "keywords": [
+   "코스닥",
+   "시가총액",
+   "779"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "올해 코스피 일평균 거래대금 29.6조…전년比 138.9%↑(종합) (12-30 21:34)",
+  "url": "https://www.newsis.com/view/NISX20261230_0003930292",
+  "keywords": [
+   "거래대금",
+   "시가총액",
+   "G20"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이데일리",
+  "headline": "코스피 22.9% 상승해 5177 마감…코스닥은 15.8% 하락 (12-30)",
+  "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=04926566645683768",
+  "keywords": [
+   "코스피",
+   "연간",
+   "시가총액"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "코스피, G20중 최고상승률인데 체감은 '뚝'…수치로 본 올해 증시 (12-30 18:06)",
+  "url": "https://www.yna.co.kr/view/AKR20261230164500008",
+  "keywords": [
+   "코스피",
+   "결산",
+   "G20"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "2026년 증시 폐장일, 코스피는 하락 마감 (12-30 15:56)",
+  "url": "https://www.newsis.com/view/NISI20261230_0002337088",
+  "keywords": [
+   "폐장일",
+   "딜링룸",
+   "코스피"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "뉴욕증시 사흘 연속 하락…다우 1%↓, 5만선 밑으로 (12-31 06:31)",
+  "url": "https://www.yna.co.kr/view/AKR20261231009300072",
+  "keywords": [
+   "뉴욕증시",
+   "다우",
+   "FOMC"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Stock market news for Dec. 30, 2026 — Dow drops nearly 500 points, third losing day",
+  "url": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+  "keywords": [
+   "S&P500",
+   "나스닥",
+   "연준 의사록"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "서울신문",
+  "headline": "[서울데이터랩] 미국 증시, 연말 차익실현에 일제 하락…반도체 약세에 나스닥 0.83%↓ (12-31 06:16)",
+  "url": "https://www.seoul.co.kr/news/economy/2026/12/31/20261231500002",
+  "keywords": [
+   "다우",
+   "나스닥100",
+   "반도체"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "이투데이",
+  "headline": "뉴욕증시, 반도체 규제·추가 긴축 우려에 하락…다우 5만선 붕괴[상보] (12-30 21:40)",
+  "url": "https://www.etoday.co.kr/news/view/2667141",
+  "keywords": [
+   "뉴욕증시",
+   "긴축",
+   "다우"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "chartbrk",
+  "headline": "2026-12-30(수) 미국장 마감 — 다우 49,962.51·S&P500 7,331.44·나스닥 24,729.818 (12-31 06:07 KST)",
+  "url": "https://chartbrk.com/us/close/2026-12-30",
+  "keywords": [
+   "다우",
+   "나스닥100",
+   "10년물"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "finote.kr",
+  "headline": "미국 증시 마감 12월 31일 — FOMC 의사록 매파·10년물 5.06%·다우 49,962·EIA 원유재고 (12-30 21:21 ET)",
+  "url": "https://finote.kr/us-stocks-close-dec30-2026-fed-minutes-eia-build-three-day-slide/",
+  "keywords": [
+   "FOMC",
+   "10년물",
+   "EIA"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "12월 FOMC서 추가 금리인상 공감대…'빅스텝' 언급도 (12-31 05:55)",
+  "url": "https://www.yna.co.kr/view/AKR20261231007100072",
+  "keywords": [
+   "FOMC",
+   "의사록",
+   "빅스텝"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스(뉴스1)",
+  "headline": "美 국채금리 혼조…연준 물가 억제 의지에 2년물 2.1bp 하락 (12-31 05:49)",
+  "url": "https://www.fnnews.com/news/202612310549534399",
+  "keywords": [
+   "국채금리",
+   "10년물",
+   "30년물"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Reuters(Investing)",
+  "headline": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern (12-30)",
+  "url": "https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207",
+  "keywords": [
+   "연준",
+   "추가 인상",
+   "근원 PCE"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show (12-30)",
+  "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+  "keywords": [
+   "FOMC",
+   "50bp",
+   "점도표"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Kitco News",
+  "headline": "FOMC minutes show Fed sees more hikes needed in 2027, two voters favored 50-bps hike in December (12-30)",
+  "url": "https://www.kitco.com/news/article/2026-12-30/fomc-minutes-show-fed-sees-more-hikes-needed-2027-two-voters-favored-50-bps",
+  "keywords": [
+   "FOMC",
+   "2027",
+   "50bp"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "원/달러 환율, 달러 강세에 1,333원…미국 FOMC 의사록 주목 (12-30 16:13)",
+  "url": "https://www.yna.co.kr/view/AKR20261230139800002",
+  "keywords": [
+   "환율",
+   "달러인덱스",
+   "1333"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국은행",
+  "headline": "금융시장 주요지표(금리,주가,환율, 12.30) (12-30)",
+  "url": "https://www.bok.or.kr/portal/bbs/P0002018/view.do?menuNo=200366&nttId=11068363",
+  "keywords": [
+   "환율",
+   "한국은행",
+   "금리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "코인마을",
+  "headline": "12월 30일 비트코인 시세 65,931,000원(+1.66%)·코인 이슈 정리 (2026-12-30 23:56)",
+  "url": "https://coinvlg.com/archive/2026-12-30",
+  "keywords": [
+   "비트코인",
+   "업비트",
+   "이더리움"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "주식플러스",
+  "headline": "[퇴근길시황] 코스피, 5177로 올해 거래 마무리⋯비트코인 4만8600달러 보합 (12-30)",
+  "url": "https://newsroom.stockplus.com/news/16724804",
+  "keywords": [
+   "비트코인",
+   "공포탐욕",
+   "ETF"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "달골(dangol)",
+  "headline": "오늘의 투자 브리핑 — 비트코인 66,130,000원(+1.97%) (12-31 06:37)",
+  "url": "https://dangol.app/kr/investment-briefing",
+  "keywords": [
+   "비트코인",
+   "업비트",
+   "환율"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "YEHAVHA NEXUS",
+  "headline": "2026년 12월 30일 수요일, 국내 정규장 마감 — 비트코인 48,632달러 (12-30 16:47)",
+  "url": "https://yehavha.com/investment-strategy/",
+  "keywords": [
+   "비트코인",
+   "이더리움",
+   "환율"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "볼트랩",
+  "headline": "금리·환율·물가 오늘의 숫자 — 비트코인 6,515만원 (12-30 업비트)",
+  "url": "https://vaultlab.kr/category/economy/",
+  "keywords": [
+   "비트코인",
+   "국고채",
+   "기준금리"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "금융 분야 AI 에이전트의 안전한 도입을 위해 단계적으로 실증하겠습니다 - 「민관합동 금융권 AX 추진단」 제1차 회의 개최 (12-30)",
+  "url": "https://www.fsc.go.kr/no010101/88495",
+  "keywords": [
+   "AI 에이전트",
+   "샌드박스",
+   "K-Agent"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "보험계약을 장기간 유지할 유인이 강화되도록 '27.1.1일부터 판매수수료 분급제가 시행됩니다 (12-30)",
+  "url": "https://www.fsc.go.kr/no010101/88497",
+  "keywords": [
+   "판매수수료",
+   "분급제",
+   "보험"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "보도자료 목록 — 장병내일준비적금 성실납입 신용가점 추진 (12-30)",
+  "url": "https://www.fsc.go.kr/no010101/",
+  "keywords": [
+   "장병내일준비적금",
+   "신용가점",
+   "보도자료"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "\"AI가 이체·예금 가입까지?\"...금융위, 내년 1분기 AI 에이전트 실증 착수 (12-30 15:27)",
+  "url": "https://www.fnnews.com/news/202612301410184192",
+  "keywords": [
+   "AI 에이전트",
+   "금융위",
+   "실증"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이데일리",
+  "headline": "금융위, AI 에이전트 금융거래 내년 1분기 실증 (12-30 10:00)",
+  "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02925766645683768",
+  "keywords": [
+   "AI 에이전트",
+   "샌드박스",
+   "금융위"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "새해부터 보험설계사 수수료 4년 분급…계약 유지율 높인다 (12-30 12:00)",
+  "url": "https://www.yna.co.kr/view/AKR20261230093200002",
+  "keywords": [
+   "판매수수료",
+   "분급제",
+   "설계사"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴시스",
+  "headline": "보험설계사 수수료 최대 7년 나눠 지급…내년부터 분급제 시행 (12-30 12:00)",
+  "url": "https://www.newsis.com/view/NISX20261230_0003929060",
+  "keywords": [
+   "분급제",
+   "GA",
+   "수수료"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "이지론",
+  "headline": "금융 뉴스 · 2026년 상반기 대부업 실태조사 결과 (12-30)",
+  "url": "https://ezloan.io/b/news/4399",
+  "keywords": [
+   "대부업",
+   "실태조사",
+   "연체율"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "대부업 대출잔액 6%↑…이용자도 2만7천명 늘었다 (12-30 12:00)",
+  "url": "https://www.yna.co.kr/view/AKR20261230090400002",
+  "keywords": [
+   "대부업",
+   "13.9조",
+   "연체율"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "머니투데이",
+  "headline": "\"생활비 쪼들려\"...'연 18% 고금리' 대부업 이용자 76만명 육박 (12-30 12:35)",
+  "url": "https://www.mt.co.kr/finance/2026/12/30/2026123010460650586",
+  "keywords": [
+   "대부업",
+   "생활비",
+   "18.2%"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스(뉴스1)",
+  "headline": "팍팍한 살림에 연 18.2% 대부업 찾았다…1인당 신용대출 573만원 (12-30 12:03)",
+  "url": "https://www.fnnews.com/news/202612301204066702",
+  "keywords": [
+   "대부업",
+   "573만원",
+   "자기자본"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "중앙일보",
+  "headline": "먹고살 돈 없어 연 18% 이자 감수…대부업 대출 3년 반 만에 최대 (12-30 15:56)",
+  "url": "https://www.joongang.co.kr/article/25492103",
+  "keywords": [
+   "대부업",
+   "생활비",
+   "7294개"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "KTV 국민방송",
+  "headline": "대부업 대출 잔액 13조 9천98억원…이용자 75만 8천 명 (12-30 17:42)",
+  "url": "https://www.ktv.go.kr/news/latest/view?content_id=766383",
+  "keywords": [
+   "대부업",
+   "KTV",
+   "실태조사"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "vasp.co.kr",
+  "headline": "금융권 보도자료 대시보드 — 금융위·금감원 12-30 보도자료 목록",
+  "url": "http://vasp.co.kr/",
+  "keywords": [
+   "금감원",
+   "보도자료",
+   "나눔 성금"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "대한민국 정책브리핑",
+  "headline": "부처별 뉴스(금융위원회) — 판매수수료 분급제·AI 에이전트·장병내일준비적금 (12-30)",
+  "url": "https://www.korea.kr/news/ministryNewsList.do?repCode=C00003",
+  "keywords": [
+   "금융위",
+   "판매수수료",
+   "장병내일준비적금"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "문화일보",
+  "headline": "정기예금 금리 4.25%… 연말 수신경쟁 격화 여파 (12-30 11:39)",
+  "url": "https://www.munhwa.com/article/11642267",
+  "keywords": [
+   "정기예금",
+   "코픽스",
+   "주담대"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "글로벌이코노믹",
+  "headline": "은행 예금금리 연 4%대 진입…저축銀 최고금리 추월 '역전 현상' (12-30 15:35)",
+  "url": "https://www.g-enews.com/article/Economy/2026/12/202612301515036184a6e8311f64_1",
+  "keywords": [
+   "예금금리",
+   "저축은행",
+   "역전"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "미디어펜",
+  "headline": "우리 이어 KB도 4% 돌파…은행권, 연말 시중자금 유치 총력 (12-29 12:11)",
+  "url": "https://www.mediapen.com/news/view/1147697",
+  "keywords": [
+   "KB국민은행",
+   "공동구매정기예금",
+   "4.10%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "메트로신문",
+  "headline": "슬금슬금 오르는 예금금리…가장 높은 예금금리 상품은? (12-28 14:10)",
+  "url": "https://www.metroseoul.co.kr/article/20261228500561",
+  "keywords": [
+   "5대 은행",
+   "3.75%",
+   "정기예금 잔액"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "Bankboard",
+  "headline": "Combined Bankboard Chart, Wed, December 30, 2026 (6:30 PM) — SC제일 4.05%·케이뱅크 3.81%·카카오뱅크 3.80%",
+  "url": "https://www.bankboard.kr/archive/2026/12-30-1830",
+  "keywords": [
+   "정기예금",
+   "SC제일",
+   "인터넷은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스(뉴시스)",
+  "headline": "치솟은 주담대 금리…시중은행 5% 돌파, 인뱅은 아직 4%대 (12-30 10:41)",
+  "url": "https://www.fnnews.com/news/202612301041189874",
+  "keywords": [
+   "주담대",
+   "5.102%",
+   "4.93%"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "은행원도 대박 터졌다...'순이익 17조' 성과급 줄인상 예고 (12-30 14:51)",
+  "url": "https://www.mt.co.kr/finance/2026/12/30/2026123014272070620",
+  "keywords": [
+   "성과급",
+   "신한은행",
+   "농협은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "동아일보",
+  "headline": "2027년 5대 은행장 모두 결정…고객-현장 중심 '조직 개편' (12-30 14:53)",
+  "url": "https://www.donga.com/news/Economy/article/all/20261230/135291116/1",
+  "keywords": [
+   "은행장",
+   "조직개편",
+   "포용금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스핌",
+  "headline": "은행장 인선 독립성 높이는 4대 은행…농협은행은 '제자리' (12-30 16:57)",
+  "url": "https://newspim.com/news/view/20261230000732",
+  "keywords": [
+   "임추위",
+   "사외이사",
+   "농협은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이데일리",
+  "headline": "올연말 은행장 인선에 사외이사 역할 확대했지만…남은 과제는? (12-30 17:44)",
+  "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04910166645683768",
+  "keywords": [
+   "임추위",
+   "은행장",
+   "금감원 점검"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니터링",
+  "headline": "은행권 AI센터 전력 확보 경쟁 격화 (12-30 15:00)",
+  "url": "https://www.moneytoring.ai/mv/2726862",
+  "keywords": [
+   "AI 데이터센터",
+   "전력",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "빅데이터뉴스",
+  "headline": "KB금융, 국민연금공단 'NPS 햇빛발전소' 건립 지원 / 신한은행 2027년 조직개편 / 하나금융 KSSB·TNFD 보고서 (12-30)",
+  "url": "https://www.thebigdata.co.kr/list.php?ct=g0502",
+  "keywords": [
+   "KB금융",
+   "신한은행",
+   "하나금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "풀빵닷컴",
+  "headline": "은행권 성과급 인상 전망…신한은행 노조, 지급률 520% 추산 (12-30 17:44)",
+  "url": "https://www.pullbbang.com/board/boardView.pull?code=17575042",
+  "keywords": [
+   "성과급",
+   "520%",
+   "신한은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴밍",
+  "headline": "신한은행, 역대 최대 성과급 520%+α 확정 (12-28 작성, 12-30 20:02 수정)",
+  "url": "https://newming.io/news-block/04305773825d57e5af426f5cafd0ac0a",
+  "keywords": [
+   "성과급",
+   "임단협",
+   "신한은행"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "연합뉴스",
+  "headline": "[경제스냅] 카카오뱅크 \"AI 서비스 출시 1년 7개월만에 이용자 700만명\" (12-30 09:40)",
+  "url": "https://www.yna.co.kr/view/AKR20261230044400002",
+  "keywords": [
+   "카카오뱅크",
+   "AI",
+   "700만명"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "이데일리",
+  "headline": "카카오뱅크, 대화형 AI서비스 이용자 700만명 돌파 (12-30 10:18)",
+  "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=03004486645683768",
+  "keywords": [
+   "카카오뱅크",
+   "AI 이체",
+   "AI 모임총무"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "뉴스핌",
+  "headline": "카카오뱅크 AI 이용자 700만명 돌파…출시 1년 7개월 만 (12-30 10:43)",
+  "url": "https://ir.newspim.com/news/view/20261230000357",
+  "keywords": [
+   "카카오뱅크 AI",
+   "음성 입력",
+   "AI 소비분석"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더밸류뉴스",
+  "headline": "[더밸류 브리핑] 오늘의 금융계 소식...우리금융그룹·카카오뱅크 (12-30 13:32)",
+  "url": "https://www.thevaluenews.co.kr/news/204883",
+  "keywords": [
+   "카카오뱅크 AI",
+   "맞춤형 추천",
+   "700만"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "파이낸셜뉴스",
+  "headline": "케이뱅크, VAN사 해킹으로 고객 카드번호 유출...\"선제적 보호 조치\" (12-30 17:14)",
+  "url": "https://www.fnnews.com/news/202612301621026399",
+  "keywords": [
+   "케이뱅크",
+   "카드번호 유출",
+   "한국신용카드결제"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "더밸류뉴스",
+  "headline": "[더밸류 브리핑] 오늘의 인터넷은행 소식...토스뱅크·케이뱅크 (12-28 14:14)",
+  "url": "https://www.thevaluenews.co.kr/news/204793",
+  "keywords": [
+   "케이뱅크",
+   "AI 데이터센터",
+   "GPU"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "이투데이",
+  "headline": "은행 뉴스 — 서혜란 토스뱅크 CFO \"끊임없는 금융혁신⋯리더는 다음 사람 걸어갈 길 여는 것\" (12-31 05:00)",
+  "url": "https://www.etoday.co.kr/finance/bank",
+  "keywords": [
+   "토스뱅크",
+   "CFO",
+   "서혜란"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "딜사이트",
+  "headline": "인뱅 출범 10년 — 토스뱅크 흑자전환 2년…토스 IPO는 여전히 '안갯속' / 케이뱅크 몸집 커졌지만 주가는 반토막 (12-30 15:00)",
+  "url": "https://dealsite.co.kr/premium/issue/6615",
+  "keywords": [
+   "인터넷은행",
+   "10년",
+   "IPO"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "뉴스핌",
+  "headline": "케이뱅크, '더 편한 기업뱅킹' 출시…비대면 법인 계좌개설 간소화 (12-29 09:55)",
+  "url": "https://ir.newspim.com/news/view/20261229000224",
+  "keywords": [
+   "케이뱅크",
+   "기업뱅킹",
+   "법인 계좌"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "인사이트",
+  "headline": "'스테이블코인 시대' 준비하는 인뱅 3사...송금·전송·지갑으로 차별화 (12-18 17:02)",
+  "url": "https://www.insight.co.kr/news/586752",
+  "keywords": [
+   "스테이블코인",
+   "케이뱅크",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "씨세보다",
+  "headline": "케이뱅크 예금 금리 최고 3.81% · 적금·대출 금리 (12-31 00:13 갱신)",
+  "url": "https://siseboda.com/interest/bank/kbank",
+  "keywords": [
+   "케이뱅크",
+   "정기예금",
+   "3.81%"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카드티라노",
+  "headline": "예·적금 금리 비교 · 은행·저축은행 예금 금리 시세표 (12-30 기준)",
+  "url": "https://cardtyranno.com/deposit",
+  "keywords": [
+   "정기예금",
+   "카카오뱅크",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "카카오뱅크",
+  "headline": "공지사항 — 대출거래 추가약정서 개정 안내, 외국인 고객 체크카드 시스템 점검 순단 안내 (12-30)",
+  "url": "https://kakaobank.com/Corp/News/Notices/pages/1",
+  "keywords": [
+   "카카오뱅크",
+   "공지",
+   "점검"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "이투데이",
+  "headline": "은행 뉴스 — 케이뱅크, 기업뱅킹 전면 개편⋯내년 중소법인 대출 추진 (12-29 10:50)",
+  "url": "https://www.etoday.co.kr/news/view/2666284",
+  "keywords": [
+   "케이뱅크",
+   "법인대출",
+   "기업뱅킹"
+  ]
+ }
+]
