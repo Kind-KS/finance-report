@@ -1,0 +1,866 @@
+[
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "뉴욕증시, 4일 연속 내림세로 2026년 마감…연간 성적 2022년 이후 가장 부진 (1-1 06:22)",
+  "url": "https://newspim.com/news/view/20270101000045",
+  "keywords": [
+   "뉴욕증시",
+   "다우",
+   "연간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Stocks end 2026 on 4-day losing streak, cutting S&P 500's gain for the year to 6% (12-31 16:43 ET)",
+  "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+  "keywords": [
+   "S&P500",
+   "나스닥",
+   "4일 연속"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Reuters(Boursorama)",
+  "headline": "Wall Street termine en baisse pour la quatrième séance de suite (12-31 22:15)",
+  "url": "https://www.boursorama.com/bourse/actualites/wall-street-termine-en-baisse-pour-la-quatrieme-seance-de-suite-2e80421fd57df24be1e0c2aa932d0286",
+  "keywords": [
+   "다우",
+   "S&P500",
+   "나스닥"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴스핌",
+  "headline": "美 10년물 국채금리 2026년 마지막 날 급등 마감…연간 2022년 이후 최대 상승 (1-1 05:38)",
+  "url": "https://newspim.com/news/view/20270101000041",
+  "keywords": [
+   "10년물",
+   "2년물",
+   "국채금리"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Investing.com",
+  "headline": "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots (12-31)",
+  "url": "https://www.investing.com/news/forex-news/us-10year-yield-heads-for-1st-yearend-above-5-since-2001-on-fed-pivots-5108771",
+  "keywords": [
+   "10년물",
+   "30년물",
+   "연간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "Cedar Global Markets",
+  "headline": "Treasury 10-Year Yield Jumps to 5.21% on 2026's Last Day, the Highest Year-End Level Since 1999 (12-31)",
+  "url": "https://cedarglobalmarkets.com/2026/12/31/treasury-10-year-yield-year-end-1999/",
+  "keywords": [
+   "10년물",
+   "연말",
+   "1999"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "주달",
+  "headline": "미국 국채 10년 일별 시세 — 2026-12-31 5.200% (+0.144%p)",
+  "url": "https://www.judal.co.kr/usMarket/12/bond?tab=quote",
+  "keywords": [
+   "10년물",
+   "5.20",
+   "일별"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "마지막날 원/달러 환율 1,325.9원…올해 상고하저 '출렁' (12-31 16:09)",
+  "url": "https://www.yna.co.kr/view/AKR20261231126600002",
+  "keywords": [
+   "환율",
+   "1325.9",
+   "상고하저"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "뉴시스",
+  "headline": "원·달러 환율, 7.1원 내린 1325.9원 마감(종합) (12-31 15:44)",
+  "url": "https://www.newsis.com/view/NISX20261231_0003931549",
+  "keywords": [
+   "환율",
+   "달러인덱스",
+   "마감"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합인포맥스(주식플러스)",
+  "headline": "[외환-마감] 연말 마무리는 네고로…1,320원대 중반 (12-31)",
+  "url": "https://newsroom.stockplus.com/news/16728199",
+  "keywords": [
+   "환율",
+   "네고",
+   "연말"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "조선비즈",
+  "headline": "원·달러 환율, 7.1원 내린 1325.9원으로 마무리…2주 만에 최저 (12-31 15:36)",
+  "url": "https://biz.chosun.com/policy/policy_sub/2026/12/31/UQE7Y6T3JZCEZG47XJN4IOYQMA/",
+  "keywords": [
+   "환율",
+   "1325.9",
+   "최저"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "트럼프 '이란 재공습 검토 보도'에 유가 5%대 급등 (12-31 18:41)",
+  "url": "https://www.yna.co.kr/view/AKR20261231151100009",
+  "keywords": [
+   "유가",
+   "브렌트",
+   "이란"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "CNBC",
+  "headline": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes (12-31)",
+  "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+  "keywords": [
+   "WTI",
+   "브렌트",
+   "호르무즈"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "한국경제",
+  "headline": "트럼프 이란 다시 때리나…유가 5% 폭등, 금리인상 공포 (12-31 19:07)",
+  "url": "https://www.hankyung.com/article/202612314221i",
+  "keywords": [
+   "WTI",
+   "브렌트",
+   "인플레이션"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "GoldTicker",
+  "headline": "Gold price 31 Dec 2026: rises to $3,581 in year-end rebound (12-31 17:05 UTC)",
+  "url": "https://goldticker.live/2026/12/31/evening",
+  "keywords": [
+   "금",
+   "온스",
+   "안전자산"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "코인마을",
+  "headline": "12월 31일 비트코인 시세 68,022,000원(+1.15%)·코인 이슈 정리 (2026-12-31 23:59)",
+  "url": "https://coinvlg.com/archive/2026-12-31",
+  "keywords": [
+   "비트코인",
+   "업비트",
+   "이더리움"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "올해 물가 2.7%↑ 3년 만에 최고…석유최고가격제 없었다면 3.2%(종합2보) (12-31 10:03)",
+  "url": "https://www.yna.co.kr/view/AKR20261231017353002",
+  "keywords": [
+   "소비자물가",
+   "2.7%",
+   "석유최고가격제"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "국가데이터처",
+  "headline": "2026년 12월 및 연간 소비자물가동향 (12-31)",
+  "url": "https://www.mods.go.kr/board.es?act=view&bid=213&list_no=448762&mid=a10301040200",
+  "keywords": [
+   "소비자물가",
+   "12월",
+   "근원물가"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "[속보]12월 소비자물가 상승률 2.9%…연간으로 2.7%↑ (12-31 08:00)",
+  "url": "https://www.mt.co.kr/economy/2026/12/31/2026123107100329912",
+  "keywords": [
+   "소비자물가",
+   "2.9%",
+   "연간"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "거래소, 새해 4일 증시 개장식…증권 매매거래 10시 시작 (12-30 09:49)",
+  "url": "https://www.yna.co.kr/view/AKR20261230048500008",
+  "keywords": [
+   "개장식",
+   "1월 4일",
+   "10시"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "머니투데이",
+  "headline": "내년 첫 증시 개장 1월4일 오전 10시…평소보다 1시간 늦춰 (12-30 14:35)",
+  "url": "https://www.mt.co.kr/stock/2026/12/30/2026123014330814201",
+  "keywords": [
+   "개장",
+   "1월 4일",
+   "넥스트레이드"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "[전문] 이재명 대통령 2027년 신년사 (1-1 05:00)",
+  "url": "https://www.yna.co.kr/view/AKR20261231137900001",
+  "keywords": [
+   "신년사",
+   "K-성장",
+   "양극화"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "연합뉴스",
+  "headline": "[신년사] 李대통령 \"양극화 극복…'모두의 대통령' 통합·포용정치 앞장\" (1-1 05:00)",
+  "url": "https://www.yna.co.kr/view/AKR20261231130100001",
+  "keywords": [
+   "신년사",
+   "양극화",
+   "3대 민생"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "SBS",
+  "headline": "\"2027년, 양극화 극복하고 민생 역전\" (1-1)",
+  "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919017",
+  "keywords": [
+   "신년사",
+   "민생",
+   "성장"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "파이낸셜뉴스(뉴스1)",
+  "headline": "[이번주 경제] 올해 물가 얼마나 올랐나…1조달러 돌파한 수출, 최종 성적표는 (12-27 09:57)",
+  "url": "https://www.fnnews.com/news/202612270957524207",
+  "keywords": [
+   "수출",
+   "물가",
+   "1조달러"
+  ]
+ },
+ {
+  "part": 1,
+  "category": "market",
+  "press": "StockHub",
+  "headline": "12월 28일~1월 1일 경제일정 | FOMC 의사록·미 국채 입찰·반도체 규제 만기 (12-27)",
+  "url": "https://stockhub.kr/insights/view_1798348655035_x5jefkh6i-macro-weekly-20261228",
+  "keywords": [
+   "경제일정",
+   "수출입",
+   "FOMC"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "보도자료 목록 — 12-30 보도자료(15580 판매수수료 분급제·15579 AI 에이전트 실증·15578 장병내일준비적금) 이후 1-1 현재 신규 없음",
+  "url": "https://www.fsc.go.kr/no010101",
+  "keywords": [
+   "금융위",
+   "보도자료",
+   "신규 없음"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "금융시장동향(26.12.31) (12-31)",
+  "url": "https://www.fsc.go.kr/no030101/88502",
+  "keywords": [
+   "금융시장동향",
+   "12월 31일",
+   "금융위"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융위원회",
+  "headline": "2026년도 제19차 금융위원회 의사록, 안건 및 제재안건 의결서 (12-31)",
+  "url": "https://www.fsc.go.kr/no020101/88505",
+  "keywords": [
+   "금융위",
+   "의사록",
+   "의결"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "금융감독원",
+  "headline": "보도자료 목록 — 최신은 12-30(21168 판매수수료 분급제·21167 대부업 실태조사·21166 아름다운 나눔·21165 AI 에이전트·21164 장병내일준비적금)",
+  "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
+  "keywords": [
+   "금감원",
+   "보도자료",
+   "목록"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "연합뉴스",
+  "headline": "연말연시 해킹 경계령…금감원, 전 금융권 대비태세 강화 주문 (12-31 16:28)",
+  "url": "https://www.yna.co.kr/view/AKR20261231131200002",
+  "keywords": [
+   "금감원",
+   "해킹",
+   "연말연시"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스",
+  "headline": "[신년사] 금융권 협회장 신년사 한목소리 \"신뢰와 혁신\" (12-31 15:40)",
+  "url": "https://www.fnnews.com/news/202612311338413865",
+  "keywords": [
+   "신년사",
+   "은행연합회",
+   "금융투자협회"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "한겨레",
+  "headline": "“AI 사이버보안, 생산적 금융, 퇴직연금 경쟁력”…금융권 신년사 (12-31 11:29)",
+  "url": "https://www.hani.co.kr/arti/economy/finance/1294481.html",
+  "keywords": [
+   "신년사",
+   "생산적금융",
+   "보안"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "동아일보",
+  "headline": "금융협회장들 새해 화두는 '보안'…“해킹 대비 보안 역량 강화를” (12-31 15:32)",
+  "url": "https://www.donga.com/news/Economy/article/all/20261231/135298145/1",
+  "keywords": [
+   "보안",
+   "해킹",
+   "신년사"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스핌",
+  "headline": "[신년사] 박종복 은행연합회장 \"국민 신뢰 공고히…혁신으로 성장동력 마련해야\" (12-31 09:59)",
+  "url": "https://newspim.com/news/view/20261231000235",
+  "keywords": [
+   "은행연합회",
+   "신뢰",
+   "디지털자산"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "메트로신문",
+  "headline": "[2027 신년사] 황성엽 금투협회장 “목소리 전달 넘어 문제 해결하는 엔진 될 것” (12-31 16:03)",
+  "url": "https://www.metroseoul.co.kr/article/20261231500245",
+  "keywords": [
+   "금투협",
+   "법인지급결제",
+   "퇴직연금"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스투데이",
+  "headline": "[2027 신년사] 김철주 생보협회장 \"연금보험 활성화에 역량 집중\" (12-31 10:46)",
+  "url": "https://www.news2day.co.kr/article/20261231500119",
+  "keywords": [
+   "생보협회",
+   "연금보험",
+   "신년사"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "파이낸셜뉴스(뉴시스)",
+  "headline": "이억원·이찬진이 그렸던 2026년 금융정책…1년 지나 돌아보니 (1-1 06:02)",
+  "url": "https://www.fnnews.com/news/202701010602381085",
+  "keywords": [
+   "금융위",
+   "금감원",
+   "결산"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "뉴스핌",
+  "headline": "[2027 달라지는 것] 생산적금융 ISA 상반기 출시…이자·배당 전액 '비과세' (12-31 10:00)",
+  "url": "https://www.newspim.com/news/view/20261230001178",
+  "keywords": [
+   "생산적금융 ISA",
+   "BDC",
+   "비과세"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "헤럴드경제",
+  "headline": "39세 이하 청년, 내년부터 월세로 ‘내 집’…‘미청구 실손보험금’ 한 번에 손쉽게 [2027 새해 달라지는 것들] (12-31 11:40)",
+  "url": "https://biz.heraldcorp.com/article/10985253",
+  "keywords": [
+   "청년미래보금자리론",
+   "민생지킴크레딧",
+   "실손"
+  ]
+ },
+ {
+  "part": 2,
+  "category": "regulator",
+  "press": "네이트뉴스",
+  "headline": "[2027 금융권 변화] 국내 투자에 세제 혜택…서민 대출금리 낮춘다 (12-31)",
+  "url": "https://news.nate.com/view/20261231n12009",
+  "keywords": [
+   "2027",
+   "세제",
+   "서민금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "[5대 금융회장 전망] ⑤ 생산적 금융 90조 공급…증안펀드 확대엔 신중 (1-1 06:01)",
+  "url": "https://www.yna.co.kr/view/AKR20261231151800002",
+  "keywords": [
+   "5대 금융지주",
+   "생산적금융",
+   "90조"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스(연합뉴스)",
+  "headline": "[5대 금융회장 전망] ⑥ \"올해도 순익 성장…배당·자사주 소각 확대\" (1-1 06:02)",
+  "url": "https://www.fnnews.com/news/202701010602388217",
+  "keywords": [
+   "5대 금융지주",
+   "순익",
+   "배당"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "\"은행 중심 벗어나 SHIFT로 판 바꾼다\" (12-31 17:08)",
+  "url": "https://www.mk.co.kr/news/economy/12247183",
+  "keywords": [
+   "금융그룹",
+   "SHIFT",
+   "AI"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한국경제",
+  "headline": "미래 성장산업 지원 늘리고 건전성 관리도 강화 (12-31 16:31)",
+  "url": "https://www.hankyung.com/article/2026123139281",
+  "keywords": [
+   "생산적금융",
+   "건전성",
+   "5대 금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "시사저널e",
+  "headline": "자산관리·AI 수익 확대…5대 은행장 새해 승부수 (1-1 05:30)",
+  "url": "https://www.sidae.com/article/2026123112525315973",
+  "keywords": [
+   "은행장",
+   "AI",
+   "자산관리"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "머니투데이",
+  "headline": "김정남 신한은행장 \"AI가 먼저 찾는 금융으로…AI네이티브 뱅크 전환\" (12-31 14:30)",
+  "url": "https://www.mt.co.kr/finance/2026/12/31/2026123113564223769",
+  "keywords": [
+   "신한은행",
+   "김정남",
+   "AI 네이티브"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "김정남 신한은행장 취임…\"고객 신뢰 바탕 AI 은행으로 전환\" (12-31 14:02)",
+  "url": "https://www.yna.co.kr/view/AKR20261231094600002",
+  "keywords": [
+   "신한은행",
+   "취임식",
+   "무신불립"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴시스",
+  "headline": "김정남 신한은행장 취임…'AI 네이티브 뱅크' 전환 선언 (12-31 14:47)",
+  "url": "https://www.newsis.com/view/NISX20261231_0003931384",
+  "keywords": [
+   "신한은행",
+   "AI 네이티브",
+   "취임"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "매일경제",
+  "headline": "김정남 신한은행장 취임 \"AI 네이티브 뱅크 전환\" (12-31)",
+  "url": "https://www.mk.co.kr/news/economy/12247186",
+  "keywords": [
+   "신한은행",
+   "뱅킹",
+   "AI"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "동아일보",
+  "headline": "2027년 5대 은행장 모두 결정…고객-현장 중심 ‘조직 개편’ (12-30 14:53)",
+  "url": "https://www.donga.com/news/Economy/article/all/20261230/135291116/1",
+  "keywords": [
+   "은행장",
+   "조직개편",
+   "포용금융"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "뉴스1",
+  "headline": "5대 은행장 인선 마무리…KB·신한·하나 '새 얼굴', 우리·농협 '안정' (12-27 06:50)",
+  "url": "https://www.news1.kr/finance/general-finance/6398411",
+  "keywords": [
+   "은행장",
+   "인선",
+   "5대 은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "메가경제",
+  "headline": "5대은행, 2027년 경영전략 경쟁 본격화…수장 3곳 교체·2곳 연임 (12-29 10:41)",
+  "url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065577261807261",
+  "keywords": [
+   "은행장",
+   "경영전략",
+   "바젤Ⅲ"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "핏플레이",
+  "headline": "디지털·WM·기업금융까지… 4대 은행, 새해 성장전략 윤곽 (12-30 17:46)",
+  "url": "https://news.fitplay.kr/article/%EB%94%94%EC%A7%80%ED%84%B8wm%EA%B8%B0%EC%97%85%EA%B8%88%EC%9C%B5%EA%B9%8C%EC%A7%80-4%EB%8C%80-%EC%9D%80%ED%96%89-%EC%83%88%ED%95%B4-%EC%84%B1%EC%9E%A5%EC%A0%84%EB%9E%B5-%EC%9C%A4%EA%B3%BD-20b3d0481844eb74c7f3",
+  "keywords": [
+   "은행",
+   "성장전략",
+   "WM"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "연합뉴스",
+  "headline": "새해 은행 대출 문턱 낮아진다…신한·우리·하나 신용대출 확대(종합2보) (12-31 15:15)",
+  "url": "https://www.yna.co.kr/view/AKR20261231050052002",
+  "keywords": [
+   "신용대출",
+   "한도",
+   "연소득"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "파이낸셜뉴스",
+  "headline": "4대 은행, 새해 가계대출 빗장 푼다...신용대출 한도 확대(종합) (12-31 15:54)",
+  "url": "https://www.fnnews.com/news/202612311254282076",
+  "keywords": [
+   "신용대출",
+   "MCI",
+   "대환"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "동아일보",
+  "headline": "새해 은행대출 문턱 낮춘다…신용대출 한도, 연소득까지 확대 (12-31 16:10)",
+  "url": "https://www.donga.com/news/Economy/article/all/20261231/135298464/1",
+  "keywords": [
+   "신용대출",
+   "마이너스통장",
+   "대출"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "헤럴드경제",
+  "headline": "새해 은행 대출 빗장 풀린다…신용대출·마통 한도 연소득까지 확대 [머니뭐니] (12-31 17:10)",
+  "url": "https://biz.heraldcorp.com/article/10985659",
+  "keywords": [
+   "신용대출",
+   "마통",
+   "우리은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한겨레",
+  "headline": "새해, 은행들 대출 빗장 연다…신용대출 한도 1억→연소득 (12-31 15:37)",
+  "url": "https://www.hani.co.kr/arti/economy/finance/1294535.html",
+  "keywords": [
+   "신한은행",
+   "우리은행",
+   "하나은행"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "SC제일은행",
+  "headline": "공지사항 — 예금이율 변경 안내(2027.01.04), 스마트OTP 서비스 일시 중단(12-30~), 대출거래약정서 개정(12-31 시행) (게시 12-31)",
+  "url": "https://www.standardchartered.co.kr/np/kr/cm/cc/NoticeList.jsp",
+  "keywords": [
+   "SC제일",
+   "예금이율",
+   "공지"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "세계일보",
+  "headline": "[재테크 특집] 고액자산가 겨냥 프라이빗 뱅킹 센터 확충 — SC제일은행 (12-27 20:11)",
+  "url": "https://www.segye.com/newsView/20261227507075",
+  "keywords": [
+   "SC제일",
+   "프라이빗뱅킹",
+   "WM"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "케이피아이뉴스",
+  "headline": "소매금융 철수했지만…씨티은행, 대출 만기연장 1년 더 추진 (12-29 13:30)",
+  "url": "https://www.kpinews.kr/newsView/1065581386499600",
+  "keywords": [
+   "씨티은행",
+   "만기연장",
+   "분할상환"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "한국금융신문",
+  "headline": "김경호號 씨티은행, 글로벌 네트워크 앞세워 기업금융 강화 [CEO 경영전략] (12-07)",
+  "url": "https://www.fntimes.com/html/view.php?ud=202612042345074100dd55077bc2_18",
+  "keywords": [
+   "씨티은행",
+   "기업금융",
+   "코리아데스크"
+  ]
+ },
+ {
+  "part": 3,
+  "category": "bank",
+  "press": "이투데이",
+  "headline": "외국계 은행 선물환 한도 완화 1년⋯ SC제일 95% 늘고, 씨티 85% 줄었다 (12-20 10:13)",
+  "url": "https://www.etoday.co.kr/news/view/2662710",
+  "keywords": [
+   "SC제일",
+   "씨티",
+   "선물환"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "경향신문(네이트)",
+  "headline": "8%대로 뛴 카뱅 마통 금리, 한달만에 1.4%p 상승···고금리, 직장인 '급전' 창구 덮쳤다 (12-31 06:02)",
+  "url": "https://news.nate.com/view/20261231n02254",
+  "keywords": [
+   "카카오뱅크",
+   "마이너스통장",
+   "금리"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "프라임경제(네이트)",
+  "headline": "[2026 은행 결산②] 은행 앱에서 주식·금까지…인뱅의 새 먹거리 경쟁 (12-31 12:42)",
+  "url": "https://news.nate.com/view/20261231n13828",
+  "keywords": [
+   "인터넷은행",
+   "결산",
+   "중소법인"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "데일리안",
+  "headline": "AI 금융비서 경쟁…기술은 달라도 거래 규칙은 하나로 (12-31 07:05)",
+  "url": "https://www.dailian.co.kr/news/view/1733940/AI-%EA%B8%88%EC%9C%B5%EB%B9%84%EC%84%9C-%EA%B2%BD%EC%9F%81%EA%B8%B0%EC%88%A0-%EB%8B%AC%EB%9D%BC%EB%8F%84-%EA%B1%B0%EB%9E%98-2026",
+  "keywords": [
+   "AI 금융비서",
+   "K-Agent",
+   "카카오뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "파이낸셜뉴스(뉴시스)",
+  "headline": "토스도 해킹 피해…토스뱅크 등 인터넷은행 3사 보안 괜찮나 (12-28 13:35)",
+  "url": "https://www.fnnews.com/news/202612281335361695",
+  "keywords": [
+   "인터넷은행",
+   "보안",
+   "해킹"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "테크M",
+  "headline": "\"고객 일상 바꾸는 금융\"...인뱅 3사, '상생' 노력 결실 (12-28 15:27)",
+  "url": "https://www.techm.kr/news/articleView.html?idxno=158720",
+  "keywords": [
+   "인터넷은행",
+   "상생",
+   "포용금융"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "딜사이트",
+  "headline": "인뱅 출범 10년 — 토스뱅크 흑자전환 2년…토스 IPO는 여전히 '안갯속' (12-31 09:00)",
+  "url": "https://dealsite.co.kr/premium/issue/6615",
+  "keywords": [
+   "인터넷은행",
+   "10년",
+   "토스뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "아주경제",
+  "headline": "카뱅·토뱅 뛰어든 애플페이…케이뱅크는 관망 (12-11 16:40)",
+  "url": "https://www.ajunews.com/view/20261211150656070",
+  "keywords": [
+   "인터넷은행",
+   "애플페이",
+   "케이뱅크"
+  ]
+ },
+ {
+  "part": 4,
+  "category": "internet",
+  "press": "ZUM 뉴스(이데일리)",
+  "headline": "네이버·두나무 결합 불허에 달라진 원화코인 셈법…\"업비트와 협력 주목\" (12-31 12:17)",
+  "url": "https://news.zumst.com/issuelist/52730937",
+  "keywords": [
+   "스테이블코인",
+   "네이버",
+   "두나무"
+  ]
+ }
+]
